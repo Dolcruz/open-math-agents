@@ -25,7 +25,7 @@ def odd_factors(n):
     return tuple(out)
 
 
-def supplied(bases,exact):
+def supplied(bases,exact,unknown_mass=0):
     pending=[z**e+1 for z,e in exact.items()]
     fixed=set()
     mult={z:0 for z in bases}
@@ -38,6 +38,10 @@ def supplied(bases,exact):
                 if p in exact and mult[p]>exact[p]:
                     return None
                 continue
+            if unknown_mass and p*unknown_mass>=1:
+                # This divisor may be an additional repeated prime. Leave it
+                # in the general bound and draw no conclusions from its seed.
+                continue
             if p%3!=1 or e>1 or p in fixed:
                 return None
             fixed.add(p)
@@ -49,8 +53,7 @@ def prefix_bound(bases,delta,H,minimum=None,exact=None,cut=2**14):
     assert not delta or H*delta<1
     exact=exact or {}
     minimum=minimum or {}
-    assert all(not delta or (z**e+1)*delta<1 for z,e in exact.items())
-    base=supplied(bases,exact)
+    base=supplied(bases,exact,delta)
     if base is None:
         return F(0),()
     fixed,mult=base
@@ -155,18 +158,18 @@ def prefix_bound(bases,delta,H,minimum=None,exact=None,cut=2**14):
     return max(choices(0,(),set()))
 
 
-def four():
+def four(d=F(1,8192)):
     from unitary_odd_repeats import fixed_bases
-    d=F(1,2**48)
-    assert F(1,4099)+d<F(1,4096)
-    assert F(2,307)+d<F(1,150) and F(3,89)+d<F(1,28)
-    primes=[p for p in range(7,4099) if prime(p)]
-    small=[p for p in primes if p<307]
+    w_limit=(1/(F(1,4096)-d)).__ceil__()
+    r_limit=(2/(F(1,150)-d)).__ceil__()
+    y_limit=(3/(F(1,28)-d)).__ceil__()
+    primes=[p for p in range(7,w_limit) if prime(p)]
+    small=[p for p in primes if p<r_limit]
     counts=dict(triples=0,quartets=0,powers=0)
     residual=[]
     for b in combinations(small,3):
         z,y,r=b
-        if y>=89 or F(1,y)+F(2,r)+d<=F(1,28):
+        if y>=y_limit or F(1,y)+F(2,r)+d<=F(1,28):
             continue
         wmin=next(p for p in primes if p>r)
         if F(1,r)+F(1,wmin)+d<=F(1,150):
