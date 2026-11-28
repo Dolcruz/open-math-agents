@@ -59,3 +59,18 @@ The factors on the left are positive integers, so \(x\le(2AB+A)/h\). At least on
 | 12 | 146361946186458562560000 |
 
 For twelve prime divisors the search passes 11,687 states to the two-component routine. Its only solution has components \(2^{18},3,5^4,7,11,13,19,37,79,109,157,313\). The calculation uses integer inequalities and checks factorizations by multiplication and Lucas primality certificates. Run \(\texttt{python unitary_fixed_count.py 2 3 4 5 6 7 8 9 10 11 12}\) to reproduce the table.
+
+## Independent one-component completion
+
+The second calculation keeps the required abundance \(N/D\) of the unchosen components in lowest terms. An unchosen component must supply each prime power dividing \(D\). The condition \(\gcd(D,\prod x_{\rm chosen})=1\) therefore rejects impossible states. A separate list records the lower bound on each required prime power. The initial list contains 2. If the binary component is still missing, the \(s-1\) unchosen odd successors raise its minimum exponent to \(v_2(D)-v_2(N)+s-1\).
+
+If two or more bases remain undetermined, enumerate the least component as before. Once there is at most one undetermined base, enumerate the **least component with a required base**. It can be the second smallest component overall. Put \(h=N-D\), and let \(L\) be the greater of the inherited lower bound for an undetermined prime power and \(\lfloor D/h\rfloor+1\). If the least required component is first overall, it is at most \(\lfloor sN/h\rfloor-1\). Otherwise let \(x\ge L\) be the one smaller component. Removing its abundance leaves the ratio \(Nx/[D(x+1)]\). The least of the remaining \(s-1\) components is therefore at most
+
+\[
+ \left\lfloor\frac{(s-1)Nx}{hx-D}\right\rfloor-1
+ \ \le\ \left\lfloor\frac{(s-1)NL}{hL-D}\right\rfloor-1.
+\]
+
+The rational function decreases for \(x>D/h\). The larger of the two bounds covers every power of the least required base. Choosing it raises the lower bounds on the other already-required bases. An undetermined base keeps its previous lower bound. When one component remains, its unique possible value is \(D/(N-D)\). Check integrality, the required base, and coprimality with all chosen components.
+
+This calculation reproduced the complete table. At twelve prime divisors, 287 states reached the one-component check. [Independent enumeration](unitary_support_search.py)
