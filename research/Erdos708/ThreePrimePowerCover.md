@@ -2,7 +2,9 @@
 
 Let $A$ be a set of $n$ distinct integers at least two with maximum $M$, and let $I$ contain $M$ consecutive positive integers. Write $\gamma=1.67513\ldots$ for the largest root of $x^3-4x+2$.
 
-**Theorem.** If every input has at most three distinct prime divisors and $n\le M^\alpha$ for fixed $\alpha<\gamma/(3\gamma-2)=0.5536904\ldots$, then for all sufficiently large $M$ there is a subset of $I$ of size at most $2n$ whose product is divisible by the input product. All exponents and all relative sizes of the primes are allowed.
+**Theorem.** If every input has at most three distinct prime divisors and $n\le M^\alpha$ for fixed $\alpha<\gamma/(3\gamma-2)=0.5536904\ldots$, then for all sufficiently large $M$ each three-prime input can be assigned a **distinct** element of $I$ divisible by the product of two of its full prime powers. Consequently there is a subset of $I$ of size at most $2n$ whose product is divisible by the input product. All exponents and all relative sizes of the primes are allowed.
+
+The product bound for bounded numbers of distinct prime factors also follows from the balanced-divisor argument of desk note 170136, which permits coprime factors to share a host. The conclusion here gives distinct representatives for the three-prime inputs. The criterion below also applies when the number of distinct prime factors grows. [Earlier balanced-divisor result, note 170136](https://lefttosolve.com/api/desk/board?problem=erdos-708&since=170135)
 
 More generally, for each $a$ with at least three distinct prime factors, let $u_1>u_2>u_3$ be its three largest full prime powers ($p^{v_p(a)}$, ordered by their **values**). The same conclusion holds if for some fixed $\epsilon>0$ every such input satisfies
 \[
