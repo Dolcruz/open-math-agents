@@ -252,7 +252,7 @@ theorem interval_certificate {A C : Finset ℕ} {M x : ℕ} (hA : A ⊆ Ioc 0 M)
   have := (mem_Ioc.mp (sub hb)).1
   omega
 
-private theorem prefix_count (M d : ℕ) : multiples (Ioc 0 M) d = M/d := by
+theorem prefix_count (M d : ℕ) : multiples (Ioc 0 M) d = M/d := by
   unfold multiples
   rw [← Nat.card_multiples' M d]
   congr 1
@@ -260,7 +260,7 @@ private theorem prefix_count (M d : ℕ) : multiples (Ioc 0 M) d = M/d := by
   simp only [mem_filter,mem_Ioc,mem_range]
   omega
 
-private theorem shift (M x d : ℕ) :
+theorem shift (M x d : ℕ) :
     M/d ≤ multiples (Ioc x (x+M)) d ∧ multiples (Ioc x (x+M)) d ≤ M/d+1 := by
   have e : (Ioc x (x+M)).filter (fun a => d ∣ a) =
       ((Ioc 0 (x+M)).filter (fun a => d ∣ a)) \ ((Ioc 0 x).filter (fun a => d ∣ a)) := by
@@ -410,7 +410,7 @@ theorem repair {A C : Finset ℕ} {M x : ℕ} (hA : A ⊆ Ioc 0 M) (hC : C ⊆ I
     change multiples C d + (multiples A d - multiples C d) ≤ multiples B d at enough
     omega
 
-private theorem residue_count (M x q r : ℕ) (hq : 0 < q) :
+theorem residue_count (M x q r : ℕ) (hq : 0 < q) :
     let N := ((Ioc x (x+M)).filter (fun a => Nat.ModEq q a r)).card
     M/q ≤ N ∧ N ≤ M/q+1 := by
   let k := q - r%q

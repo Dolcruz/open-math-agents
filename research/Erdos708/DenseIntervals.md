@@ -88,3 +88,21 @@ $$
  30+180\beta,\quad 210\beta.
 $$
 The smaller expression applies at each breakpoint. Every bound on its own range is at least 154. The construction therefore spends at least $154k>2n$ at every baseline, in every shift. The preceding periodic theorem gives the same inputs a cover of size $n+o(n)$. DenseIntervalCover.period_counts and DenseIntervalCover.period_obstruction verify the counts and all five inequalities.
+
+## Arithmetic progressions of arbitrary step and size
+
+**Theorem.** If the $n$ inputs form an arithmetic progression, then every interval of $M$ consecutive positive integers, with $M$ at least the largest input, has a cover of size at most $2n+\pi(n)$. The estimate is uniform in the first term, common difference and shift. In particular it gives $(2+o(1))n$ for all arithmetic progressions.
+
+First divide the inputs by their common factor $g$ so that the initial term and step $q$ are coprime. The multiples of $g$ in the host interval contain a scaled interval of $\lfloor M/g\rfloor$ consecutive integers. A cover there lifts by multiplying its entries by $g$. If it has fewer than $n$ entries, enlarge it to $n$ before lifting, so that its product also supplies $g^n$.
+
+For the primitive progression, each prime-power layer $d$ contains at most $\lfloor n/d\rfloor+1$ inputs. A prime dividing $q$ divides no input. For every other prime power the indices hitting that layer form one residue class modulo $d$. Take a block of $n$ consecutive hosts and, for each input, choose any host divisible by it. These choices use at most $2n$ positions. The block covers at least $\lfloor n/d\rfloor$ occurrences. When $d>n$, at most one input lies in the layer, and its chosen multiple covers it. For each prime $p\le n$ with a deficit, take the highest deficient power of $p$ and add one unused host divisible by it. Such a host exists because the whole interval has enough multiples. This corrects all deficient powers of that prime. Summing layers gives product divisibility. ProgressionCover.lean verifies the finite bound, including common-factor removal, in DenseIntervalCover.full_progression.
+
+The same argument applies to any $n$ inputs satisfying $N_A(p^j)\le\lfloor t/p^j\rfloor+1$ for all prime powers, where $n\le t\le M$. It gives $n+t+\pi(t)$ hosts. In particular it covers subsets missing $o(n)$ terms of an arithmetic progression at the same asymptotic cost.
+
+## A factorial and least-common-multiple criterion
+
+For arbitrary nonempty $A$ and $2t\le M$, one can cover $t!\operatorname{lcm}(A)$ with at most $n+t+\pi(t)$ hosts. Thus if the input product divides $n!\operatorname{lcm}(A)$, the bound $2n+\pi(n)$ holds for every host interval. When $M<2n$, the whole interval suffices.
+
+Take a block $C$ of $t$ consecutive hosts. In the next block of length $t$, for each prime $p\le t$ choose one multiple of its largest power at most $t$. Denote the augmented set by $T$. After deleting any one position from $T$, its product is still divisible by $t!$. Indeed, a deletion outside $C$ leaves the block intact. A deletion inside $C$ can lose one occurrence in any layer $p^j\le t$, and the second block restores at least one in every such layer. These are all the layers contributing to $t!$.
+
+Adjoin one host divisible by each input $a$. Delete its chosen host temporarily. The other positions still supply $t!$, so the full product is a multiple of $t!a$ for every $a$. Dividing by $t!$ gives a common multiple of the inputs. Both the deletion theorem and the factorial–LCM conclusion are kernel-checked in FactorialCover.lean.
