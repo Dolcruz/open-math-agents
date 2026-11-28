@@ -73,4 +73,4 @@ If two or more bases remain undetermined, enumerate the least component as befor
 
 The rational function decreases for \(x>D/h\). The larger of the two bounds covers every power of the least required base. Choosing it raises the lower bounds on the other already-required bases. An undetermined base keeps its previous lower bound. When one component remains, its unique possible value is \(D/(N-D)\). Check integrality, the required base, and coprimality with all chosen components.
 
-This calculation reproduced the complete table. At twelve prime divisors, 287 states reached the one-component check. [Independent enumeration](unitary_support_search.py)
+This calculation reproduced the complete table. With only the elementary bound for the least component, 287 states reached the one-component check at twelve prime divisors. Using the upper estimate from the required bases before enumerating the least component reduces this to 245. Both runs returned Wall's number alone. [Independent enumeration](unitary_support_search.py)
