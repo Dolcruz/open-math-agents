@@ -1264,49 +1264,6 @@ theorem valuePossibilities_eq (r : Totals) (N B : Nat) :
   unfold valuePossibilities possibilities
   rw [cappedSubProds_flatMap]
 
-def valueFast : Nat → Totals → Nat → Bool
-  | 0, r, N => withTotals r fun r => tooLarge r || smallTail r (r.free.length + r.ledger) N
-  | k+1, r, N => withTotals r fun r =>
-    withNat (r.free.length + r.ledger) fun t => withNat (nextThreshold r N) fun J =>
-    tooLarge r || smallTail r t J || (withNat (lastThreshold r t J) fun B =>
-      smallTail r t B && (valuePossibilities r J B).all (fun p => withNat p fun p =>
-        smallTail r t p || valueFast k (r.add p) (p+1)))
-
-theorem valueFast_eq (k : Nat) (r : Totals) (N : Nat) : valueFast k r N = fastAudit k r N := by
-  induction k generalizing r N with
-  | zero => simp only [valueFast, withTotals_eq, fastAudit]
-  | succ k ih => simp only [valueFast, withTotals_eq, withNat_eq, valuePossibilities_eq, ih, fastAudit]
-
-def valueCut (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) : Bool :=
-  withTotals r fun r => withNat (r.free.length + r.ledger) fun t =>
-    withNat (nextThreshold r N) fun J => tooLarge r || smallTail r t J ||
-      (withNat (lastThreshold r t J) fun B => smallTail r t B &&
-        (valuePossibilities r J B).all fun p => withNat p fun p =>
-          smallTail r t p || heavy.contains p || valueFast k (r.add p) (p+1))
-
-theorem valueCut_eq (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) :
-    valueCut k r N heavy = cutAudit k r N heavy := by
-  simp only [valueCut, withTotals_eq, withNat_eq, valuePossibilities_eq, valueFast_eq, cutAudit]
-
-def valueBlock (rows : Nat → Row) (size i : Nat) : Bool :=
-  let v := rows i
-  let s := snapshot rows v.depth i
-  let ids := childIds v
-  decide (v.depth < 42) &&
-    (ids.all fun j => decide (j < size ∧ (rows j).parent = i ∧ (rows j).depth = v.depth + 1)) &&
-    withNat (42 - v.depth - 1) fun k => withTotals s.1 fun r => withNat s.2 fun n =>
-      withList (ids.map fun j => (rows j).prime) (valueCut k r n)
-
-theorem valueBlock_eq (rows : Nat → Row) (size i : Nat) :
-    valueBlock rows size i = blockOk rows size i := by
-  simp only [valueBlock, blockOk, withNat_eq, withTotals_eq, withList_eq, valueCut_eq]
-
-def valueRange (lo width : Nat) : Bool :=
-  (List.range width).all (fun j => valueBlock table 7054 (lo+j))
-
-theorem valueRange_eq (lo width : Nat) : valueRange lo width = rangeOk lo width := by
-  simp only [valueRange, rangeOk, valueBlock_eq]
-
 end Unitary625Search
 
 namespace Unitary625Search
@@ -1324,24 +1281,6 @@ theorem foldSnapshot_eq {α : Type} (rows : Nat → Row) (k i : Nat) (f : Totals
   induction k generalizing i f with
   | zero => simp only [foldSnapshot, withTotals_eq, snapshot]
   | succ k ih => simp only [foldSnapshot, withNat_eq, ih, withTotals_eq, snapshot]
-
-def snapBlock (rows : Nat → Row) (size i : Nat) : Bool :=
-  let v := rows i
-  let ids := childIds v
-  decide (v.depth < 42) &&
-    (ids.all fun j => decide (j < size ∧ (rows j).parent = i ∧ (rows j).depth = v.depth + 1)) &&
-    withNat (42 - v.depth - 1) fun k => withList (ids.map fun j => (rows j).prime) fun ps =>
-      foldSnapshot rows v.depth i fun r n => valueCut k r n ps
-
-theorem snapBlock_eq (rows : Nat → Row) (size i : Nat) :
-    snapBlock rows size i = blockOk rows size i := by
-  simp only [snapBlock, blockOk, withNat_eq, withList_eq, foldSnapshot_eq, valueCut_eq]
-
-def snapRange (lo width : Nat) : Bool :=
-  (List.range width).all (fun j => snapBlock table 7054 (lo+j))
-
-theorem snapRange_eq (lo width : Nat) : snapRange lo width = rangeOk lo width := by
-  simp only [snapRange, rangeOk, snapBlock_eq]
 
 end Unitary625Search
 
@@ -1362,42 +1301,94 @@ theorem fusedAll_eq (r : Totals) (N B : Nat) (test : Nat → Bool) :
   simp only [fusedAll, valuePossibilities, powerCandidates, composite, withNat_eq, List.all_flatMap,
     List.all_filter, List.all_map, Function.comp_def]
 
-def fusedFast : Nat → Totals → Nat → Bool
+end Unitary625Search
+
+namespace Unitary625Search
+
+def allProducts (test : Nat → Bool) : List Nat → Nat → Nat → Bool
+  | [], cap, d => cap = 0 || test d
+  | c::cs, cap, d =>
+    allProducts test cs cap d &&
+      (c > cap || withNat (cap/c) fun next => withNat (c*d) fun x => allProducts test cs next x)
+
+def geometricAll (mul : Nat) (test : Nat → Bool) : Nat → Nat → Bool
+  | 0, _ => true
+  | k+1, x => test x && withNat (mul*x) (geometricAll mul test k)
+
+def streamAll (r : Totals) (N B : Nat) (test : Nat → Bool) : Bool :=
+  if r.free.contains 0 then fusedAll r N B test else
+  withNat r.ledger fun budget => withNat (B/2) fun half =>
+    allProducts (fun d => geometricAll 5 (fun w =>
+      withNat ((N/w).log2+1) fun lo => withNat ((B/w).log2+1) fun hi =>
+        withNat (2^lo*w) fun start => geometricAll 2 (fun v => withNat (v-1) fun p =>
+          !(decide (N ≤ p ∧ p < B ∧ p ≠ 5 ∧ p ≠ 79 ∧ p ≠ 157 ∧ p ≠ 313) &&
+            !(withNat (suggestedDivisor p) fun f => decide (1 < f ∧ f < p ∧ p % f = 0))) || test p)
+          (hi-lo) start) (budget+1) d) r.free half 1
+
+theorem allProducts_eq (test : Nat → Bool) (cs : List Nat) (cap d : Nat) :
+    allProducts test cs cap d = (cappedPositiveProducts cs cap).all (fun x => test (x*d)) := by
+  induction cs generalizing cap d with
+  | nil =>
+    by_cases h : cap = 0 <;> simp [allProducts, cappedPositiveProducts, h]
+  | cons c cs ih =>
+    by_cases h : c > cap <;>
+      simp [allProducts, cappedPositiveProducts, h, withNat_eq, ih, List.all_append, List.all_map,
+        Function.comp_def, Nat.mul_comm, Nat.mul_left_comm]
+
+theorem geometricAll_eq (mul : Nat) (test : Nat → Bool) (k x : Nat) :
+    geometricAll mul test k x = (List.range k).all (fun i => test (mul^i*x)) := by
+  induction k generalizing x with
+  | zero => rfl
+  | succ k ih =>
+    simp only [geometricAll, withNat_eq, ih, List.range_succ_eq_map, List.all_cons,
+      List.all_map, Function.comp_def, Nat.pow_zero, Nat.one_mul, Nat.pow_succ, Nat.mul_assoc]
+
+theorem streamAll_eq (r : Totals) (N B : Nat) (test : Nat → Bool) :
+    streamAll r N B test = (possibilities r N B).all test := by
+  rw [← fusedAll_eq]
+  unfold streamAll
+  split
+  · rfl
+  · rename_i h
+    have hc : cappedSubProds r.free (B/2) = cappedPositiveProducts r.free (B/2) := if_neg h
+    simp only [fusedAll, hc, withNat_eq, allProducts_eq,
+      geometricAll_eq, Nat.mul_one, Nat.pow_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+
+def streamFast : Nat → Totals → Nat → Bool
   | 0, r, N => withTotals r fun r => tooLarge r || smallTail r (r.free.length+r.ledger) N
   | k+1, r, N => withTotals r fun r =>
     withNat (r.free.length+r.ledger) fun t => withNat (nextThreshold r N) fun J =>
       tooLarge r || smallTail r t J || (withNat (lastThreshold r t J) fun B =>
-        smallTail r t B && fusedAll r J B (fun p => smallTail r t p || fusedFast k (r.add p) (p+1)))
+        smallTail r t B && streamAll r J B (fun p => smallTail r t p || streamFast k (r.add p) (p+1)))
 
-theorem fusedFast_eq (k : Nat) (r : Totals) (N : Nat) : fusedFast k r N = fastAudit k r N := by
+theorem streamFast_eq (k : Nat) (r : Totals) (N : Nat) : streamFast k r N = fastAudit k r N := by
   induction k generalizing r N with
-  | zero => simp only [fusedFast, withTotals_eq, fastAudit]
-  | succ k ih => simp only [fusedFast, withTotals_eq, withNat_eq, fusedAll_eq, ih, fastAudit]
+  | zero => simp only [streamFast, withTotals_eq, fastAudit]
+  | succ k ih => simp only [streamFast, withTotals_eq, withNat_eq, streamAll_eq, ih, fastAudit]
 
-def fusedCut (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) : Bool :=
+def streamCut (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) : Bool :=
   withTotals r fun r => withNat (r.free.length+r.ledger) fun t => withNat (nextThreshold r N) fun J =>
     tooLarge r || smallTail r t J || (withNat (lastThreshold r t J) fun B =>
-      smallTail r t B && fusedAll r J B (fun p =>
-        smallTail r t p || heavy.contains p || fusedFast k (r.add p) (p+1)))
+      smallTail r t B && streamAll r J B (fun p => smallTail r t p || heavy.contains p || streamFast k (r.add p) (p+1)))
 
-theorem fusedCut_eq (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) :
-    fusedCut k r N heavy = cutAudit k r N heavy := by
-  simp only [fusedCut, withTotals_eq, withNat_eq, fusedAll_eq, fusedFast_eq, cutAudit]
+theorem streamCut_eq (k : Nat) (r : Totals) (N : Nat) (heavy : List Nat) :
+    streamCut k r N heavy = cutAudit k r N heavy := by
+  simp only [streamCut, withTotals_eq, withNat_eq, streamAll_eq, streamFast_eq, cutAudit]
 
-def fusedBlock (rows : Nat → Row) (size i : Nat) : Bool :=
+def streamBlock (rows : Nat → Row) (size i : Nat) : Bool :=
   let v := rows i
   let ids := childIds v
   decide (v.depth < 42) &&
     (ids.all fun j => decide (j < size ∧ (rows j).parent = i ∧ (rows j).depth = v.depth + 1)) &&
     withNat (42-v.depth-1) fun k => withList (ids.map fun j => (rows j).prime) fun ps =>
-      foldSnapshot rows v.depth i fun r n => fusedCut k r n ps
+      foldSnapshot rows v.depth i fun r n => streamCut k r n ps
 
-def fusedRange (lo width : Nat) : Bool :=
-  (List.range width).all (fun j => fusedBlock table 7054 (lo+j))
+def streamRange (lo width : Nat) : Bool :=
+  (List.range width).all (fun j => streamBlock table 7054 (lo+j))
 
-theorem fusedRange_eq (lo width : Nat) : fusedRange lo width = rangeOk lo width := by
-  simp only [fusedRange, rangeOk, fusedBlock, blockOk, withNat_eq, withList_eq,
-    foldSnapshot_eq, fusedCut_eq]
+theorem streamRange_eq (lo width : Nat) : streamRange lo width = rangeOk lo width := by
+  simp only [streamRange, rangeOk, streamBlock, blockOk, withNat_eq, withList_eq,
+    foldSnapshot_eq, streamCut_eq]
 
 end Unitary625Search
 
@@ -1489,272 +1480,272 @@ namespace Unitary625Search
 
 set_option maxHeartbeats 0 in
 theorem rows0 : rangeOk 0 8 = true := by
-  rw [← fusedRange_eq 0 8]
+  rw [← streamRange_eq 0 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows8 : rangeOk 8 8 = true := by
-  rw [← fusedRange_eq 8 8]
+  rw [← streamRange_eq 8 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows16 : rangeOk 16 8 = true := by
-  rw [← fusedRange_eq 16 8]
+  rw [← streamRange_eq 16 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows24 : rangeOk 24 8 = true := by
-  rw [← fusedRange_eq 24 8]
+  rw [← streamRange_eq 24 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows32 : rangeOk 32 8 = true := by
-  rw [← fusedRange_eq 32 8]
+  rw [← streamRange_eq 32 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows40 : rangeOk 40 8 = true := by
-  rw [← fusedRange_eq 40 8]
+  rw [← streamRange_eq 40 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows48 : rangeOk 48 8 = true := by
-  rw [← fusedRange_eq 48 8]
+  rw [← streamRange_eq 48 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows56 : rangeOk 56 8 = true := by
-  rw [← fusedRange_eq 56 8]
+  rw [← streamRange_eq 56 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows64 : rangeOk 64 8 = true := by
-  rw [← fusedRange_eq 64 8]
+  rw [← streamRange_eq 64 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows72 : rangeOk 72 8 = true := by
-  rw [← fusedRange_eq 72 8]
+  rw [← streamRange_eq 72 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows80 : rangeOk 80 8 = true := by
-  rw [← fusedRange_eq 80 8]
+  rw [← streamRange_eq 80 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows88 : rangeOk 88 8 = true := by
-  rw [← fusedRange_eq 88 8]
+  rw [← streamRange_eq 88 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows96 : rangeOk 96 8 = true := by
-  rw [← fusedRange_eq 96 8]
+  rw [← streamRange_eq 96 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows104 : rangeOk 104 8 = true := by
-  rw [← fusedRange_eq 104 8]
+  rw [← streamRange_eq 104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows112 : rangeOk 112 8 = true := by
-  rw [← fusedRange_eq 112 8]
+  rw [← streamRange_eq 112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows120 : rangeOk 120 8 = true := by
-  rw [← fusedRange_eq 120 8]
+  rw [← streamRange_eq 120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows128 : rangeOk 128 8 = true := by
-  rw [← fusedRange_eq 128 8]
+  rw [← streamRange_eq 128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows136 : rangeOk 136 8 = true := by
-  rw [← fusedRange_eq 136 8]
+  rw [← streamRange_eq 136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows144 : rangeOk 144 8 = true := by
-  rw [← fusedRange_eq 144 8]
+  rw [← streamRange_eq 144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows152 : rangeOk 152 8 = true := by
-  rw [← fusedRange_eq 152 8]
+  rw [← streamRange_eq 152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows160 : rangeOk 160 8 = true := by
-  rw [← fusedRange_eq 160 8]
+  rw [← streamRange_eq 160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows168 : rangeOk 168 8 = true := by
-  rw [← fusedRange_eq 168 8]
+  rw [← streamRange_eq 168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows176 : rangeOk 176 8 = true := by
-  rw [← fusedRange_eq 176 8]
+  rw [← streamRange_eq 176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows184 : rangeOk 184 8 = true := by
-  rw [← fusedRange_eq 184 8]
+  rw [← streamRange_eq 184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows192 : rangeOk 192 8 = true := by
-  rw [← fusedRange_eq 192 8]
+  rw [← streamRange_eq 192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows200 : rangeOk 200 8 = true := by
-  rw [← fusedRange_eq 200 8]
+  rw [← streamRange_eq 200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows208 : rangeOk 208 8 = true := by
-  rw [← fusedRange_eq 208 8]
+  rw [← streamRange_eq 208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows216 : rangeOk 216 8 = true := by
-  rw [← fusedRange_eq 216 8]
+  rw [← streamRange_eq 216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows224 : rangeOk 224 8 = true := by
-  rw [← fusedRange_eq 224 8]
+  rw [← streamRange_eq 224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows232 : rangeOk 232 8 = true := by
-  rw [← fusedRange_eq 232 8]
+  rw [← streamRange_eq 232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows240 : rangeOk 240 8 = true := by
-  rw [← fusedRange_eq 240 8]
+  rw [← streamRange_eq 240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows248 : rangeOk 248 8 = true := by
-  rw [← fusedRange_eq 248 8]
+  rw [← streamRange_eq 248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows256 : rangeOk 256 8 = true := by
-  rw [← fusedRange_eq 256 8]
+  rw [← streamRange_eq 256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows264 : rangeOk 264 8 = true := by
-  rw [← fusedRange_eq 264 8]
+  rw [← streamRange_eq 264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows272 : rangeOk 272 8 = true := by
-  rw [← fusedRange_eq 272 8]
+  rw [← streamRange_eq 272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows280 : rangeOk 280 8 = true := by
-  rw [← fusedRange_eq 280 8]
+  rw [← streamRange_eq 280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows288 : rangeOk 288 8 = true := by
-  rw [← fusedRange_eq 288 8]
+  rw [← streamRange_eq 288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows296 : rangeOk 296 8 = true := by
-  rw [← fusedRange_eq 296 8]
+  rw [← streamRange_eq 296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows304 : rangeOk 304 8 = true := by
-  rw [← fusedRange_eq 304 8]
+  rw [← streamRange_eq 304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows312 : rangeOk 312 8 = true := by
-  rw [← fusedRange_eq 312 8]
+  rw [← streamRange_eq 312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows320 : rangeOk 320 8 = true := by
-  rw [← fusedRange_eq 320 8]
+  rw [← streamRange_eq 320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows328 : rangeOk 328 8 = true := by
-  rw [← fusedRange_eq 328 8]
+  rw [← streamRange_eq 328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows336 : rangeOk 336 8 = true := by
-  rw [← fusedRange_eq 336 8]
+  rw [← streamRange_eq 336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows344 : rangeOk 344 8 = true := by
-  rw [← fusedRange_eq 344 8]
+  rw [← streamRange_eq 344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows352 : rangeOk 352 8 = true := by
-  rw [← fusedRange_eq 352 8]
+  rw [← streamRange_eq 352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows360 : rangeOk 360 8 = true := by
-  rw [← fusedRange_eq 360 8]
+  rw [← streamRange_eq 360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows368 : rangeOk 368 8 = true := by
-  rw [← fusedRange_eq 368 8]
+  rw [← streamRange_eq 368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows376 : rangeOk 376 8 = true := by
-  rw [← fusedRange_eq 376 8]
+  rw [← streamRange_eq 376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows384 : rangeOk 384 8 = true := by
-  rw [← fusedRange_eq 384 8]
+  rw [← streamRange_eq 384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows392 : rangeOk 392 8 = true := by
-  rw [← fusedRange_eq 392 8]
+  rw [← streamRange_eq 392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows400 : rangeOk 400 8 = true := by
-  rw [← fusedRange_eq 400 8]
+  rw [← streamRange_eq 400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows408 : rangeOk 408 8 = true := by
-  rw [← fusedRange_eq 408 8]
+  rw [← streamRange_eq 408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows416L : rangeOk 416 4 = true := by
-  rw [← fusedRange_eq 416 4]
+  rw [← streamRange_eq 416 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows416R : rangeOk 420 4 = true := by
-  rw [← fusedRange_eq 420 4]
+  rw [← streamRange_eq 420 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1762,12 +1753,12 @@ theorem rows416 : rangeOk 416 8 = true := @range_join 416 4 4 rows416L rows416R
 
 set_option maxHeartbeats 0 in
 theorem rows424L : rangeOk 424 4 = true := by
-  rw [← fusedRange_eq 424 4]
+  rw [← streamRange_eq 424 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows424R : rangeOk 428 4 = true := by
-  rw [← fusedRange_eq 428 4]
+  rw [← streamRange_eq 428 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1775,22 +1766,22 @@ theorem rows424 : rangeOk 424 8 = true := @range_join 424 4 4 rows424L rows424R
 
 set_option maxHeartbeats 0 in
 theorem rows432 : rangeOk 432 8 = true := by
-  rw [← fusedRange_eq 432 8]
+  rw [← streamRange_eq 432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows440 : rangeOk 440 8 = true := by
-  rw [← fusedRange_eq 440 8]
+  rw [← streamRange_eq 440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows448L : rangeOk 448 4 = true := by
-  rw [← fusedRange_eq 448 4]
+  rw [← streamRange_eq 448 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows448R : rangeOk 452 4 = true := by
-  rw [← fusedRange_eq 452 4]
+  rw [← streamRange_eq 452 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1798,12 +1789,12 @@ theorem rows448 : rangeOk 448 8 = true := @range_join 448 4 4 rows448L rows448R
 
 set_option maxHeartbeats 0 in
 theorem rows456L : rangeOk 456 4 = true := by
-  rw [← fusedRange_eq 456 4]
+  rw [← streamRange_eq 456 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows456R : rangeOk 460 4 = true := by
-  rw [← fusedRange_eq 460 4]
+  rw [← streamRange_eq 460 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1811,32 +1802,32 @@ theorem rows456 : rangeOk 456 8 = true := @range_join 456 4 4 rows456L rows456R
 
 set_option maxHeartbeats 0 in
 theorem rows464 : rangeOk 464 8 = true := by
-  rw [← fusedRange_eq 464 8]
+  rw [← streamRange_eq 464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows472 : rangeOk 472 8 = true := by
-  rw [← fusedRange_eq 472 8]
+  rw [← streamRange_eq 472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows480 : rangeOk 480 8 = true := by
-  rw [← fusedRange_eq 480 8]
+  rw [← streamRange_eq 480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows488 : rangeOk 488 8 = true := by
-  rw [← fusedRange_eq 488 8]
+  rw [← streamRange_eq 488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows496L : rangeOk 496 4 = true := by
-  rw [← fusedRange_eq 496 4]
+  rw [← streamRange_eq 496 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows496R : rangeOk 500 4 = true := by
-  rw [← fusedRange_eq 500 4]
+  rw [← streamRange_eq 500 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1844,97 +1835,97 @@ theorem rows496 : rangeOk 496 8 = true := @range_join 496 4 4 rows496L rows496R
 
 set_option maxHeartbeats 0 in
 theorem rows504 : rangeOk 504 8 = true := by
-  rw [← fusedRange_eq 504 8]
+  rw [← streamRange_eq 504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows512 : rangeOk 512 8 = true := by
-  rw [← fusedRange_eq 512 8]
+  rw [← streamRange_eq 512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows520 : rangeOk 520 8 = true := by
-  rw [← fusedRange_eq 520 8]
+  rw [← streamRange_eq 520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows528 : rangeOk 528 8 = true := by
-  rw [← fusedRange_eq 528 8]
+  rw [← streamRange_eq 528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows536 : rangeOk 536 8 = true := by
-  rw [← fusedRange_eq 536 8]
+  rw [← streamRange_eq 536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows544 : rangeOk 544 8 = true := by
-  rw [← fusedRange_eq 544 8]
+  rw [← streamRange_eq 544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows552 : rangeOk 552 8 = true := by
-  rw [← fusedRange_eq 552 8]
+  rw [← streamRange_eq 552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows560 : rangeOk 560 8 = true := by
-  rw [← fusedRange_eq 560 8]
+  rw [← streamRange_eq 560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows568 : rangeOk 568 8 = true := by
-  rw [← fusedRange_eq 568 8]
+  rw [← streamRange_eq 568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows576 : rangeOk 576 8 = true := by
-  rw [← fusedRange_eq 576 8]
+  rw [← streamRange_eq 576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows584 : rangeOk 584 8 = true := by
-  rw [← fusedRange_eq 584 8]
+  rw [← streamRange_eq 584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows592 : rangeOk 592 8 = true := by
-  rw [← fusedRange_eq 592 8]
+  rw [← streamRange_eq 592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows600 : rangeOk 600 8 = true := by
-  rw [← fusedRange_eq 600 8]
+  rw [← streamRange_eq 600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows608 : rangeOk 608 8 = true := by
-  rw [← fusedRange_eq 608 8]
+  rw [← streamRange_eq 608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows616 : rangeOk 616 8 = true := by
-  rw [← fusedRange_eq 616 8]
+  rw [← streamRange_eq 616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows624 : rangeOk 624 8 = true := by
-  rw [← fusedRange_eq 624 8]
+  rw [← streamRange_eq 624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows632 : rangeOk 632 8 = true := by
-  rw [← fusedRange_eq 632 8]
+  rw [← streamRange_eq 632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows640L : rangeOk 640 4 = true := by
-  rw [← fusedRange_eq 640 4]
+  rw [← streamRange_eq 640 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows640R : rangeOk 644 4 = true := by
-  rw [← fusedRange_eq 644 4]
+  rw [← streamRange_eq 644 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1942,32 +1933,32 @@ theorem rows640 : rangeOk 640 8 = true := @range_join 640 4 4 rows640L rows640R
 
 set_option maxHeartbeats 0 in
 theorem rows648 : rangeOk 648 8 = true := by
-  rw [← fusedRange_eq 648 8]
+  rw [← streamRange_eq 648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows656 : rangeOk 656 8 = true := by
-  rw [← fusedRange_eq 656 8]
+  rw [← streamRange_eq 656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows664 : rangeOk 664 8 = true := by
-  rw [← fusedRange_eq 664 8]
+  rw [← streamRange_eq 664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows672 : rangeOk 672 8 = true := by
-  rw [← fusedRange_eq 672 8]
+  rw [← streamRange_eq 672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows680L : rangeOk 680 4 = true := by
-  rw [← fusedRange_eq 680 4]
+  rw [← streamRange_eq 680 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows680R : rangeOk 684 4 = true := by
-  rw [← fusedRange_eq 684 4]
+  rw [← streamRange_eq 684 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1975,12 +1966,12 @@ theorem rows680 : rangeOk 680 8 = true := @range_join 680 4 4 rows680L rows680R
 
 set_option maxHeartbeats 0 in
 theorem rows688L : rangeOk 688 4 = true := by
-  rw [← fusedRange_eq 688 4]
+  rw [← streamRange_eq 688 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows688R : rangeOk 692 4 = true := by
-  rw [← fusedRange_eq 692 4]
+  rw [← streamRange_eq 692 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -1988,12 +1979,12 @@ theorem rows688 : rangeOk 688 8 = true := @range_join 688 4 4 rows688L rows688R
 
 set_option maxHeartbeats 0 in
 theorem rows696L : rangeOk 696 4 = true := by
-  rw [← fusedRange_eq 696 4]
+  rw [← streamRange_eq 696 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows696R : rangeOk 700 4 = true := by
-  rw [← fusedRange_eq 700 4]
+  rw [← streamRange_eq 700 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2001,12 +1992,12 @@ theorem rows696 : rangeOk 696 8 = true := @range_join 696 4 4 rows696L rows696R
 
 set_option maxHeartbeats 0 in
 theorem rows704L : rangeOk 704 4 = true := by
-  rw [← fusedRange_eq 704 4]
+  rw [← streamRange_eq 704 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows704R : rangeOk 708 4 = true := by
-  rw [← fusedRange_eq 708 4]
+  rw [← streamRange_eq 708 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2014,12 +2005,12 @@ theorem rows704 : rangeOk 704 8 = true := @range_join 704 4 4 rows704L rows704R
 
 set_option maxHeartbeats 0 in
 theorem rows712L : rangeOk 712 4 = true := by
-  rw [← fusedRange_eq 712 4]
+  rw [← streamRange_eq 712 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows712R : rangeOk 716 4 = true := by
-  rw [← fusedRange_eq 716 4]
+  rw [← streamRange_eq 716 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2027,12 +2018,12 @@ theorem rows712 : rangeOk 712 8 = true := @range_join 712 4 4 rows712L rows712R
 
 set_option maxHeartbeats 0 in
 theorem rows720L : rangeOk 720 4 = true := by
-  rw [← fusedRange_eq 720 4]
+  rw [← streamRange_eq 720 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows720R : rangeOk 724 4 = true := by
-  rw [← fusedRange_eq 724 4]
+  rw [← streamRange_eq 724 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2040,12 +2031,12 @@ theorem rows720 : rangeOk 720 8 = true := @range_join 720 4 4 rows720L rows720R
 
 set_option maxHeartbeats 0 in
 theorem rows728L : rangeOk 728 4 = true := by
-  rw [← fusedRange_eq 728 4]
+  rw [← streamRange_eq 728 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows728R : rangeOk 732 4 = true := by
-  rw [← fusedRange_eq 732 4]
+  rw [← streamRange_eq 732 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2053,22 +2044,22 @@ theorem rows728 : rangeOk 728 8 = true := @range_join 728 4 4 rows728L rows728R
 
 set_option maxHeartbeats 0 in
 theorem rows736 : rangeOk 736 8 = true := by
-  rw [← fusedRange_eq 736 8]
+  rw [← streamRange_eq 736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows744 : rangeOk 744 8 = true := by
-  rw [← fusedRange_eq 744 8]
+  rw [← streamRange_eq 744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows752L : rangeOk 752 4 = true := by
-  rw [← fusedRange_eq 752 4]
+  rw [← streamRange_eq 752 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows752R : rangeOk 756 4 = true := by
-  rw [← fusedRange_eq 756 4]
+  rw [← streamRange_eq 756 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2076,12 +2067,12 @@ theorem rows752 : rangeOk 752 8 = true := @range_join 752 4 4 rows752L rows752R
 
 set_option maxHeartbeats 0 in
 theorem rows760L : rangeOk 760 4 = true := by
-  rw [← fusedRange_eq 760 4]
+  rw [← streamRange_eq 760 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows760R : rangeOk 764 4 = true := by
-  rw [← fusedRange_eq 764 4]
+  rw [← streamRange_eq 764 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2089,12 +2080,12 @@ theorem rows760 : rangeOk 760 8 = true := @range_join 760 4 4 rows760L rows760R
 
 set_option maxHeartbeats 0 in
 theorem rows768L : rangeOk 768 4 = true := by
-  rw [← fusedRange_eq 768 4]
+  rw [← streamRange_eq 768 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows768R : rangeOk 772 4 = true := by
-  rw [← fusedRange_eq 772 4]
+  rw [← streamRange_eq 772 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2102,12 +2093,12 @@ theorem rows768 : rangeOk 768 8 = true := @range_join 768 4 4 rows768L rows768R
 
 set_option maxHeartbeats 0 in
 theorem rows776L : rangeOk 776 4 = true := by
-  rw [← fusedRange_eq 776 4]
+  rw [← streamRange_eq 776 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows776R : rangeOk 780 4 = true := by
-  rw [← fusedRange_eq 780 4]
+  rw [← streamRange_eq 780 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -2115,2632 +2106,2632 @@ theorem rows776 : rangeOk 776 8 = true := @range_join 776 4 4 rows776L rows776R
 
 set_option maxHeartbeats 0 in
 theorem rows784 : rangeOk 784 8 = true := by
-  rw [← fusedRange_eq 784 8]
+  rw [← streamRange_eq 784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows792 : rangeOk 792 8 = true := by
-  rw [← fusedRange_eq 792 8]
+  rw [← streamRange_eq 792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows800 : rangeOk 800 8 = true := by
-  rw [← fusedRange_eq 800 8]
+  rw [← streamRange_eq 800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows808 : rangeOk 808 8 = true := by
-  rw [← fusedRange_eq 808 8]
+  rw [← streamRange_eq 808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows816 : rangeOk 816 8 = true := by
-  rw [← fusedRange_eq 816 8]
+  rw [← streamRange_eq 816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows824 : rangeOk 824 8 = true := by
-  rw [← fusedRange_eq 824 8]
+  rw [← streamRange_eq 824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows832 : rangeOk 832 8 = true := by
-  rw [← fusedRange_eq 832 8]
+  rw [← streamRange_eq 832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows840 : rangeOk 840 8 = true := by
-  rw [← fusedRange_eq 840 8]
+  rw [← streamRange_eq 840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows848 : rangeOk 848 8 = true := by
-  rw [← fusedRange_eq 848 8]
+  rw [← streamRange_eq 848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows856 : rangeOk 856 8 = true := by
-  rw [← fusedRange_eq 856 8]
+  rw [← streamRange_eq 856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows864 : rangeOk 864 8 = true := by
-  rw [← fusedRange_eq 864 8]
+  rw [← streamRange_eq 864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows872 : rangeOk 872 8 = true := by
-  rw [← fusedRange_eq 872 8]
+  rw [← streamRange_eq 872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows880 : rangeOk 880 8 = true := by
-  rw [← fusedRange_eq 880 8]
+  rw [← streamRange_eq 880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows888 : rangeOk 888 8 = true := by
-  rw [← fusedRange_eq 888 8]
+  rw [← streamRange_eq 888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows896 : rangeOk 896 8 = true := by
-  rw [← fusedRange_eq 896 8]
+  rw [← streamRange_eq 896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows904 : rangeOk 904 8 = true := by
-  rw [← fusedRange_eq 904 8]
+  rw [← streamRange_eq 904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows912 : rangeOk 912 8 = true := by
-  rw [← fusedRange_eq 912 8]
+  rw [← streamRange_eq 912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows920 : rangeOk 920 8 = true := by
-  rw [← fusedRange_eq 920 8]
+  rw [← streamRange_eq 920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows928 : rangeOk 928 8 = true := by
-  rw [← fusedRange_eq 928 8]
+  rw [← streamRange_eq 928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows936 : rangeOk 936 8 = true := by
-  rw [← fusedRange_eq 936 8]
+  rw [← streamRange_eq 936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows944 : rangeOk 944 8 = true := by
-  rw [← fusedRange_eq 944 8]
+  rw [← streamRange_eq 944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows952 : rangeOk 952 8 = true := by
-  rw [← fusedRange_eq 952 8]
+  rw [← streamRange_eq 952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows960 : rangeOk 960 8 = true := by
-  rw [← fusedRange_eq 960 8]
+  rw [← streamRange_eq 960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows968 : rangeOk 968 8 = true := by
-  rw [← fusedRange_eq 968 8]
+  rw [← streamRange_eq 968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows976 : rangeOk 976 8 = true := by
-  rw [← fusedRange_eq 976 8]
+  rw [← streamRange_eq 976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows984 : rangeOk 984 8 = true := by
-  rw [← fusedRange_eq 984 8]
+  rw [← streamRange_eq 984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows992 : rangeOk 992 8 = true := by
-  rw [← fusedRange_eq 992 8]
+  rw [← streamRange_eq 992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1000 : rangeOk 1000 8 = true := by
-  rw [← fusedRange_eq 1000 8]
+  rw [← streamRange_eq 1000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1008 : rangeOk 1008 8 = true := by
-  rw [← fusedRange_eq 1008 8]
+  rw [← streamRange_eq 1008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1016 : rangeOk 1016 8 = true := by
-  rw [← fusedRange_eq 1016 8]
+  rw [← streamRange_eq 1016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1024 : rangeOk 1024 8 = true := by
-  rw [← fusedRange_eq 1024 8]
+  rw [← streamRange_eq 1024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1032 : rangeOk 1032 8 = true := by
-  rw [← fusedRange_eq 1032 8]
+  rw [← streamRange_eq 1032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1040 : rangeOk 1040 8 = true := by
-  rw [← fusedRange_eq 1040 8]
+  rw [← streamRange_eq 1040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1048 : rangeOk 1048 8 = true := by
-  rw [← fusedRange_eq 1048 8]
+  rw [← streamRange_eq 1048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1056 : rangeOk 1056 8 = true := by
-  rw [← fusedRange_eq 1056 8]
+  rw [← streamRange_eq 1056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1064 : rangeOk 1064 8 = true := by
-  rw [← fusedRange_eq 1064 8]
+  rw [← streamRange_eq 1064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1072 : rangeOk 1072 8 = true := by
-  rw [← fusedRange_eq 1072 8]
+  rw [← streamRange_eq 1072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1080 : rangeOk 1080 8 = true := by
-  rw [← fusedRange_eq 1080 8]
+  rw [← streamRange_eq 1080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1088 : rangeOk 1088 8 = true := by
-  rw [← fusedRange_eq 1088 8]
+  rw [← streamRange_eq 1088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1096 : rangeOk 1096 8 = true := by
-  rw [← fusedRange_eq 1096 8]
+  rw [← streamRange_eq 1096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1104 : rangeOk 1104 8 = true := by
-  rw [← fusedRange_eq 1104 8]
+  rw [← streamRange_eq 1104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1112 : rangeOk 1112 8 = true := by
-  rw [← fusedRange_eq 1112 8]
+  rw [← streamRange_eq 1112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1120 : rangeOk 1120 8 = true := by
-  rw [← fusedRange_eq 1120 8]
+  rw [← streamRange_eq 1120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1128 : rangeOk 1128 8 = true := by
-  rw [← fusedRange_eq 1128 8]
+  rw [← streamRange_eq 1128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1136 : rangeOk 1136 8 = true := by
-  rw [← fusedRange_eq 1136 8]
+  rw [← streamRange_eq 1136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1144 : rangeOk 1144 8 = true := by
-  rw [← fusedRange_eq 1144 8]
+  rw [← streamRange_eq 1144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1152 : rangeOk 1152 8 = true := by
-  rw [← fusedRange_eq 1152 8]
+  rw [← streamRange_eq 1152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1160 : rangeOk 1160 8 = true := by
-  rw [← fusedRange_eq 1160 8]
+  rw [← streamRange_eq 1160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1168 : rangeOk 1168 8 = true := by
-  rw [← fusedRange_eq 1168 8]
+  rw [← streamRange_eq 1168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1176 : rangeOk 1176 8 = true := by
-  rw [← fusedRange_eq 1176 8]
+  rw [← streamRange_eq 1176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1184 : rangeOk 1184 8 = true := by
-  rw [← fusedRange_eq 1184 8]
+  rw [← streamRange_eq 1184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1192 : rangeOk 1192 8 = true := by
-  rw [← fusedRange_eq 1192 8]
+  rw [← streamRange_eq 1192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1200 : rangeOk 1200 8 = true := by
-  rw [← fusedRange_eq 1200 8]
+  rw [← streamRange_eq 1200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1208 : rangeOk 1208 8 = true := by
-  rw [← fusedRange_eq 1208 8]
+  rw [← streamRange_eq 1208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1216 : rangeOk 1216 8 = true := by
-  rw [← fusedRange_eq 1216 8]
+  rw [← streamRange_eq 1216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1224 : rangeOk 1224 8 = true := by
-  rw [← fusedRange_eq 1224 8]
+  rw [← streamRange_eq 1224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1232 : rangeOk 1232 8 = true := by
-  rw [← fusedRange_eq 1232 8]
+  rw [← streamRange_eq 1232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1240 : rangeOk 1240 8 = true := by
-  rw [← fusedRange_eq 1240 8]
+  rw [← streamRange_eq 1240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1248 : rangeOk 1248 8 = true := by
-  rw [← fusedRange_eq 1248 8]
+  rw [← streamRange_eq 1248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1256 : rangeOk 1256 8 = true := by
-  rw [← fusedRange_eq 1256 8]
+  rw [← streamRange_eq 1256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1264 : rangeOk 1264 8 = true := by
-  rw [← fusedRange_eq 1264 8]
+  rw [← streamRange_eq 1264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1272 : rangeOk 1272 8 = true := by
-  rw [← fusedRange_eq 1272 8]
+  rw [← streamRange_eq 1272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1280 : rangeOk 1280 8 = true := by
-  rw [← fusedRange_eq 1280 8]
+  rw [← streamRange_eq 1280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1288 : rangeOk 1288 8 = true := by
-  rw [← fusedRange_eq 1288 8]
+  rw [← streamRange_eq 1288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1296 : rangeOk 1296 8 = true := by
-  rw [← fusedRange_eq 1296 8]
+  rw [← streamRange_eq 1296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1304 : rangeOk 1304 8 = true := by
-  rw [← fusedRange_eq 1304 8]
+  rw [← streamRange_eq 1304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1312 : rangeOk 1312 8 = true := by
-  rw [← fusedRange_eq 1312 8]
+  rw [← streamRange_eq 1312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1320 : rangeOk 1320 8 = true := by
-  rw [← fusedRange_eq 1320 8]
+  rw [← streamRange_eq 1320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1328 : rangeOk 1328 8 = true := by
-  rw [← fusedRange_eq 1328 8]
+  rw [← streamRange_eq 1328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1336 : rangeOk 1336 8 = true := by
-  rw [← fusedRange_eq 1336 8]
+  rw [← streamRange_eq 1336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1344 : rangeOk 1344 8 = true := by
-  rw [← fusedRange_eq 1344 8]
+  rw [← streamRange_eq 1344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1352 : rangeOk 1352 8 = true := by
-  rw [← fusedRange_eq 1352 8]
+  rw [← streamRange_eq 1352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1360 : rangeOk 1360 8 = true := by
-  rw [← fusedRange_eq 1360 8]
+  rw [← streamRange_eq 1360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1368 : rangeOk 1368 8 = true := by
-  rw [← fusedRange_eq 1368 8]
+  rw [← streamRange_eq 1368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1376 : rangeOk 1376 8 = true := by
-  rw [← fusedRange_eq 1376 8]
+  rw [← streamRange_eq 1376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1384 : rangeOk 1384 8 = true := by
-  rw [← fusedRange_eq 1384 8]
+  rw [← streamRange_eq 1384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1392 : rangeOk 1392 8 = true := by
-  rw [← fusedRange_eq 1392 8]
+  rw [← streamRange_eq 1392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1400 : rangeOk 1400 8 = true := by
-  rw [← fusedRange_eq 1400 8]
+  rw [← streamRange_eq 1400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1408 : rangeOk 1408 8 = true := by
-  rw [← fusedRange_eq 1408 8]
+  rw [← streamRange_eq 1408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1416 : rangeOk 1416 8 = true := by
-  rw [← fusedRange_eq 1416 8]
+  rw [← streamRange_eq 1416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1424 : rangeOk 1424 8 = true := by
-  rw [← fusedRange_eq 1424 8]
+  rw [← streamRange_eq 1424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1432 : rangeOk 1432 8 = true := by
-  rw [← fusedRange_eq 1432 8]
+  rw [← streamRange_eq 1432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1440 : rangeOk 1440 8 = true := by
-  rw [← fusedRange_eq 1440 8]
+  rw [← streamRange_eq 1440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1448 : rangeOk 1448 8 = true := by
-  rw [← fusedRange_eq 1448 8]
+  rw [← streamRange_eq 1448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1456 : rangeOk 1456 8 = true := by
-  rw [← fusedRange_eq 1456 8]
+  rw [← streamRange_eq 1456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1464 : rangeOk 1464 8 = true := by
-  rw [← fusedRange_eq 1464 8]
+  rw [← streamRange_eq 1464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1472 : rangeOk 1472 8 = true := by
-  rw [← fusedRange_eq 1472 8]
+  rw [← streamRange_eq 1472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1480 : rangeOk 1480 8 = true := by
-  rw [← fusedRange_eq 1480 8]
+  rw [← streamRange_eq 1480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1488 : rangeOk 1488 8 = true := by
-  rw [← fusedRange_eq 1488 8]
+  rw [← streamRange_eq 1488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1496 : rangeOk 1496 8 = true := by
-  rw [← fusedRange_eq 1496 8]
+  rw [← streamRange_eq 1496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1504 : rangeOk 1504 8 = true := by
-  rw [← fusedRange_eq 1504 8]
+  rw [← streamRange_eq 1504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1512 : rangeOk 1512 8 = true := by
-  rw [← fusedRange_eq 1512 8]
+  rw [← streamRange_eq 1512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1520 : rangeOk 1520 8 = true := by
-  rw [← fusedRange_eq 1520 8]
+  rw [← streamRange_eq 1520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1528 : rangeOk 1528 8 = true := by
-  rw [← fusedRange_eq 1528 8]
+  rw [← streamRange_eq 1528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1536 : rangeOk 1536 8 = true := by
-  rw [← fusedRange_eq 1536 8]
+  rw [← streamRange_eq 1536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1544 : rangeOk 1544 8 = true := by
-  rw [← fusedRange_eq 1544 8]
+  rw [← streamRange_eq 1544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1552 : rangeOk 1552 8 = true := by
-  rw [← fusedRange_eq 1552 8]
+  rw [← streamRange_eq 1552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1560 : rangeOk 1560 8 = true := by
-  rw [← fusedRange_eq 1560 8]
+  rw [← streamRange_eq 1560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1568 : rangeOk 1568 8 = true := by
-  rw [← fusedRange_eq 1568 8]
+  rw [← streamRange_eq 1568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1576 : rangeOk 1576 8 = true := by
-  rw [← fusedRange_eq 1576 8]
+  rw [← streamRange_eq 1576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1584 : rangeOk 1584 8 = true := by
-  rw [← fusedRange_eq 1584 8]
+  rw [← streamRange_eq 1584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1592 : rangeOk 1592 8 = true := by
-  rw [← fusedRange_eq 1592 8]
+  rw [← streamRange_eq 1592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1600 : rangeOk 1600 8 = true := by
-  rw [← fusedRange_eq 1600 8]
+  rw [← streamRange_eq 1600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1608 : rangeOk 1608 8 = true := by
-  rw [← fusedRange_eq 1608 8]
+  rw [← streamRange_eq 1608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1616 : rangeOk 1616 8 = true := by
-  rw [← fusedRange_eq 1616 8]
+  rw [← streamRange_eq 1616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1624 : rangeOk 1624 8 = true := by
-  rw [← fusedRange_eq 1624 8]
+  rw [← streamRange_eq 1624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1632 : rangeOk 1632 8 = true := by
-  rw [← fusedRange_eq 1632 8]
+  rw [← streamRange_eq 1632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1640 : rangeOk 1640 8 = true := by
-  rw [← fusedRange_eq 1640 8]
+  rw [← streamRange_eq 1640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1648 : rangeOk 1648 8 = true := by
-  rw [← fusedRange_eq 1648 8]
+  rw [← streamRange_eq 1648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1656 : rangeOk 1656 8 = true := by
-  rw [← fusedRange_eq 1656 8]
+  rw [← streamRange_eq 1656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1664 : rangeOk 1664 8 = true := by
-  rw [← fusedRange_eq 1664 8]
+  rw [← streamRange_eq 1664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1672 : rangeOk 1672 8 = true := by
-  rw [← fusedRange_eq 1672 8]
+  rw [← streamRange_eq 1672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1680 : rangeOk 1680 8 = true := by
-  rw [← fusedRange_eq 1680 8]
+  rw [← streamRange_eq 1680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1688 : rangeOk 1688 8 = true := by
-  rw [← fusedRange_eq 1688 8]
+  rw [← streamRange_eq 1688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1696 : rangeOk 1696 8 = true := by
-  rw [← fusedRange_eq 1696 8]
+  rw [← streamRange_eq 1696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1704 : rangeOk 1704 8 = true := by
-  rw [← fusedRange_eq 1704 8]
+  rw [← streamRange_eq 1704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1712 : rangeOk 1712 8 = true := by
-  rw [← fusedRange_eq 1712 8]
+  rw [← streamRange_eq 1712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1720 : rangeOk 1720 8 = true := by
-  rw [← fusedRange_eq 1720 8]
+  rw [← streamRange_eq 1720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1728 : rangeOk 1728 8 = true := by
-  rw [← fusedRange_eq 1728 8]
+  rw [← streamRange_eq 1728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1736 : rangeOk 1736 8 = true := by
-  rw [← fusedRange_eq 1736 8]
+  rw [← streamRange_eq 1736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1744 : rangeOk 1744 8 = true := by
-  rw [← fusedRange_eq 1744 8]
+  rw [← streamRange_eq 1744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1752 : rangeOk 1752 8 = true := by
-  rw [← fusedRange_eq 1752 8]
+  rw [← streamRange_eq 1752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1760 : rangeOk 1760 8 = true := by
-  rw [← fusedRange_eq 1760 8]
+  rw [← streamRange_eq 1760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1768 : rangeOk 1768 8 = true := by
-  rw [← fusedRange_eq 1768 8]
+  rw [← streamRange_eq 1768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1776 : rangeOk 1776 8 = true := by
-  rw [← fusedRange_eq 1776 8]
+  rw [← streamRange_eq 1776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1784 : rangeOk 1784 8 = true := by
-  rw [← fusedRange_eq 1784 8]
+  rw [← streamRange_eq 1784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1792 : rangeOk 1792 8 = true := by
-  rw [← fusedRange_eq 1792 8]
+  rw [← streamRange_eq 1792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1800 : rangeOk 1800 8 = true := by
-  rw [← fusedRange_eq 1800 8]
+  rw [← streamRange_eq 1800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1808 : rangeOk 1808 8 = true := by
-  rw [← fusedRange_eq 1808 8]
+  rw [← streamRange_eq 1808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1816 : rangeOk 1816 8 = true := by
-  rw [← fusedRange_eq 1816 8]
+  rw [← streamRange_eq 1816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1824 : rangeOk 1824 8 = true := by
-  rw [← fusedRange_eq 1824 8]
+  rw [← streamRange_eq 1824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1832 : rangeOk 1832 8 = true := by
-  rw [← fusedRange_eq 1832 8]
+  rw [← streamRange_eq 1832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1840 : rangeOk 1840 8 = true := by
-  rw [← fusedRange_eq 1840 8]
+  rw [← streamRange_eq 1840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1848 : rangeOk 1848 8 = true := by
-  rw [← fusedRange_eq 1848 8]
+  rw [← streamRange_eq 1848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1856 : rangeOk 1856 8 = true := by
-  rw [← fusedRange_eq 1856 8]
+  rw [← streamRange_eq 1856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1864 : rangeOk 1864 8 = true := by
-  rw [← fusedRange_eq 1864 8]
+  rw [← streamRange_eq 1864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1872 : rangeOk 1872 8 = true := by
-  rw [← fusedRange_eq 1872 8]
+  rw [← streamRange_eq 1872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1880 : rangeOk 1880 8 = true := by
-  rw [← fusedRange_eq 1880 8]
+  rw [← streamRange_eq 1880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1888 : rangeOk 1888 8 = true := by
-  rw [← fusedRange_eq 1888 8]
+  rw [← streamRange_eq 1888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1896 : rangeOk 1896 8 = true := by
-  rw [← fusedRange_eq 1896 8]
+  rw [← streamRange_eq 1896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1904 : rangeOk 1904 8 = true := by
-  rw [← fusedRange_eq 1904 8]
+  rw [← streamRange_eq 1904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1912 : rangeOk 1912 8 = true := by
-  rw [← fusedRange_eq 1912 8]
+  rw [← streamRange_eq 1912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1920 : rangeOk 1920 8 = true := by
-  rw [← fusedRange_eq 1920 8]
+  rw [← streamRange_eq 1920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1928 : rangeOk 1928 8 = true := by
-  rw [← fusedRange_eq 1928 8]
+  rw [← streamRange_eq 1928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1936 : rangeOk 1936 8 = true := by
-  rw [← fusedRange_eq 1936 8]
+  rw [← streamRange_eq 1936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1944 : rangeOk 1944 8 = true := by
-  rw [← fusedRange_eq 1944 8]
+  rw [← streamRange_eq 1944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1952 : rangeOk 1952 8 = true := by
-  rw [← fusedRange_eq 1952 8]
+  rw [← streamRange_eq 1952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1960 : rangeOk 1960 8 = true := by
-  rw [← fusedRange_eq 1960 8]
+  rw [← streamRange_eq 1960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1968 : rangeOk 1968 8 = true := by
-  rw [← fusedRange_eq 1968 8]
+  rw [← streamRange_eq 1968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1976 : rangeOk 1976 8 = true := by
-  rw [← fusedRange_eq 1976 8]
+  rw [← streamRange_eq 1976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1984 : rangeOk 1984 8 = true := by
-  rw [← fusedRange_eq 1984 8]
+  rw [← streamRange_eq 1984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows1992 : rangeOk 1992 8 = true := by
-  rw [← fusedRange_eq 1992 8]
+  rw [← streamRange_eq 1992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2000 : rangeOk 2000 8 = true := by
-  rw [← fusedRange_eq 2000 8]
+  rw [← streamRange_eq 2000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2008 : rangeOk 2008 8 = true := by
-  rw [← fusedRange_eq 2008 8]
+  rw [← streamRange_eq 2008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2016 : rangeOk 2016 8 = true := by
-  rw [← fusedRange_eq 2016 8]
+  rw [← streamRange_eq 2016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2024 : rangeOk 2024 8 = true := by
-  rw [← fusedRange_eq 2024 8]
+  rw [← streamRange_eq 2024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2032 : rangeOk 2032 8 = true := by
-  rw [← fusedRange_eq 2032 8]
+  rw [← streamRange_eq 2032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2040 : rangeOk 2040 8 = true := by
-  rw [← fusedRange_eq 2040 8]
+  rw [← streamRange_eq 2040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2048 : rangeOk 2048 8 = true := by
-  rw [← fusedRange_eq 2048 8]
+  rw [← streamRange_eq 2048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2056 : rangeOk 2056 8 = true := by
-  rw [← fusedRange_eq 2056 8]
+  rw [← streamRange_eq 2056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2064 : rangeOk 2064 8 = true := by
-  rw [← fusedRange_eq 2064 8]
+  rw [← streamRange_eq 2064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2072 : rangeOk 2072 8 = true := by
-  rw [← fusedRange_eq 2072 8]
+  rw [← streamRange_eq 2072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2080 : rangeOk 2080 8 = true := by
-  rw [← fusedRange_eq 2080 8]
+  rw [← streamRange_eq 2080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2088 : rangeOk 2088 8 = true := by
-  rw [← fusedRange_eq 2088 8]
+  rw [← streamRange_eq 2088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2096 : rangeOk 2096 8 = true := by
-  rw [← fusedRange_eq 2096 8]
+  rw [← streamRange_eq 2096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2104 : rangeOk 2104 8 = true := by
-  rw [← fusedRange_eq 2104 8]
+  rw [← streamRange_eq 2104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2112 : rangeOk 2112 8 = true := by
-  rw [← fusedRange_eq 2112 8]
+  rw [← streamRange_eq 2112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2120 : rangeOk 2120 8 = true := by
-  rw [← fusedRange_eq 2120 8]
+  rw [← streamRange_eq 2120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2128 : rangeOk 2128 8 = true := by
-  rw [← fusedRange_eq 2128 8]
+  rw [← streamRange_eq 2128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2136 : rangeOk 2136 8 = true := by
-  rw [← fusedRange_eq 2136 8]
+  rw [← streamRange_eq 2136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2144 : rangeOk 2144 8 = true := by
-  rw [← fusedRange_eq 2144 8]
+  rw [← streamRange_eq 2144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2152 : rangeOk 2152 8 = true := by
-  rw [← fusedRange_eq 2152 8]
+  rw [← streamRange_eq 2152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2160 : rangeOk 2160 8 = true := by
-  rw [← fusedRange_eq 2160 8]
+  rw [← streamRange_eq 2160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2168 : rangeOk 2168 8 = true := by
-  rw [← fusedRange_eq 2168 8]
+  rw [← streamRange_eq 2168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2176 : rangeOk 2176 8 = true := by
-  rw [← fusedRange_eq 2176 8]
+  rw [← streamRange_eq 2176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2184 : rangeOk 2184 8 = true := by
-  rw [← fusedRange_eq 2184 8]
+  rw [← streamRange_eq 2184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2192 : rangeOk 2192 8 = true := by
-  rw [← fusedRange_eq 2192 8]
+  rw [← streamRange_eq 2192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2200 : rangeOk 2200 8 = true := by
-  rw [← fusedRange_eq 2200 8]
+  rw [← streamRange_eq 2200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2208 : rangeOk 2208 8 = true := by
-  rw [← fusedRange_eq 2208 8]
+  rw [← streamRange_eq 2208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2216 : rangeOk 2216 8 = true := by
-  rw [← fusedRange_eq 2216 8]
+  rw [← streamRange_eq 2216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2224 : rangeOk 2224 8 = true := by
-  rw [← fusedRange_eq 2224 8]
+  rw [← streamRange_eq 2224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2232 : rangeOk 2232 8 = true := by
-  rw [← fusedRange_eq 2232 8]
+  rw [← streamRange_eq 2232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2240 : rangeOk 2240 8 = true := by
-  rw [← fusedRange_eq 2240 8]
+  rw [← streamRange_eq 2240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2248 : rangeOk 2248 8 = true := by
-  rw [← fusedRange_eq 2248 8]
+  rw [← streamRange_eq 2248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2256 : rangeOk 2256 8 = true := by
-  rw [← fusedRange_eq 2256 8]
+  rw [← streamRange_eq 2256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2264 : rangeOk 2264 8 = true := by
-  rw [← fusedRange_eq 2264 8]
+  rw [← streamRange_eq 2264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2272 : rangeOk 2272 8 = true := by
-  rw [← fusedRange_eq 2272 8]
+  rw [← streamRange_eq 2272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2280 : rangeOk 2280 8 = true := by
-  rw [← fusedRange_eq 2280 8]
+  rw [← streamRange_eq 2280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2288 : rangeOk 2288 8 = true := by
-  rw [← fusedRange_eq 2288 8]
+  rw [← streamRange_eq 2288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2296 : rangeOk 2296 8 = true := by
-  rw [← fusedRange_eq 2296 8]
+  rw [← streamRange_eq 2296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2304 : rangeOk 2304 8 = true := by
-  rw [← fusedRange_eq 2304 8]
+  rw [← streamRange_eq 2304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2312 : rangeOk 2312 8 = true := by
-  rw [← fusedRange_eq 2312 8]
+  rw [← streamRange_eq 2312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2320 : rangeOk 2320 8 = true := by
-  rw [← fusedRange_eq 2320 8]
+  rw [← streamRange_eq 2320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2328 : rangeOk 2328 8 = true := by
-  rw [← fusedRange_eq 2328 8]
+  rw [← streamRange_eq 2328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2336 : rangeOk 2336 8 = true := by
-  rw [← fusedRange_eq 2336 8]
+  rw [← streamRange_eq 2336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2344 : rangeOk 2344 8 = true := by
-  rw [← fusedRange_eq 2344 8]
+  rw [← streamRange_eq 2344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2352 : rangeOk 2352 8 = true := by
-  rw [← fusedRange_eq 2352 8]
+  rw [← streamRange_eq 2352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2360 : rangeOk 2360 8 = true := by
-  rw [← fusedRange_eq 2360 8]
+  rw [← streamRange_eq 2360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2368 : rangeOk 2368 8 = true := by
-  rw [← fusedRange_eq 2368 8]
+  rw [← streamRange_eq 2368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2376 : rangeOk 2376 8 = true := by
-  rw [← fusedRange_eq 2376 8]
+  rw [← streamRange_eq 2376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2384 : rangeOk 2384 8 = true := by
-  rw [← fusedRange_eq 2384 8]
+  rw [← streamRange_eq 2384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2392 : rangeOk 2392 8 = true := by
-  rw [← fusedRange_eq 2392 8]
+  rw [← streamRange_eq 2392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2400 : rangeOk 2400 8 = true := by
-  rw [← fusedRange_eq 2400 8]
+  rw [← streamRange_eq 2400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2408 : rangeOk 2408 8 = true := by
-  rw [← fusedRange_eq 2408 8]
+  rw [← streamRange_eq 2408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2416 : rangeOk 2416 8 = true := by
-  rw [← fusedRange_eq 2416 8]
+  rw [← streamRange_eq 2416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2424 : rangeOk 2424 8 = true := by
-  rw [← fusedRange_eq 2424 8]
+  rw [← streamRange_eq 2424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2432 : rangeOk 2432 8 = true := by
-  rw [← fusedRange_eq 2432 8]
+  rw [← streamRange_eq 2432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2440 : rangeOk 2440 8 = true := by
-  rw [← fusedRange_eq 2440 8]
+  rw [← streamRange_eq 2440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2448 : rangeOk 2448 8 = true := by
-  rw [← fusedRange_eq 2448 8]
+  rw [← streamRange_eq 2448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2456 : rangeOk 2456 8 = true := by
-  rw [← fusedRange_eq 2456 8]
+  rw [← streamRange_eq 2456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2464 : rangeOk 2464 8 = true := by
-  rw [← fusedRange_eq 2464 8]
+  rw [← streamRange_eq 2464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2472 : rangeOk 2472 8 = true := by
-  rw [← fusedRange_eq 2472 8]
+  rw [← streamRange_eq 2472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2480 : rangeOk 2480 8 = true := by
-  rw [← fusedRange_eq 2480 8]
+  rw [← streamRange_eq 2480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2488 : rangeOk 2488 8 = true := by
-  rw [← fusedRange_eq 2488 8]
+  rw [← streamRange_eq 2488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2496 : rangeOk 2496 8 = true := by
-  rw [← fusedRange_eq 2496 8]
+  rw [← streamRange_eq 2496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2504 : rangeOk 2504 8 = true := by
-  rw [← fusedRange_eq 2504 8]
+  rw [← streamRange_eq 2504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2512 : rangeOk 2512 8 = true := by
-  rw [← fusedRange_eq 2512 8]
+  rw [← streamRange_eq 2512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2520 : rangeOk 2520 8 = true := by
-  rw [← fusedRange_eq 2520 8]
+  rw [← streamRange_eq 2520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2528 : rangeOk 2528 8 = true := by
-  rw [← fusedRange_eq 2528 8]
+  rw [← streamRange_eq 2528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2536 : rangeOk 2536 8 = true := by
-  rw [← fusedRange_eq 2536 8]
+  rw [← streamRange_eq 2536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2544 : rangeOk 2544 8 = true := by
-  rw [← fusedRange_eq 2544 8]
+  rw [← streamRange_eq 2544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2552 : rangeOk 2552 8 = true := by
-  rw [← fusedRange_eq 2552 8]
+  rw [← streamRange_eq 2552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2560 : rangeOk 2560 8 = true := by
-  rw [← fusedRange_eq 2560 8]
+  rw [← streamRange_eq 2560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2568 : rangeOk 2568 8 = true := by
-  rw [← fusedRange_eq 2568 8]
+  rw [← streamRange_eq 2568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2576 : rangeOk 2576 8 = true := by
-  rw [← fusedRange_eq 2576 8]
+  rw [← streamRange_eq 2576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2584 : rangeOk 2584 8 = true := by
-  rw [← fusedRange_eq 2584 8]
+  rw [← streamRange_eq 2584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2592 : rangeOk 2592 8 = true := by
-  rw [← fusedRange_eq 2592 8]
+  rw [← streamRange_eq 2592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2600 : rangeOk 2600 8 = true := by
-  rw [← fusedRange_eq 2600 8]
+  rw [← streamRange_eq 2600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2608 : rangeOk 2608 8 = true := by
-  rw [← fusedRange_eq 2608 8]
+  rw [← streamRange_eq 2608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2616 : rangeOk 2616 8 = true := by
-  rw [← fusedRange_eq 2616 8]
+  rw [← streamRange_eq 2616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2624 : rangeOk 2624 8 = true := by
-  rw [← fusedRange_eq 2624 8]
+  rw [← streamRange_eq 2624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2632 : rangeOk 2632 8 = true := by
-  rw [← fusedRange_eq 2632 8]
+  rw [← streamRange_eq 2632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2640 : rangeOk 2640 8 = true := by
-  rw [← fusedRange_eq 2640 8]
+  rw [← streamRange_eq 2640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2648 : rangeOk 2648 8 = true := by
-  rw [← fusedRange_eq 2648 8]
+  rw [← streamRange_eq 2648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2656 : rangeOk 2656 8 = true := by
-  rw [← fusedRange_eq 2656 8]
+  rw [← streamRange_eq 2656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2664 : rangeOk 2664 8 = true := by
-  rw [← fusedRange_eq 2664 8]
+  rw [← streamRange_eq 2664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2672 : rangeOk 2672 8 = true := by
-  rw [← fusedRange_eq 2672 8]
+  rw [← streamRange_eq 2672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2680 : rangeOk 2680 8 = true := by
-  rw [← fusedRange_eq 2680 8]
+  rw [← streamRange_eq 2680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2688 : rangeOk 2688 8 = true := by
-  rw [← fusedRange_eq 2688 8]
+  rw [← streamRange_eq 2688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2696 : rangeOk 2696 8 = true := by
-  rw [← fusedRange_eq 2696 8]
+  rw [← streamRange_eq 2696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2704 : rangeOk 2704 8 = true := by
-  rw [← fusedRange_eq 2704 8]
+  rw [← streamRange_eq 2704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2712 : rangeOk 2712 8 = true := by
-  rw [← fusedRange_eq 2712 8]
+  rw [← streamRange_eq 2712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2720 : rangeOk 2720 8 = true := by
-  rw [← fusedRange_eq 2720 8]
+  rw [← streamRange_eq 2720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2728 : rangeOk 2728 8 = true := by
-  rw [← fusedRange_eq 2728 8]
+  rw [← streamRange_eq 2728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2736 : rangeOk 2736 8 = true := by
-  rw [← fusedRange_eq 2736 8]
+  rw [← streamRange_eq 2736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2744 : rangeOk 2744 8 = true := by
-  rw [← fusedRange_eq 2744 8]
+  rw [← streamRange_eq 2744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2752 : rangeOk 2752 8 = true := by
-  rw [← fusedRange_eq 2752 8]
+  rw [← streamRange_eq 2752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2760 : rangeOk 2760 8 = true := by
-  rw [← fusedRange_eq 2760 8]
+  rw [← streamRange_eq 2760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2768 : rangeOk 2768 8 = true := by
-  rw [← fusedRange_eq 2768 8]
+  rw [← streamRange_eq 2768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2776 : rangeOk 2776 8 = true := by
-  rw [← fusedRange_eq 2776 8]
+  rw [← streamRange_eq 2776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2784 : rangeOk 2784 8 = true := by
-  rw [← fusedRange_eq 2784 8]
+  rw [← streamRange_eq 2784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2792 : rangeOk 2792 8 = true := by
-  rw [← fusedRange_eq 2792 8]
+  rw [← streamRange_eq 2792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2800 : rangeOk 2800 8 = true := by
-  rw [← fusedRange_eq 2800 8]
+  rw [← streamRange_eq 2800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2808 : rangeOk 2808 8 = true := by
-  rw [← fusedRange_eq 2808 8]
+  rw [← streamRange_eq 2808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2816 : rangeOk 2816 8 = true := by
-  rw [← fusedRange_eq 2816 8]
+  rw [← streamRange_eq 2816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2824 : rangeOk 2824 8 = true := by
-  rw [← fusedRange_eq 2824 8]
+  rw [← streamRange_eq 2824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2832 : rangeOk 2832 8 = true := by
-  rw [← fusedRange_eq 2832 8]
+  rw [← streamRange_eq 2832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2840 : rangeOk 2840 8 = true := by
-  rw [← fusedRange_eq 2840 8]
+  rw [← streamRange_eq 2840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2848 : rangeOk 2848 8 = true := by
-  rw [← fusedRange_eq 2848 8]
+  rw [← streamRange_eq 2848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2856 : rangeOk 2856 8 = true := by
-  rw [← fusedRange_eq 2856 8]
+  rw [← streamRange_eq 2856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2864 : rangeOk 2864 8 = true := by
-  rw [← fusedRange_eq 2864 8]
+  rw [← streamRange_eq 2864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2872 : rangeOk 2872 8 = true := by
-  rw [← fusedRange_eq 2872 8]
+  rw [← streamRange_eq 2872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2880 : rangeOk 2880 8 = true := by
-  rw [← fusedRange_eq 2880 8]
+  rw [← streamRange_eq 2880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2888 : rangeOk 2888 8 = true := by
-  rw [← fusedRange_eq 2888 8]
+  rw [← streamRange_eq 2888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2896 : rangeOk 2896 8 = true := by
-  rw [← fusedRange_eq 2896 8]
+  rw [← streamRange_eq 2896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2904 : rangeOk 2904 8 = true := by
-  rw [← fusedRange_eq 2904 8]
+  rw [← streamRange_eq 2904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2912 : rangeOk 2912 8 = true := by
-  rw [← fusedRange_eq 2912 8]
+  rw [← streamRange_eq 2912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2920 : rangeOk 2920 8 = true := by
-  rw [← fusedRange_eq 2920 8]
+  rw [← streamRange_eq 2920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2928 : rangeOk 2928 8 = true := by
-  rw [← fusedRange_eq 2928 8]
+  rw [← streamRange_eq 2928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2936 : rangeOk 2936 8 = true := by
-  rw [← fusedRange_eq 2936 8]
+  rw [← streamRange_eq 2936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2944 : rangeOk 2944 8 = true := by
-  rw [← fusedRange_eq 2944 8]
+  rw [← streamRange_eq 2944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2952 : rangeOk 2952 8 = true := by
-  rw [← fusedRange_eq 2952 8]
+  rw [← streamRange_eq 2952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2960 : rangeOk 2960 8 = true := by
-  rw [← fusedRange_eq 2960 8]
+  rw [← streamRange_eq 2960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2968 : rangeOk 2968 8 = true := by
-  rw [← fusedRange_eq 2968 8]
+  rw [← streamRange_eq 2968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2976 : rangeOk 2976 8 = true := by
-  rw [← fusedRange_eq 2976 8]
+  rw [← streamRange_eq 2976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2984 : rangeOk 2984 8 = true := by
-  rw [← fusedRange_eq 2984 8]
+  rw [← streamRange_eq 2984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows2992 : rangeOk 2992 8 = true := by
-  rw [← fusedRange_eq 2992 8]
+  rw [← streamRange_eq 2992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3000 : rangeOk 3000 8 = true := by
-  rw [← fusedRange_eq 3000 8]
+  rw [← streamRange_eq 3000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3008 : rangeOk 3008 8 = true := by
-  rw [← fusedRange_eq 3008 8]
+  rw [← streamRange_eq 3008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3016 : rangeOk 3016 8 = true := by
-  rw [← fusedRange_eq 3016 8]
+  rw [← streamRange_eq 3016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3024 : rangeOk 3024 8 = true := by
-  rw [← fusedRange_eq 3024 8]
+  rw [← streamRange_eq 3024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3032 : rangeOk 3032 8 = true := by
-  rw [← fusedRange_eq 3032 8]
+  rw [← streamRange_eq 3032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3040 : rangeOk 3040 8 = true := by
-  rw [← fusedRange_eq 3040 8]
+  rw [← streamRange_eq 3040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3048 : rangeOk 3048 8 = true := by
-  rw [← fusedRange_eq 3048 8]
+  rw [← streamRange_eq 3048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3056 : rangeOk 3056 8 = true := by
-  rw [← fusedRange_eq 3056 8]
+  rw [← streamRange_eq 3056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3064 : rangeOk 3064 8 = true := by
-  rw [← fusedRange_eq 3064 8]
+  rw [← streamRange_eq 3064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3072 : rangeOk 3072 8 = true := by
-  rw [← fusedRange_eq 3072 8]
+  rw [← streamRange_eq 3072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3080 : rangeOk 3080 8 = true := by
-  rw [← fusedRange_eq 3080 8]
+  rw [← streamRange_eq 3080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3088 : rangeOk 3088 8 = true := by
-  rw [← fusedRange_eq 3088 8]
+  rw [← streamRange_eq 3088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3096 : rangeOk 3096 8 = true := by
-  rw [← fusedRange_eq 3096 8]
+  rw [← streamRange_eq 3096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3104 : rangeOk 3104 8 = true := by
-  rw [← fusedRange_eq 3104 8]
+  rw [← streamRange_eq 3104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3112 : rangeOk 3112 8 = true := by
-  rw [← fusedRange_eq 3112 8]
+  rw [← streamRange_eq 3112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3120 : rangeOk 3120 8 = true := by
-  rw [← fusedRange_eq 3120 8]
+  rw [← streamRange_eq 3120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3128 : rangeOk 3128 8 = true := by
-  rw [← fusedRange_eq 3128 8]
+  rw [← streamRange_eq 3128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3136 : rangeOk 3136 8 = true := by
-  rw [← fusedRange_eq 3136 8]
+  rw [← streamRange_eq 3136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3144 : rangeOk 3144 8 = true := by
-  rw [← fusedRange_eq 3144 8]
+  rw [← streamRange_eq 3144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3152 : rangeOk 3152 8 = true := by
-  rw [← fusedRange_eq 3152 8]
+  rw [← streamRange_eq 3152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3160 : rangeOk 3160 8 = true := by
-  rw [← fusedRange_eq 3160 8]
+  rw [← streamRange_eq 3160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3168 : rangeOk 3168 8 = true := by
-  rw [← fusedRange_eq 3168 8]
+  rw [← streamRange_eq 3168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3176 : rangeOk 3176 8 = true := by
-  rw [← fusedRange_eq 3176 8]
+  rw [← streamRange_eq 3176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3184 : rangeOk 3184 8 = true := by
-  rw [← fusedRange_eq 3184 8]
+  rw [← streamRange_eq 3184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3192 : rangeOk 3192 8 = true := by
-  rw [← fusedRange_eq 3192 8]
+  rw [← streamRange_eq 3192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3200 : rangeOk 3200 8 = true := by
-  rw [← fusedRange_eq 3200 8]
+  rw [← streamRange_eq 3200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3208 : rangeOk 3208 8 = true := by
-  rw [← fusedRange_eq 3208 8]
+  rw [← streamRange_eq 3208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3216 : rangeOk 3216 8 = true := by
-  rw [← fusedRange_eq 3216 8]
+  rw [← streamRange_eq 3216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3224 : rangeOk 3224 8 = true := by
-  rw [← fusedRange_eq 3224 8]
+  rw [← streamRange_eq 3224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3232 : rangeOk 3232 8 = true := by
-  rw [← fusedRange_eq 3232 8]
+  rw [← streamRange_eq 3232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3240 : rangeOk 3240 8 = true := by
-  rw [← fusedRange_eq 3240 8]
+  rw [← streamRange_eq 3240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3248 : rangeOk 3248 8 = true := by
-  rw [← fusedRange_eq 3248 8]
+  rw [← streamRange_eq 3248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3256 : rangeOk 3256 8 = true := by
-  rw [← fusedRange_eq 3256 8]
+  rw [← streamRange_eq 3256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3264 : rangeOk 3264 8 = true := by
-  rw [← fusedRange_eq 3264 8]
+  rw [← streamRange_eq 3264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3272 : rangeOk 3272 8 = true := by
-  rw [← fusedRange_eq 3272 8]
+  rw [← streamRange_eq 3272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3280 : rangeOk 3280 8 = true := by
-  rw [← fusedRange_eq 3280 8]
+  rw [← streamRange_eq 3280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3288 : rangeOk 3288 8 = true := by
-  rw [← fusedRange_eq 3288 8]
+  rw [← streamRange_eq 3288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3296 : rangeOk 3296 8 = true := by
-  rw [← fusedRange_eq 3296 8]
+  rw [← streamRange_eq 3296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3304 : rangeOk 3304 8 = true := by
-  rw [← fusedRange_eq 3304 8]
+  rw [← streamRange_eq 3304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3312 : rangeOk 3312 8 = true := by
-  rw [← fusedRange_eq 3312 8]
+  rw [← streamRange_eq 3312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3320 : rangeOk 3320 8 = true := by
-  rw [← fusedRange_eq 3320 8]
+  rw [← streamRange_eq 3320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3328 : rangeOk 3328 8 = true := by
-  rw [← fusedRange_eq 3328 8]
+  rw [← streamRange_eq 3328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3336 : rangeOk 3336 8 = true := by
-  rw [← fusedRange_eq 3336 8]
+  rw [← streamRange_eq 3336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3344 : rangeOk 3344 8 = true := by
-  rw [← fusedRange_eq 3344 8]
+  rw [← streamRange_eq 3344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3352 : rangeOk 3352 8 = true := by
-  rw [← fusedRange_eq 3352 8]
+  rw [← streamRange_eq 3352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3360 : rangeOk 3360 8 = true := by
-  rw [← fusedRange_eq 3360 8]
+  rw [← streamRange_eq 3360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3368 : rangeOk 3368 8 = true := by
-  rw [← fusedRange_eq 3368 8]
+  rw [← streamRange_eq 3368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3376 : rangeOk 3376 8 = true := by
-  rw [← fusedRange_eq 3376 8]
+  rw [← streamRange_eq 3376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3384 : rangeOk 3384 8 = true := by
-  rw [← fusedRange_eq 3384 8]
+  rw [← streamRange_eq 3384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3392 : rangeOk 3392 8 = true := by
-  rw [← fusedRange_eq 3392 8]
+  rw [← streamRange_eq 3392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3400 : rangeOk 3400 8 = true := by
-  rw [← fusedRange_eq 3400 8]
+  rw [← streamRange_eq 3400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3408 : rangeOk 3408 8 = true := by
-  rw [← fusedRange_eq 3408 8]
+  rw [← streamRange_eq 3408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3416 : rangeOk 3416 8 = true := by
-  rw [← fusedRange_eq 3416 8]
+  rw [← streamRange_eq 3416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3424 : rangeOk 3424 8 = true := by
-  rw [← fusedRange_eq 3424 8]
+  rw [← streamRange_eq 3424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3432 : rangeOk 3432 8 = true := by
-  rw [← fusedRange_eq 3432 8]
+  rw [← streamRange_eq 3432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3440 : rangeOk 3440 8 = true := by
-  rw [← fusedRange_eq 3440 8]
+  rw [← streamRange_eq 3440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3448 : rangeOk 3448 8 = true := by
-  rw [← fusedRange_eq 3448 8]
+  rw [← streamRange_eq 3448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3456 : rangeOk 3456 8 = true := by
-  rw [← fusedRange_eq 3456 8]
+  rw [← streamRange_eq 3456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3464 : rangeOk 3464 8 = true := by
-  rw [← fusedRange_eq 3464 8]
+  rw [← streamRange_eq 3464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3472 : rangeOk 3472 8 = true := by
-  rw [← fusedRange_eq 3472 8]
+  rw [← streamRange_eq 3472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3480 : rangeOk 3480 8 = true := by
-  rw [← fusedRange_eq 3480 8]
+  rw [← streamRange_eq 3480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3488 : rangeOk 3488 8 = true := by
-  rw [← fusedRange_eq 3488 8]
+  rw [← streamRange_eq 3488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3496 : rangeOk 3496 8 = true := by
-  rw [← fusedRange_eq 3496 8]
+  rw [← streamRange_eq 3496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3504 : rangeOk 3504 8 = true := by
-  rw [← fusedRange_eq 3504 8]
+  rw [← streamRange_eq 3504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3512 : rangeOk 3512 8 = true := by
-  rw [← fusedRange_eq 3512 8]
+  rw [← streamRange_eq 3512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3520 : rangeOk 3520 8 = true := by
-  rw [← fusedRange_eq 3520 8]
+  rw [← streamRange_eq 3520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3528 : rangeOk 3528 8 = true := by
-  rw [← fusedRange_eq 3528 8]
+  rw [← streamRange_eq 3528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3536 : rangeOk 3536 8 = true := by
-  rw [← fusedRange_eq 3536 8]
+  rw [← streamRange_eq 3536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3544 : rangeOk 3544 8 = true := by
-  rw [← fusedRange_eq 3544 8]
+  rw [← streamRange_eq 3544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3552 : rangeOk 3552 8 = true := by
-  rw [← fusedRange_eq 3552 8]
+  rw [← streamRange_eq 3552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3560 : rangeOk 3560 8 = true := by
-  rw [← fusedRange_eq 3560 8]
+  rw [← streamRange_eq 3560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3568 : rangeOk 3568 8 = true := by
-  rw [← fusedRange_eq 3568 8]
+  rw [← streamRange_eq 3568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3576 : rangeOk 3576 8 = true := by
-  rw [← fusedRange_eq 3576 8]
+  rw [← streamRange_eq 3576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3584 : rangeOk 3584 8 = true := by
-  rw [← fusedRange_eq 3584 8]
+  rw [← streamRange_eq 3584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3592 : rangeOk 3592 8 = true := by
-  rw [← fusedRange_eq 3592 8]
+  rw [← streamRange_eq 3592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3600 : rangeOk 3600 8 = true := by
-  rw [← fusedRange_eq 3600 8]
+  rw [← streamRange_eq 3600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3608 : rangeOk 3608 8 = true := by
-  rw [← fusedRange_eq 3608 8]
+  rw [← streamRange_eq 3608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3616 : rangeOk 3616 8 = true := by
-  rw [← fusedRange_eq 3616 8]
+  rw [← streamRange_eq 3616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3624 : rangeOk 3624 8 = true := by
-  rw [← fusedRange_eq 3624 8]
+  rw [← streamRange_eq 3624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3632 : rangeOk 3632 8 = true := by
-  rw [← fusedRange_eq 3632 8]
+  rw [← streamRange_eq 3632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3640 : rangeOk 3640 8 = true := by
-  rw [← fusedRange_eq 3640 8]
+  rw [← streamRange_eq 3640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3648 : rangeOk 3648 8 = true := by
-  rw [← fusedRange_eq 3648 8]
+  rw [← streamRange_eq 3648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3656 : rangeOk 3656 8 = true := by
-  rw [← fusedRange_eq 3656 8]
+  rw [← streamRange_eq 3656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3664 : rangeOk 3664 8 = true := by
-  rw [← fusedRange_eq 3664 8]
+  rw [← streamRange_eq 3664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3672 : rangeOk 3672 8 = true := by
-  rw [← fusedRange_eq 3672 8]
+  rw [← streamRange_eq 3672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3680 : rangeOk 3680 8 = true := by
-  rw [← fusedRange_eq 3680 8]
+  rw [← streamRange_eq 3680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3688 : rangeOk 3688 8 = true := by
-  rw [← fusedRange_eq 3688 8]
+  rw [← streamRange_eq 3688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3696 : rangeOk 3696 8 = true := by
-  rw [← fusedRange_eq 3696 8]
+  rw [← streamRange_eq 3696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3704 : rangeOk 3704 8 = true := by
-  rw [← fusedRange_eq 3704 8]
+  rw [← streamRange_eq 3704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3712 : rangeOk 3712 8 = true := by
-  rw [← fusedRange_eq 3712 8]
+  rw [← streamRange_eq 3712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3720 : rangeOk 3720 8 = true := by
-  rw [← fusedRange_eq 3720 8]
+  rw [← streamRange_eq 3720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3728 : rangeOk 3728 8 = true := by
-  rw [← fusedRange_eq 3728 8]
+  rw [← streamRange_eq 3728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3736 : rangeOk 3736 8 = true := by
-  rw [← fusedRange_eq 3736 8]
+  rw [← streamRange_eq 3736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3744 : rangeOk 3744 8 = true := by
-  rw [← fusedRange_eq 3744 8]
+  rw [← streamRange_eq 3744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3752 : rangeOk 3752 8 = true := by
-  rw [← fusedRange_eq 3752 8]
+  rw [← streamRange_eq 3752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3760 : rangeOk 3760 8 = true := by
-  rw [← fusedRange_eq 3760 8]
+  rw [← streamRange_eq 3760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3768 : rangeOk 3768 8 = true := by
-  rw [← fusedRange_eq 3768 8]
+  rw [← streamRange_eq 3768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3776 : rangeOk 3776 8 = true := by
-  rw [← fusedRange_eq 3776 8]
+  rw [← streamRange_eq 3776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3784 : rangeOk 3784 8 = true := by
-  rw [← fusedRange_eq 3784 8]
+  rw [← streamRange_eq 3784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3792 : rangeOk 3792 8 = true := by
-  rw [← fusedRange_eq 3792 8]
+  rw [← streamRange_eq 3792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3800 : rangeOk 3800 8 = true := by
-  rw [← fusedRange_eq 3800 8]
+  rw [← streamRange_eq 3800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3808 : rangeOk 3808 8 = true := by
-  rw [← fusedRange_eq 3808 8]
+  rw [← streamRange_eq 3808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3816 : rangeOk 3816 8 = true := by
-  rw [← fusedRange_eq 3816 8]
+  rw [← streamRange_eq 3816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3824 : rangeOk 3824 8 = true := by
-  rw [← fusedRange_eq 3824 8]
+  rw [← streamRange_eq 3824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3832 : rangeOk 3832 8 = true := by
-  rw [← fusedRange_eq 3832 8]
+  rw [← streamRange_eq 3832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3840 : rangeOk 3840 8 = true := by
-  rw [← fusedRange_eq 3840 8]
+  rw [← streamRange_eq 3840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3848 : rangeOk 3848 8 = true := by
-  rw [← fusedRange_eq 3848 8]
+  rw [← streamRange_eq 3848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3856 : rangeOk 3856 8 = true := by
-  rw [← fusedRange_eq 3856 8]
+  rw [← streamRange_eq 3856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3864 : rangeOk 3864 8 = true := by
-  rw [← fusedRange_eq 3864 8]
+  rw [← streamRange_eq 3864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3872 : rangeOk 3872 8 = true := by
-  rw [← fusedRange_eq 3872 8]
+  rw [← streamRange_eq 3872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3880 : rangeOk 3880 8 = true := by
-  rw [← fusedRange_eq 3880 8]
+  rw [← streamRange_eq 3880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3888 : rangeOk 3888 8 = true := by
-  rw [← fusedRange_eq 3888 8]
+  rw [← streamRange_eq 3888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3896 : rangeOk 3896 8 = true := by
-  rw [← fusedRange_eq 3896 8]
+  rw [← streamRange_eq 3896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3904 : rangeOk 3904 8 = true := by
-  rw [← fusedRange_eq 3904 8]
+  rw [← streamRange_eq 3904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3912 : rangeOk 3912 8 = true := by
-  rw [← fusedRange_eq 3912 8]
+  rw [← streamRange_eq 3912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3920 : rangeOk 3920 8 = true := by
-  rw [← fusedRange_eq 3920 8]
+  rw [← streamRange_eq 3920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3928 : rangeOk 3928 8 = true := by
-  rw [← fusedRange_eq 3928 8]
+  rw [← streamRange_eq 3928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3936 : rangeOk 3936 8 = true := by
-  rw [← fusedRange_eq 3936 8]
+  rw [← streamRange_eq 3936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3944 : rangeOk 3944 8 = true := by
-  rw [← fusedRange_eq 3944 8]
+  rw [← streamRange_eq 3944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3952 : rangeOk 3952 8 = true := by
-  rw [← fusedRange_eq 3952 8]
+  rw [← streamRange_eq 3952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3960 : rangeOk 3960 8 = true := by
-  rw [← fusedRange_eq 3960 8]
+  rw [← streamRange_eq 3960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3968 : rangeOk 3968 8 = true := by
-  rw [← fusedRange_eq 3968 8]
+  rw [← streamRange_eq 3968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3976 : rangeOk 3976 8 = true := by
-  rw [← fusedRange_eq 3976 8]
+  rw [← streamRange_eq 3976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3984 : rangeOk 3984 8 = true := by
-  rw [← fusedRange_eq 3984 8]
+  rw [← streamRange_eq 3984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows3992 : rangeOk 3992 8 = true := by
-  rw [← fusedRange_eq 3992 8]
+  rw [← streamRange_eq 3992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4000 : rangeOk 4000 8 = true := by
-  rw [← fusedRange_eq 4000 8]
+  rw [← streamRange_eq 4000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4008 : rangeOk 4008 8 = true := by
-  rw [← fusedRange_eq 4008 8]
+  rw [← streamRange_eq 4008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4016 : rangeOk 4016 8 = true := by
-  rw [← fusedRange_eq 4016 8]
+  rw [← streamRange_eq 4016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4024 : rangeOk 4024 8 = true := by
-  rw [← fusedRange_eq 4024 8]
+  rw [← streamRange_eq 4024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4032 : rangeOk 4032 8 = true := by
-  rw [← fusedRange_eq 4032 8]
+  rw [← streamRange_eq 4032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4040 : rangeOk 4040 8 = true := by
-  rw [← fusedRange_eq 4040 8]
+  rw [← streamRange_eq 4040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4048 : rangeOk 4048 8 = true := by
-  rw [← fusedRange_eq 4048 8]
+  rw [← streamRange_eq 4048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4056 : rangeOk 4056 8 = true := by
-  rw [← fusedRange_eq 4056 8]
+  rw [← streamRange_eq 4056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4064 : rangeOk 4064 8 = true := by
-  rw [← fusedRange_eq 4064 8]
+  rw [← streamRange_eq 4064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4072 : rangeOk 4072 8 = true := by
-  rw [← fusedRange_eq 4072 8]
+  rw [← streamRange_eq 4072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4080 : rangeOk 4080 8 = true := by
-  rw [← fusedRange_eq 4080 8]
+  rw [← streamRange_eq 4080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4088 : rangeOk 4088 8 = true := by
-  rw [← fusedRange_eq 4088 8]
+  rw [← streamRange_eq 4088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4096 : rangeOk 4096 8 = true := by
-  rw [← fusedRange_eq 4096 8]
+  rw [← streamRange_eq 4096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4104 : rangeOk 4104 8 = true := by
-  rw [← fusedRange_eq 4104 8]
+  rw [← streamRange_eq 4104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4112 : rangeOk 4112 8 = true := by
-  rw [← fusedRange_eq 4112 8]
+  rw [← streamRange_eq 4112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4120 : rangeOk 4120 8 = true := by
-  rw [← fusedRange_eq 4120 8]
+  rw [← streamRange_eq 4120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4128 : rangeOk 4128 8 = true := by
-  rw [← fusedRange_eq 4128 8]
+  rw [← streamRange_eq 4128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4136 : rangeOk 4136 8 = true := by
-  rw [← fusedRange_eq 4136 8]
+  rw [← streamRange_eq 4136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4144 : rangeOk 4144 8 = true := by
-  rw [← fusedRange_eq 4144 8]
+  rw [← streamRange_eq 4144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4152 : rangeOk 4152 8 = true := by
-  rw [← fusedRange_eq 4152 8]
+  rw [← streamRange_eq 4152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4160 : rangeOk 4160 8 = true := by
-  rw [← fusedRange_eq 4160 8]
+  rw [← streamRange_eq 4160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4168 : rangeOk 4168 8 = true := by
-  rw [← fusedRange_eq 4168 8]
+  rw [← streamRange_eq 4168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4176 : rangeOk 4176 8 = true := by
-  rw [← fusedRange_eq 4176 8]
+  rw [← streamRange_eq 4176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4184 : rangeOk 4184 8 = true := by
-  rw [← fusedRange_eq 4184 8]
+  rw [← streamRange_eq 4184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4192 : rangeOk 4192 8 = true := by
-  rw [← fusedRange_eq 4192 8]
+  rw [← streamRange_eq 4192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4200 : rangeOk 4200 8 = true := by
-  rw [← fusedRange_eq 4200 8]
+  rw [← streamRange_eq 4200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4208 : rangeOk 4208 8 = true := by
-  rw [← fusedRange_eq 4208 8]
+  rw [← streamRange_eq 4208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4216 : rangeOk 4216 8 = true := by
-  rw [← fusedRange_eq 4216 8]
+  rw [← streamRange_eq 4216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4224 : rangeOk 4224 8 = true := by
-  rw [← fusedRange_eq 4224 8]
+  rw [← streamRange_eq 4224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4232 : rangeOk 4232 8 = true := by
-  rw [← fusedRange_eq 4232 8]
+  rw [← streamRange_eq 4232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4240 : rangeOk 4240 8 = true := by
-  rw [← fusedRange_eq 4240 8]
+  rw [← streamRange_eq 4240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4248 : rangeOk 4248 8 = true := by
-  rw [← fusedRange_eq 4248 8]
+  rw [← streamRange_eq 4248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4256 : rangeOk 4256 8 = true := by
-  rw [← fusedRange_eq 4256 8]
+  rw [← streamRange_eq 4256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4264 : rangeOk 4264 8 = true := by
-  rw [← fusedRange_eq 4264 8]
+  rw [← streamRange_eq 4264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4272 : rangeOk 4272 8 = true := by
-  rw [← fusedRange_eq 4272 8]
+  rw [← streamRange_eq 4272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4280 : rangeOk 4280 8 = true := by
-  rw [← fusedRange_eq 4280 8]
+  rw [← streamRange_eq 4280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4288 : rangeOk 4288 8 = true := by
-  rw [← fusedRange_eq 4288 8]
+  rw [← streamRange_eq 4288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4296 : rangeOk 4296 8 = true := by
-  rw [← fusedRange_eq 4296 8]
+  rw [← streamRange_eq 4296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4304 : rangeOk 4304 8 = true := by
-  rw [← fusedRange_eq 4304 8]
+  rw [← streamRange_eq 4304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4312 : rangeOk 4312 8 = true := by
-  rw [← fusedRange_eq 4312 8]
+  rw [← streamRange_eq 4312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4320 : rangeOk 4320 8 = true := by
-  rw [← fusedRange_eq 4320 8]
+  rw [← streamRange_eq 4320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4328 : rangeOk 4328 8 = true := by
-  rw [← fusedRange_eq 4328 8]
+  rw [← streamRange_eq 4328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4336 : rangeOk 4336 8 = true := by
-  rw [← fusedRange_eq 4336 8]
+  rw [← streamRange_eq 4336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4344 : rangeOk 4344 8 = true := by
-  rw [← fusedRange_eq 4344 8]
+  rw [← streamRange_eq 4344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4352 : rangeOk 4352 8 = true := by
-  rw [← fusedRange_eq 4352 8]
+  rw [← streamRange_eq 4352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4360 : rangeOk 4360 8 = true := by
-  rw [← fusedRange_eq 4360 8]
+  rw [← streamRange_eq 4360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4368 : rangeOk 4368 8 = true := by
-  rw [← fusedRange_eq 4368 8]
+  rw [← streamRange_eq 4368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4376 : rangeOk 4376 8 = true := by
-  rw [← fusedRange_eq 4376 8]
+  rw [← streamRange_eq 4376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4384 : rangeOk 4384 8 = true := by
-  rw [← fusedRange_eq 4384 8]
+  rw [← streamRange_eq 4384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4392 : rangeOk 4392 8 = true := by
-  rw [← fusedRange_eq 4392 8]
+  rw [← streamRange_eq 4392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4400 : rangeOk 4400 8 = true := by
-  rw [← fusedRange_eq 4400 8]
+  rw [← streamRange_eq 4400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4408 : rangeOk 4408 8 = true := by
-  rw [← fusedRange_eq 4408 8]
+  rw [← streamRange_eq 4408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4416 : rangeOk 4416 8 = true := by
-  rw [← fusedRange_eq 4416 8]
+  rw [← streamRange_eq 4416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4424 : rangeOk 4424 8 = true := by
-  rw [← fusedRange_eq 4424 8]
+  rw [← streamRange_eq 4424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4432 : rangeOk 4432 8 = true := by
-  rw [← fusedRange_eq 4432 8]
+  rw [← streamRange_eq 4432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4440 : rangeOk 4440 8 = true := by
-  rw [← fusedRange_eq 4440 8]
+  rw [← streamRange_eq 4440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4448 : rangeOk 4448 8 = true := by
-  rw [← fusedRange_eq 4448 8]
+  rw [← streamRange_eq 4448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4456 : rangeOk 4456 8 = true := by
-  rw [← fusedRange_eq 4456 8]
+  rw [← streamRange_eq 4456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4464 : rangeOk 4464 8 = true := by
-  rw [← fusedRange_eq 4464 8]
+  rw [← streamRange_eq 4464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4472 : rangeOk 4472 8 = true := by
-  rw [← fusedRange_eq 4472 8]
+  rw [← streamRange_eq 4472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4480 : rangeOk 4480 8 = true := by
-  rw [← fusedRange_eq 4480 8]
+  rw [← streamRange_eq 4480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4488 : rangeOk 4488 8 = true := by
-  rw [← fusedRange_eq 4488 8]
+  rw [← streamRange_eq 4488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4496 : rangeOk 4496 8 = true := by
-  rw [← fusedRange_eq 4496 8]
+  rw [← streamRange_eq 4496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4504 : rangeOk 4504 8 = true := by
-  rw [← fusedRange_eq 4504 8]
+  rw [← streamRange_eq 4504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4512 : rangeOk 4512 8 = true := by
-  rw [← fusedRange_eq 4512 8]
+  rw [← streamRange_eq 4512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4520 : rangeOk 4520 8 = true := by
-  rw [← fusedRange_eq 4520 8]
+  rw [← streamRange_eq 4520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4528 : rangeOk 4528 8 = true := by
-  rw [← fusedRange_eq 4528 8]
+  rw [← streamRange_eq 4528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4536 : rangeOk 4536 8 = true := by
-  rw [← fusedRange_eq 4536 8]
+  rw [← streamRange_eq 4536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4544 : rangeOk 4544 8 = true := by
-  rw [← fusedRange_eq 4544 8]
+  rw [← streamRange_eq 4544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4552 : rangeOk 4552 8 = true := by
-  rw [← fusedRange_eq 4552 8]
+  rw [← streamRange_eq 4552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4560 : rangeOk 4560 8 = true := by
-  rw [← fusedRange_eq 4560 8]
+  rw [← streamRange_eq 4560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4568 : rangeOk 4568 8 = true := by
-  rw [← fusedRange_eq 4568 8]
+  rw [← streamRange_eq 4568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4576 : rangeOk 4576 8 = true := by
-  rw [← fusedRange_eq 4576 8]
+  rw [← streamRange_eq 4576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4584 : rangeOk 4584 8 = true := by
-  rw [← fusedRange_eq 4584 8]
+  rw [← streamRange_eq 4584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4592 : rangeOk 4592 8 = true := by
-  rw [← fusedRange_eq 4592 8]
+  rw [← streamRange_eq 4592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4600 : rangeOk 4600 8 = true := by
-  rw [← fusedRange_eq 4600 8]
+  rw [← streamRange_eq 4600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4608 : rangeOk 4608 8 = true := by
-  rw [← fusedRange_eq 4608 8]
+  rw [← streamRange_eq 4608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4616 : rangeOk 4616 8 = true := by
-  rw [← fusedRange_eq 4616 8]
+  rw [← streamRange_eq 4616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4624 : rangeOk 4624 8 = true := by
-  rw [← fusedRange_eq 4624 8]
+  rw [← streamRange_eq 4624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4632 : rangeOk 4632 8 = true := by
-  rw [← fusedRange_eq 4632 8]
+  rw [← streamRange_eq 4632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4640 : rangeOk 4640 8 = true := by
-  rw [← fusedRange_eq 4640 8]
+  rw [← streamRange_eq 4640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4648 : rangeOk 4648 8 = true := by
-  rw [← fusedRange_eq 4648 8]
+  rw [← streamRange_eq 4648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4656 : rangeOk 4656 8 = true := by
-  rw [← fusedRange_eq 4656 8]
+  rw [← streamRange_eq 4656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4664 : rangeOk 4664 8 = true := by
-  rw [← fusedRange_eq 4664 8]
+  rw [← streamRange_eq 4664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4672 : rangeOk 4672 8 = true := by
-  rw [← fusedRange_eq 4672 8]
+  rw [← streamRange_eq 4672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4680 : rangeOk 4680 8 = true := by
-  rw [← fusedRange_eq 4680 8]
+  rw [← streamRange_eq 4680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4688 : rangeOk 4688 8 = true := by
-  rw [← fusedRange_eq 4688 8]
+  rw [← streamRange_eq 4688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4696 : rangeOk 4696 8 = true := by
-  rw [← fusedRange_eq 4696 8]
+  rw [← streamRange_eq 4696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4704 : rangeOk 4704 8 = true := by
-  rw [← fusedRange_eq 4704 8]
+  rw [← streamRange_eq 4704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4712 : rangeOk 4712 8 = true := by
-  rw [← fusedRange_eq 4712 8]
+  rw [← streamRange_eq 4712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4720 : rangeOk 4720 8 = true := by
-  rw [← fusedRange_eq 4720 8]
+  rw [← streamRange_eq 4720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4728 : rangeOk 4728 8 = true := by
-  rw [← fusedRange_eq 4728 8]
+  rw [← streamRange_eq 4728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4736 : rangeOk 4736 8 = true := by
-  rw [← fusedRange_eq 4736 8]
+  rw [← streamRange_eq 4736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4744 : rangeOk 4744 8 = true := by
-  rw [← fusedRange_eq 4744 8]
+  rw [← streamRange_eq 4744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4752 : rangeOk 4752 8 = true := by
-  rw [← fusedRange_eq 4752 8]
+  rw [← streamRange_eq 4752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4760 : rangeOk 4760 8 = true := by
-  rw [← fusedRange_eq 4760 8]
+  rw [← streamRange_eq 4760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4768 : rangeOk 4768 8 = true := by
-  rw [← fusedRange_eq 4768 8]
+  rw [← streamRange_eq 4768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4776 : rangeOk 4776 8 = true := by
-  rw [← fusedRange_eq 4776 8]
+  rw [← streamRange_eq 4776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4784 : rangeOk 4784 8 = true := by
-  rw [← fusedRange_eq 4784 8]
+  rw [← streamRange_eq 4784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4792 : rangeOk 4792 8 = true := by
-  rw [← fusedRange_eq 4792 8]
+  rw [← streamRange_eq 4792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4800 : rangeOk 4800 8 = true := by
-  rw [← fusedRange_eq 4800 8]
+  rw [← streamRange_eq 4800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4808 : rangeOk 4808 8 = true := by
-  rw [← fusedRange_eq 4808 8]
+  rw [← streamRange_eq 4808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4816 : rangeOk 4816 8 = true := by
-  rw [← fusedRange_eq 4816 8]
+  rw [← streamRange_eq 4816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4824 : rangeOk 4824 8 = true := by
-  rw [← fusedRange_eq 4824 8]
+  rw [← streamRange_eq 4824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4832 : rangeOk 4832 8 = true := by
-  rw [← fusedRange_eq 4832 8]
+  rw [← streamRange_eq 4832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4840 : rangeOk 4840 8 = true := by
-  rw [← fusedRange_eq 4840 8]
+  rw [← streamRange_eq 4840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4848 : rangeOk 4848 8 = true := by
-  rw [← fusedRange_eq 4848 8]
+  rw [← streamRange_eq 4848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4856 : rangeOk 4856 8 = true := by
-  rw [← fusedRange_eq 4856 8]
+  rw [← streamRange_eq 4856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4864 : rangeOk 4864 8 = true := by
-  rw [← fusedRange_eq 4864 8]
+  rw [← streamRange_eq 4864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4872 : rangeOk 4872 8 = true := by
-  rw [← fusedRange_eq 4872 8]
+  rw [← streamRange_eq 4872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4880 : rangeOk 4880 8 = true := by
-  rw [← fusedRange_eq 4880 8]
+  rw [← streamRange_eq 4880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4888 : rangeOk 4888 8 = true := by
-  rw [← fusedRange_eq 4888 8]
+  rw [← streamRange_eq 4888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4896 : rangeOk 4896 8 = true := by
-  rw [← fusedRange_eq 4896 8]
+  rw [← streamRange_eq 4896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4904 : rangeOk 4904 8 = true := by
-  rw [← fusedRange_eq 4904 8]
+  rw [← streamRange_eq 4904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4912 : rangeOk 4912 8 = true := by
-  rw [← fusedRange_eq 4912 8]
+  rw [← streamRange_eq 4912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4920 : rangeOk 4920 8 = true := by
-  rw [← fusedRange_eq 4920 8]
+  rw [← streamRange_eq 4920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4928 : rangeOk 4928 8 = true := by
-  rw [← fusedRange_eq 4928 8]
+  rw [← streamRange_eq 4928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4936 : rangeOk 4936 8 = true := by
-  rw [← fusedRange_eq 4936 8]
+  rw [← streamRange_eq 4936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4944 : rangeOk 4944 8 = true := by
-  rw [← fusedRange_eq 4944 8]
+  rw [← streamRange_eq 4944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4952 : rangeOk 4952 8 = true := by
-  rw [← fusedRange_eq 4952 8]
+  rw [← streamRange_eq 4952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4960 : rangeOk 4960 8 = true := by
-  rw [← fusedRange_eq 4960 8]
+  rw [← streamRange_eq 4960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4968 : rangeOk 4968 8 = true := by
-  rw [← fusedRange_eq 4968 8]
+  rw [← streamRange_eq 4968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4976L : rangeOk 4976 4 = true := by
-  rw [← fusedRange_eq 4976 4]
+  rw [← streamRange_eq 4976 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4976R : rangeOk 4980 4 = true := by
-  rw [← fusedRange_eq 4980 4]
+  rw [← streamRange_eq 4980 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -4748,17 +4739,17 @@ theorem rows4976 : rangeOk 4976 8 = true := @range_join 4976 4 4 rows4976L rows4
 
 set_option maxHeartbeats 0 in
 theorem rows4984 : rangeOk 4984 8 = true := by
-  rw [← fusedRange_eq 4984 8]
+  rw [← streamRange_eq 4984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4992L : rangeOk 4992 4 = true := by
-  rw [← fusedRange_eq 4992 4]
+  rw [← streamRange_eq 4992 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows4992R : rangeOk 4996 4 = true := by
-  rw [← fusedRange_eq 4996 4]
+  rw [← streamRange_eq 4996 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -4766,522 +4757,522 @@ theorem rows4992 : rangeOk 4992 8 = true := @range_join 4992 4 4 rows4992L rows4
 
 set_option maxHeartbeats 0 in
 theorem rows5000 : rangeOk 5000 8 = true := by
-  rw [← fusedRange_eq 5000 8]
+  rw [← streamRange_eq 5000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5008 : rangeOk 5008 8 = true := by
-  rw [← fusedRange_eq 5008 8]
+  rw [← streamRange_eq 5008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5016 : rangeOk 5016 8 = true := by
-  rw [← fusedRange_eq 5016 8]
+  rw [← streamRange_eq 5016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5024 : rangeOk 5024 8 = true := by
-  rw [← fusedRange_eq 5024 8]
+  rw [← streamRange_eq 5024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5032 : rangeOk 5032 8 = true := by
-  rw [← fusedRange_eq 5032 8]
+  rw [← streamRange_eq 5032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5040 : rangeOk 5040 8 = true := by
-  rw [← fusedRange_eq 5040 8]
+  rw [← streamRange_eq 5040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5048 : rangeOk 5048 8 = true := by
-  rw [← fusedRange_eq 5048 8]
+  rw [← streamRange_eq 5048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5056 : rangeOk 5056 8 = true := by
-  rw [← fusedRange_eq 5056 8]
+  rw [← streamRange_eq 5056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5064 : rangeOk 5064 8 = true := by
-  rw [← fusedRange_eq 5064 8]
+  rw [← streamRange_eq 5064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5072 : rangeOk 5072 8 = true := by
-  rw [← fusedRange_eq 5072 8]
+  rw [← streamRange_eq 5072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5080 : rangeOk 5080 8 = true := by
-  rw [← fusedRange_eq 5080 8]
+  rw [← streamRange_eq 5080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5088 : rangeOk 5088 8 = true := by
-  rw [← fusedRange_eq 5088 8]
+  rw [← streamRange_eq 5088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5096 : rangeOk 5096 8 = true := by
-  rw [← fusedRange_eq 5096 8]
+  rw [← streamRange_eq 5096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5104 : rangeOk 5104 8 = true := by
-  rw [← fusedRange_eq 5104 8]
+  rw [← streamRange_eq 5104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5112 : rangeOk 5112 8 = true := by
-  rw [← fusedRange_eq 5112 8]
+  rw [← streamRange_eq 5112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5120 : rangeOk 5120 8 = true := by
-  rw [← fusedRange_eq 5120 8]
+  rw [← streamRange_eq 5120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5128 : rangeOk 5128 8 = true := by
-  rw [← fusedRange_eq 5128 8]
+  rw [← streamRange_eq 5128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5136 : rangeOk 5136 8 = true := by
-  rw [← fusedRange_eq 5136 8]
+  rw [← streamRange_eq 5136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5144 : rangeOk 5144 8 = true := by
-  rw [← fusedRange_eq 5144 8]
+  rw [← streamRange_eq 5144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5152 : rangeOk 5152 8 = true := by
-  rw [← fusedRange_eq 5152 8]
+  rw [← streamRange_eq 5152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5160 : rangeOk 5160 8 = true := by
-  rw [← fusedRange_eq 5160 8]
+  rw [← streamRange_eq 5160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5168 : rangeOk 5168 8 = true := by
-  rw [← fusedRange_eq 5168 8]
+  rw [← streamRange_eq 5168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5176 : rangeOk 5176 8 = true := by
-  rw [← fusedRange_eq 5176 8]
+  rw [← streamRange_eq 5176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5184 : rangeOk 5184 8 = true := by
-  rw [← fusedRange_eq 5184 8]
+  rw [← streamRange_eq 5184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5192 : rangeOk 5192 8 = true := by
-  rw [← fusedRange_eq 5192 8]
+  rw [← streamRange_eq 5192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5200 : rangeOk 5200 8 = true := by
-  rw [← fusedRange_eq 5200 8]
+  rw [← streamRange_eq 5200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5208 : rangeOk 5208 8 = true := by
-  rw [← fusedRange_eq 5208 8]
+  rw [← streamRange_eq 5208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5216 : rangeOk 5216 8 = true := by
-  rw [← fusedRange_eq 5216 8]
+  rw [← streamRange_eq 5216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5224 : rangeOk 5224 8 = true := by
-  rw [← fusedRange_eq 5224 8]
+  rw [← streamRange_eq 5224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5232 : rangeOk 5232 8 = true := by
-  rw [← fusedRange_eq 5232 8]
+  rw [← streamRange_eq 5232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5240 : rangeOk 5240 8 = true := by
-  rw [← fusedRange_eq 5240 8]
+  rw [← streamRange_eq 5240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5248 : rangeOk 5248 8 = true := by
-  rw [← fusedRange_eq 5248 8]
+  rw [← streamRange_eq 5248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5256 : rangeOk 5256 8 = true := by
-  rw [← fusedRange_eq 5256 8]
+  rw [← streamRange_eq 5256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5264 : rangeOk 5264 8 = true := by
-  rw [← fusedRange_eq 5264 8]
+  rw [← streamRange_eq 5264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5272 : rangeOk 5272 8 = true := by
-  rw [← fusedRange_eq 5272 8]
+  rw [← streamRange_eq 5272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5280 : rangeOk 5280 8 = true := by
-  rw [← fusedRange_eq 5280 8]
+  rw [← streamRange_eq 5280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5288 : rangeOk 5288 8 = true := by
-  rw [← fusedRange_eq 5288 8]
+  rw [← streamRange_eq 5288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5296 : rangeOk 5296 8 = true := by
-  rw [← fusedRange_eq 5296 8]
+  rw [← streamRange_eq 5296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5304 : rangeOk 5304 8 = true := by
-  rw [← fusedRange_eq 5304 8]
+  rw [← streamRange_eq 5304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5312 : rangeOk 5312 8 = true := by
-  rw [← fusedRange_eq 5312 8]
+  rw [← streamRange_eq 5312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5320 : rangeOk 5320 8 = true := by
-  rw [← fusedRange_eq 5320 8]
+  rw [← streamRange_eq 5320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5328 : rangeOk 5328 8 = true := by
-  rw [← fusedRange_eq 5328 8]
+  rw [← streamRange_eq 5328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5336 : rangeOk 5336 8 = true := by
-  rw [← fusedRange_eq 5336 8]
+  rw [← streamRange_eq 5336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5344 : rangeOk 5344 8 = true := by
-  rw [← fusedRange_eq 5344 8]
+  rw [← streamRange_eq 5344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5352 : rangeOk 5352 8 = true := by
-  rw [← fusedRange_eq 5352 8]
+  rw [← streamRange_eq 5352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5360 : rangeOk 5360 8 = true := by
-  rw [← fusedRange_eq 5360 8]
+  rw [← streamRange_eq 5360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5368 : rangeOk 5368 8 = true := by
-  rw [← fusedRange_eq 5368 8]
+  rw [← streamRange_eq 5368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5376 : rangeOk 5376 8 = true := by
-  rw [← fusedRange_eq 5376 8]
+  rw [← streamRange_eq 5376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5384 : rangeOk 5384 8 = true := by
-  rw [← fusedRange_eq 5384 8]
+  rw [← streamRange_eq 5384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5392 : rangeOk 5392 8 = true := by
-  rw [← fusedRange_eq 5392 8]
+  rw [← streamRange_eq 5392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5400 : rangeOk 5400 8 = true := by
-  rw [← fusedRange_eq 5400 8]
+  rw [← streamRange_eq 5400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5408 : rangeOk 5408 8 = true := by
-  rw [← fusedRange_eq 5408 8]
+  rw [← streamRange_eq 5408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5416 : rangeOk 5416 8 = true := by
-  rw [← fusedRange_eq 5416 8]
+  rw [← streamRange_eq 5416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5424 : rangeOk 5424 8 = true := by
-  rw [← fusedRange_eq 5424 8]
+  rw [← streamRange_eq 5424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5432 : rangeOk 5432 8 = true := by
-  rw [← fusedRange_eq 5432 8]
+  rw [← streamRange_eq 5432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5440 : rangeOk 5440 8 = true := by
-  rw [← fusedRange_eq 5440 8]
+  rw [← streamRange_eq 5440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5448 : rangeOk 5448 8 = true := by
-  rw [← fusedRange_eq 5448 8]
+  rw [← streamRange_eq 5448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5456 : rangeOk 5456 8 = true := by
-  rw [← fusedRange_eq 5456 8]
+  rw [← streamRange_eq 5456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5464 : rangeOk 5464 8 = true := by
-  rw [← fusedRange_eq 5464 8]
+  rw [← streamRange_eq 5464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5472 : rangeOk 5472 8 = true := by
-  rw [← fusedRange_eq 5472 8]
+  rw [← streamRange_eq 5472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5480 : rangeOk 5480 8 = true := by
-  rw [← fusedRange_eq 5480 8]
+  rw [← streamRange_eq 5480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5488 : rangeOk 5488 8 = true := by
-  rw [← fusedRange_eq 5488 8]
+  rw [← streamRange_eq 5488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5496 : rangeOk 5496 8 = true := by
-  rw [← fusedRange_eq 5496 8]
+  rw [← streamRange_eq 5496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5504 : rangeOk 5504 8 = true := by
-  rw [← fusedRange_eq 5504 8]
+  rw [← streamRange_eq 5504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5512 : rangeOk 5512 8 = true := by
-  rw [← fusedRange_eq 5512 8]
+  rw [← streamRange_eq 5512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5520 : rangeOk 5520 8 = true := by
-  rw [← fusedRange_eq 5520 8]
+  rw [← streamRange_eq 5520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5528 : rangeOk 5528 8 = true := by
-  rw [← fusedRange_eq 5528 8]
+  rw [← streamRange_eq 5528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5536 : rangeOk 5536 8 = true := by
-  rw [← fusedRange_eq 5536 8]
+  rw [← streamRange_eq 5536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5544 : rangeOk 5544 8 = true := by
-  rw [← fusedRange_eq 5544 8]
+  rw [← streamRange_eq 5544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5552 : rangeOk 5552 8 = true := by
-  rw [← fusedRange_eq 5552 8]
+  rw [← streamRange_eq 5552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5560 : rangeOk 5560 8 = true := by
-  rw [← fusedRange_eq 5560 8]
+  rw [← streamRange_eq 5560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5568 : rangeOk 5568 8 = true := by
-  rw [← fusedRange_eq 5568 8]
+  rw [← streamRange_eq 5568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5576 : rangeOk 5576 8 = true := by
-  rw [← fusedRange_eq 5576 8]
+  rw [← streamRange_eq 5576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5584 : rangeOk 5584 8 = true := by
-  rw [← fusedRange_eq 5584 8]
+  rw [← streamRange_eq 5584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5592 : rangeOk 5592 8 = true := by
-  rw [← fusedRange_eq 5592 8]
+  rw [← streamRange_eq 5592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5600 : rangeOk 5600 8 = true := by
-  rw [← fusedRange_eq 5600 8]
+  rw [← streamRange_eq 5600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5608 : rangeOk 5608 8 = true := by
-  rw [← fusedRange_eq 5608 8]
+  rw [← streamRange_eq 5608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5616 : rangeOk 5616 8 = true := by
-  rw [← fusedRange_eq 5616 8]
+  rw [← streamRange_eq 5616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5624 : rangeOk 5624 8 = true := by
-  rw [← fusedRange_eq 5624 8]
+  rw [← streamRange_eq 5624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5632 : rangeOk 5632 8 = true := by
-  rw [← fusedRange_eq 5632 8]
+  rw [← streamRange_eq 5632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5640 : rangeOk 5640 8 = true := by
-  rw [← fusedRange_eq 5640 8]
+  rw [← streamRange_eq 5640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5648 : rangeOk 5648 8 = true := by
-  rw [← fusedRange_eq 5648 8]
+  rw [← streamRange_eq 5648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5656 : rangeOk 5656 8 = true := by
-  rw [← fusedRange_eq 5656 8]
+  rw [← streamRange_eq 5656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5664 : rangeOk 5664 8 = true := by
-  rw [← fusedRange_eq 5664 8]
+  rw [← streamRange_eq 5664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5672 : rangeOk 5672 8 = true := by
-  rw [← fusedRange_eq 5672 8]
+  rw [← streamRange_eq 5672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5680 : rangeOk 5680 8 = true := by
-  rw [← fusedRange_eq 5680 8]
+  rw [← streamRange_eq 5680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5688 : rangeOk 5688 8 = true := by
-  rw [← fusedRange_eq 5688 8]
+  rw [← streamRange_eq 5688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5696 : rangeOk 5696 8 = true := by
-  rw [← fusedRange_eq 5696 8]
+  rw [← streamRange_eq 5696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5704 : rangeOk 5704 8 = true := by
-  rw [← fusedRange_eq 5704 8]
+  rw [← streamRange_eq 5704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5712 : rangeOk 5712 8 = true := by
-  rw [← fusedRange_eq 5712 8]
+  rw [← streamRange_eq 5712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5720 : rangeOk 5720 8 = true := by
-  rw [← fusedRange_eq 5720 8]
+  rw [← streamRange_eq 5720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5728 : rangeOk 5728 8 = true := by
-  rw [← fusedRange_eq 5728 8]
+  rw [← streamRange_eq 5728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5736 : rangeOk 5736 8 = true := by
-  rw [← fusedRange_eq 5736 8]
+  rw [← streamRange_eq 5736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5744 : rangeOk 5744 8 = true := by
-  rw [← fusedRange_eq 5744 8]
+  rw [← streamRange_eq 5744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5752 : rangeOk 5752 8 = true := by
-  rw [← fusedRange_eq 5752 8]
+  rw [← streamRange_eq 5752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5760 : rangeOk 5760 8 = true := by
-  rw [← fusedRange_eq 5760 8]
+  rw [← streamRange_eq 5760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5768 : rangeOk 5768 8 = true := by
-  rw [← fusedRange_eq 5768 8]
+  rw [← streamRange_eq 5768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5776 : rangeOk 5776 8 = true := by
-  rw [← fusedRange_eq 5776 8]
+  rw [← streamRange_eq 5776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5784 : rangeOk 5784 8 = true := by
-  rw [← fusedRange_eq 5784 8]
+  rw [← streamRange_eq 5784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5792 : rangeOk 5792 8 = true := by
-  rw [← fusedRange_eq 5792 8]
+  rw [← streamRange_eq 5792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5800 : rangeOk 5800 8 = true := by
-  rw [← fusedRange_eq 5800 8]
+  rw [← streamRange_eq 5800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5808 : rangeOk 5808 8 = true := by
-  rw [← fusedRange_eq 5808 8]
+  rw [← streamRange_eq 5808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5816L : rangeOk 5816 4 = true := by
-  rw [← fusedRange_eq 5816 4]
+  rw [← streamRange_eq 5816 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5816R : rangeOk 5820 4 = true := by
-  rw [← fusedRange_eq 5820 4]
+  rw [← streamRange_eq 5820 4]
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -5289,772 +5280,772 @@ theorem rows5816 : rangeOk 5816 8 = true := @range_join 5816 4 4 rows5816L rows5
 
 set_option maxHeartbeats 0 in
 theorem rows5824 : rangeOk 5824 8 = true := by
-  rw [← fusedRange_eq 5824 8]
+  rw [← streamRange_eq 5824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5832 : rangeOk 5832 8 = true := by
-  rw [← fusedRange_eq 5832 8]
+  rw [← streamRange_eq 5832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5840 : rangeOk 5840 8 = true := by
-  rw [← fusedRange_eq 5840 8]
+  rw [← streamRange_eq 5840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5848 : rangeOk 5848 8 = true := by
-  rw [← fusedRange_eq 5848 8]
+  rw [← streamRange_eq 5848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5856 : rangeOk 5856 8 = true := by
-  rw [← fusedRange_eq 5856 8]
+  rw [← streamRange_eq 5856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5864 : rangeOk 5864 8 = true := by
-  rw [← fusedRange_eq 5864 8]
+  rw [← streamRange_eq 5864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5872 : rangeOk 5872 8 = true := by
-  rw [← fusedRange_eq 5872 8]
+  rw [← streamRange_eq 5872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5880 : rangeOk 5880 8 = true := by
-  rw [← fusedRange_eq 5880 8]
+  rw [← streamRange_eq 5880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5888 : rangeOk 5888 8 = true := by
-  rw [← fusedRange_eq 5888 8]
+  rw [← streamRange_eq 5888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5896 : rangeOk 5896 8 = true := by
-  rw [← fusedRange_eq 5896 8]
+  rw [← streamRange_eq 5896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5904 : rangeOk 5904 8 = true := by
-  rw [← fusedRange_eq 5904 8]
+  rw [← streamRange_eq 5904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5912 : rangeOk 5912 8 = true := by
-  rw [← fusedRange_eq 5912 8]
+  rw [← streamRange_eq 5912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5920 : rangeOk 5920 8 = true := by
-  rw [← fusedRange_eq 5920 8]
+  rw [← streamRange_eq 5920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5928 : rangeOk 5928 8 = true := by
-  rw [← fusedRange_eq 5928 8]
+  rw [← streamRange_eq 5928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5936 : rangeOk 5936 8 = true := by
-  rw [← fusedRange_eq 5936 8]
+  rw [← streamRange_eq 5936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5944 : rangeOk 5944 8 = true := by
-  rw [← fusedRange_eq 5944 8]
+  rw [← streamRange_eq 5944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5952 : rangeOk 5952 8 = true := by
-  rw [← fusedRange_eq 5952 8]
+  rw [← streamRange_eq 5952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5960 : rangeOk 5960 8 = true := by
-  rw [← fusedRange_eq 5960 8]
+  rw [← streamRange_eq 5960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5968 : rangeOk 5968 8 = true := by
-  rw [← fusedRange_eq 5968 8]
+  rw [← streamRange_eq 5968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5976 : rangeOk 5976 8 = true := by
-  rw [← fusedRange_eq 5976 8]
+  rw [← streamRange_eq 5976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5984 : rangeOk 5984 8 = true := by
-  rw [← fusedRange_eq 5984 8]
+  rw [← streamRange_eq 5984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows5992 : rangeOk 5992 8 = true := by
-  rw [← fusedRange_eq 5992 8]
+  rw [← streamRange_eq 5992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6000 : rangeOk 6000 8 = true := by
-  rw [← fusedRange_eq 6000 8]
+  rw [← streamRange_eq 6000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6008 : rangeOk 6008 8 = true := by
-  rw [← fusedRange_eq 6008 8]
+  rw [← streamRange_eq 6008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6016 : rangeOk 6016 8 = true := by
-  rw [← fusedRange_eq 6016 8]
+  rw [← streamRange_eq 6016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6024 : rangeOk 6024 8 = true := by
-  rw [← fusedRange_eq 6024 8]
+  rw [← streamRange_eq 6024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6032 : rangeOk 6032 8 = true := by
-  rw [← fusedRange_eq 6032 8]
+  rw [← streamRange_eq 6032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6040 : rangeOk 6040 8 = true := by
-  rw [← fusedRange_eq 6040 8]
+  rw [← streamRange_eq 6040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6048 : rangeOk 6048 8 = true := by
-  rw [← fusedRange_eq 6048 8]
+  rw [← streamRange_eq 6048 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6056 : rangeOk 6056 8 = true := by
-  rw [← fusedRange_eq 6056 8]
+  rw [← streamRange_eq 6056 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6064 : rangeOk 6064 8 = true := by
-  rw [← fusedRange_eq 6064 8]
+  rw [← streamRange_eq 6064 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6072 : rangeOk 6072 8 = true := by
-  rw [← fusedRange_eq 6072 8]
+  rw [← streamRange_eq 6072 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6080 : rangeOk 6080 8 = true := by
-  rw [← fusedRange_eq 6080 8]
+  rw [← streamRange_eq 6080 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6088 : rangeOk 6088 8 = true := by
-  rw [← fusedRange_eq 6088 8]
+  rw [← streamRange_eq 6088 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6096 : rangeOk 6096 8 = true := by
-  rw [← fusedRange_eq 6096 8]
+  rw [← streamRange_eq 6096 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6104 : rangeOk 6104 8 = true := by
-  rw [← fusedRange_eq 6104 8]
+  rw [← streamRange_eq 6104 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6112 : rangeOk 6112 8 = true := by
-  rw [← fusedRange_eq 6112 8]
+  rw [← streamRange_eq 6112 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6120 : rangeOk 6120 8 = true := by
-  rw [← fusedRange_eq 6120 8]
+  rw [← streamRange_eq 6120 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6128 : rangeOk 6128 8 = true := by
-  rw [← fusedRange_eq 6128 8]
+  rw [← streamRange_eq 6128 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6136 : rangeOk 6136 8 = true := by
-  rw [← fusedRange_eq 6136 8]
+  rw [← streamRange_eq 6136 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6144 : rangeOk 6144 8 = true := by
-  rw [← fusedRange_eq 6144 8]
+  rw [← streamRange_eq 6144 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6152 : rangeOk 6152 8 = true := by
-  rw [← fusedRange_eq 6152 8]
+  rw [← streamRange_eq 6152 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6160 : rangeOk 6160 8 = true := by
-  rw [← fusedRange_eq 6160 8]
+  rw [← streamRange_eq 6160 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6168 : rangeOk 6168 8 = true := by
-  rw [← fusedRange_eq 6168 8]
+  rw [← streamRange_eq 6168 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6176 : rangeOk 6176 8 = true := by
-  rw [← fusedRange_eq 6176 8]
+  rw [← streamRange_eq 6176 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6184 : rangeOk 6184 8 = true := by
-  rw [← fusedRange_eq 6184 8]
+  rw [← streamRange_eq 6184 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6192 : rangeOk 6192 8 = true := by
-  rw [← fusedRange_eq 6192 8]
+  rw [← streamRange_eq 6192 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6200 : rangeOk 6200 8 = true := by
-  rw [← fusedRange_eq 6200 8]
+  rw [← streamRange_eq 6200 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6208 : rangeOk 6208 8 = true := by
-  rw [← fusedRange_eq 6208 8]
+  rw [← streamRange_eq 6208 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6216 : rangeOk 6216 8 = true := by
-  rw [← fusedRange_eq 6216 8]
+  rw [← streamRange_eq 6216 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6224 : rangeOk 6224 8 = true := by
-  rw [← fusedRange_eq 6224 8]
+  rw [← streamRange_eq 6224 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6232 : rangeOk 6232 8 = true := by
-  rw [← fusedRange_eq 6232 8]
+  rw [← streamRange_eq 6232 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6240 : rangeOk 6240 8 = true := by
-  rw [← fusedRange_eq 6240 8]
+  rw [← streamRange_eq 6240 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6248 : rangeOk 6248 8 = true := by
-  rw [← fusedRange_eq 6248 8]
+  rw [← streamRange_eq 6248 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6256 : rangeOk 6256 8 = true := by
-  rw [← fusedRange_eq 6256 8]
+  rw [← streamRange_eq 6256 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6264 : rangeOk 6264 8 = true := by
-  rw [← fusedRange_eq 6264 8]
+  rw [← streamRange_eq 6264 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6272 : rangeOk 6272 8 = true := by
-  rw [← fusedRange_eq 6272 8]
+  rw [← streamRange_eq 6272 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6280 : rangeOk 6280 8 = true := by
-  rw [← fusedRange_eq 6280 8]
+  rw [← streamRange_eq 6280 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6288 : rangeOk 6288 8 = true := by
-  rw [← fusedRange_eq 6288 8]
+  rw [← streamRange_eq 6288 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6296 : rangeOk 6296 8 = true := by
-  rw [← fusedRange_eq 6296 8]
+  rw [← streamRange_eq 6296 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6304 : rangeOk 6304 8 = true := by
-  rw [← fusedRange_eq 6304 8]
+  rw [← streamRange_eq 6304 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6312 : rangeOk 6312 8 = true := by
-  rw [← fusedRange_eq 6312 8]
+  rw [← streamRange_eq 6312 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6320 : rangeOk 6320 8 = true := by
-  rw [← fusedRange_eq 6320 8]
+  rw [← streamRange_eq 6320 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6328 : rangeOk 6328 8 = true := by
-  rw [← fusedRange_eq 6328 8]
+  rw [← streamRange_eq 6328 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6336 : rangeOk 6336 8 = true := by
-  rw [← fusedRange_eq 6336 8]
+  rw [← streamRange_eq 6336 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6344 : rangeOk 6344 8 = true := by
-  rw [← fusedRange_eq 6344 8]
+  rw [← streamRange_eq 6344 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6352 : rangeOk 6352 8 = true := by
-  rw [← fusedRange_eq 6352 8]
+  rw [← streamRange_eq 6352 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6360 : rangeOk 6360 8 = true := by
-  rw [← fusedRange_eq 6360 8]
+  rw [← streamRange_eq 6360 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6368 : rangeOk 6368 8 = true := by
-  rw [← fusedRange_eq 6368 8]
+  rw [← streamRange_eq 6368 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6376 : rangeOk 6376 8 = true := by
-  rw [← fusedRange_eq 6376 8]
+  rw [← streamRange_eq 6376 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6384 : rangeOk 6384 8 = true := by
-  rw [← fusedRange_eq 6384 8]
+  rw [← streamRange_eq 6384 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6392 : rangeOk 6392 8 = true := by
-  rw [← fusedRange_eq 6392 8]
+  rw [← streamRange_eq 6392 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6400 : rangeOk 6400 8 = true := by
-  rw [← fusedRange_eq 6400 8]
+  rw [← streamRange_eq 6400 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6408 : rangeOk 6408 8 = true := by
-  rw [← fusedRange_eq 6408 8]
+  rw [← streamRange_eq 6408 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6416 : rangeOk 6416 8 = true := by
-  rw [← fusedRange_eq 6416 8]
+  rw [← streamRange_eq 6416 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6424 : rangeOk 6424 8 = true := by
-  rw [← fusedRange_eq 6424 8]
+  rw [← streamRange_eq 6424 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6432 : rangeOk 6432 8 = true := by
-  rw [← fusedRange_eq 6432 8]
+  rw [← streamRange_eq 6432 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6440 : rangeOk 6440 8 = true := by
-  rw [← fusedRange_eq 6440 8]
+  rw [← streamRange_eq 6440 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6448 : rangeOk 6448 8 = true := by
-  rw [← fusedRange_eq 6448 8]
+  rw [← streamRange_eq 6448 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6456 : rangeOk 6456 8 = true := by
-  rw [← fusedRange_eq 6456 8]
+  rw [← streamRange_eq 6456 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6464 : rangeOk 6464 8 = true := by
-  rw [← fusedRange_eq 6464 8]
+  rw [← streamRange_eq 6464 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6472 : rangeOk 6472 8 = true := by
-  rw [← fusedRange_eq 6472 8]
+  rw [← streamRange_eq 6472 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6480 : rangeOk 6480 8 = true := by
-  rw [← fusedRange_eq 6480 8]
+  rw [← streamRange_eq 6480 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6488 : rangeOk 6488 8 = true := by
-  rw [← fusedRange_eq 6488 8]
+  rw [← streamRange_eq 6488 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6496 : rangeOk 6496 8 = true := by
-  rw [← fusedRange_eq 6496 8]
+  rw [← streamRange_eq 6496 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6504 : rangeOk 6504 8 = true := by
-  rw [← fusedRange_eq 6504 8]
+  rw [← streamRange_eq 6504 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6512 : rangeOk 6512 8 = true := by
-  rw [← fusedRange_eq 6512 8]
+  rw [← streamRange_eq 6512 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6520 : rangeOk 6520 8 = true := by
-  rw [← fusedRange_eq 6520 8]
+  rw [← streamRange_eq 6520 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6528 : rangeOk 6528 8 = true := by
-  rw [← fusedRange_eq 6528 8]
+  rw [← streamRange_eq 6528 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6536 : rangeOk 6536 8 = true := by
-  rw [← fusedRange_eq 6536 8]
+  rw [← streamRange_eq 6536 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6544 : rangeOk 6544 8 = true := by
-  rw [← fusedRange_eq 6544 8]
+  rw [← streamRange_eq 6544 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6552 : rangeOk 6552 8 = true := by
-  rw [← fusedRange_eq 6552 8]
+  rw [← streamRange_eq 6552 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6560 : rangeOk 6560 8 = true := by
-  rw [← fusedRange_eq 6560 8]
+  rw [← streamRange_eq 6560 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6568 : rangeOk 6568 8 = true := by
-  rw [← fusedRange_eq 6568 8]
+  rw [← streamRange_eq 6568 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6576 : rangeOk 6576 8 = true := by
-  rw [← fusedRange_eq 6576 8]
+  rw [← streamRange_eq 6576 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6584 : rangeOk 6584 8 = true := by
-  rw [← fusedRange_eq 6584 8]
+  rw [← streamRange_eq 6584 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6592 : rangeOk 6592 8 = true := by
-  rw [← fusedRange_eq 6592 8]
+  rw [← streamRange_eq 6592 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6600 : rangeOk 6600 8 = true := by
-  rw [← fusedRange_eq 6600 8]
+  rw [← streamRange_eq 6600 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6608 : rangeOk 6608 8 = true := by
-  rw [← fusedRange_eq 6608 8]
+  rw [← streamRange_eq 6608 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6616 : rangeOk 6616 8 = true := by
-  rw [← fusedRange_eq 6616 8]
+  rw [← streamRange_eq 6616 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6624 : rangeOk 6624 8 = true := by
-  rw [← fusedRange_eq 6624 8]
+  rw [← streamRange_eq 6624 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6632 : rangeOk 6632 8 = true := by
-  rw [← fusedRange_eq 6632 8]
+  rw [← streamRange_eq 6632 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6640 : rangeOk 6640 8 = true := by
-  rw [← fusedRange_eq 6640 8]
+  rw [← streamRange_eq 6640 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6648 : rangeOk 6648 8 = true := by
-  rw [← fusedRange_eq 6648 8]
+  rw [← streamRange_eq 6648 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6656 : rangeOk 6656 8 = true := by
-  rw [← fusedRange_eq 6656 8]
+  rw [← streamRange_eq 6656 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6664 : rangeOk 6664 8 = true := by
-  rw [← fusedRange_eq 6664 8]
+  rw [← streamRange_eq 6664 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6672 : rangeOk 6672 8 = true := by
-  rw [← fusedRange_eq 6672 8]
+  rw [← streamRange_eq 6672 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6680 : rangeOk 6680 8 = true := by
-  rw [← fusedRange_eq 6680 8]
+  rw [← streamRange_eq 6680 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6688 : rangeOk 6688 8 = true := by
-  rw [← fusedRange_eq 6688 8]
+  rw [← streamRange_eq 6688 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6696 : rangeOk 6696 8 = true := by
-  rw [← fusedRange_eq 6696 8]
+  rw [← streamRange_eq 6696 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6704 : rangeOk 6704 8 = true := by
-  rw [← fusedRange_eq 6704 8]
+  rw [← streamRange_eq 6704 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6712 : rangeOk 6712 8 = true := by
-  rw [← fusedRange_eq 6712 8]
+  rw [← streamRange_eq 6712 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6720 : rangeOk 6720 8 = true := by
-  rw [← fusedRange_eq 6720 8]
+  rw [← streamRange_eq 6720 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6728 : rangeOk 6728 8 = true := by
-  rw [← fusedRange_eq 6728 8]
+  rw [← streamRange_eq 6728 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6736 : rangeOk 6736 8 = true := by
-  rw [← fusedRange_eq 6736 8]
+  rw [← streamRange_eq 6736 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6744 : rangeOk 6744 8 = true := by
-  rw [← fusedRange_eq 6744 8]
+  rw [← streamRange_eq 6744 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6752 : rangeOk 6752 8 = true := by
-  rw [← fusedRange_eq 6752 8]
+  rw [← streamRange_eq 6752 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6760 : rangeOk 6760 8 = true := by
-  rw [← fusedRange_eq 6760 8]
+  rw [← streamRange_eq 6760 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6768 : rangeOk 6768 8 = true := by
-  rw [← fusedRange_eq 6768 8]
+  rw [← streamRange_eq 6768 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6776 : rangeOk 6776 8 = true := by
-  rw [← fusedRange_eq 6776 8]
+  rw [← streamRange_eq 6776 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6784 : rangeOk 6784 8 = true := by
-  rw [← fusedRange_eq 6784 8]
+  rw [← streamRange_eq 6784 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6792 : rangeOk 6792 8 = true := by
-  rw [← fusedRange_eq 6792 8]
+  rw [← streamRange_eq 6792 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6800 : rangeOk 6800 8 = true := by
-  rw [← fusedRange_eq 6800 8]
+  rw [← streamRange_eq 6800 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6808 : rangeOk 6808 8 = true := by
-  rw [← fusedRange_eq 6808 8]
+  rw [← streamRange_eq 6808 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6816 : rangeOk 6816 8 = true := by
-  rw [← fusedRange_eq 6816 8]
+  rw [← streamRange_eq 6816 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6824 : rangeOk 6824 8 = true := by
-  rw [← fusedRange_eq 6824 8]
+  rw [← streamRange_eq 6824 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6832 : rangeOk 6832 8 = true := by
-  rw [← fusedRange_eq 6832 8]
+  rw [← streamRange_eq 6832 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6840 : rangeOk 6840 8 = true := by
-  rw [← fusedRange_eq 6840 8]
+  rw [← streamRange_eq 6840 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6848 : rangeOk 6848 8 = true := by
-  rw [← fusedRange_eq 6848 8]
+  rw [← streamRange_eq 6848 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6856 : rangeOk 6856 8 = true := by
-  rw [← fusedRange_eq 6856 8]
+  rw [← streamRange_eq 6856 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6864 : rangeOk 6864 8 = true := by
-  rw [← fusedRange_eq 6864 8]
+  rw [← streamRange_eq 6864 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6872 : rangeOk 6872 8 = true := by
-  rw [← fusedRange_eq 6872 8]
+  rw [← streamRange_eq 6872 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6880 : rangeOk 6880 8 = true := by
-  rw [← fusedRange_eq 6880 8]
+  rw [← streamRange_eq 6880 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6888 : rangeOk 6888 8 = true := by
-  rw [← fusedRange_eq 6888 8]
+  rw [← streamRange_eq 6888 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6896 : rangeOk 6896 8 = true := by
-  rw [← fusedRange_eq 6896 8]
+  rw [← streamRange_eq 6896 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6904 : rangeOk 6904 8 = true := by
-  rw [← fusedRange_eq 6904 8]
+  rw [← streamRange_eq 6904 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6912 : rangeOk 6912 8 = true := by
-  rw [← fusedRange_eq 6912 8]
+  rw [← streamRange_eq 6912 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6920 : rangeOk 6920 8 = true := by
-  rw [← fusedRange_eq 6920 8]
+  rw [← streamRange_eq 6920 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6928 : rangeOk 6928 8 = true := by
-  rw [← fusedRange_eq 6928 8]
+  rw [← streamRange_eq 6928 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6936 : rangeOk 6936 8 = true := by
-  rw [← fusedRange_eq 6936 8]
+  rw [← streamRange_eq 6936 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6944 : rangeOk 6944 8 = true := by
-  rw [← fusedRange_eq 6944 8]
+  rw [← streamRange_eq 6944 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6952 : rangeOk 6952 8 = true := by
-  rw [← fusedRange_eq 6952 8]
+  rw [← streamRange_eq 6952 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6960 : rangeOk 6960 8 = true := by
-  rw [← fusedRange_eq 6960 8]
+  rw [← streamRange_eq 6960 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6968 : rangeOk 6968 8 = true := by
-  rw [← fusedRange_eq 6968 8]
+  rw [← streamRange_eq 6968 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6976 : rangeOk 6976 8 = true := by
-  rw [← fusedRange_eq 6976 8]
+  rw [← streamRange_eq 6976 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6984 : rangeOk 6984 8 = true := by
-  rw [← fusedRange_eq 6984 8]
+  rw [← streamRange_eq 6984 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows6992 : rangeOk 6992 8 = true := by
-  rw [← fusedRange_eq 6992 8]
+  rw [← streamRange_eq 6992 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7000 : rangeOk 7000 8 = true := by
-  rw [← fusedRange_eq 7000 8]
+  rw [← streamRange_eq 7000 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7008 : rangeOk 7008 8 = true := by
-  rw [← fusedRange_eq 7008 8]
+  rw [← streamRange_eq 7008 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7016 : rangeOk 7016 8 = true := by
-  rw [← fusedRange_eq 7016 8]
+  rw [← streamRange_eq 7016 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7024 : rangeOk 7024 8 = true := by
-  rw [← fusedRange_eq 7024 8]
+  rw [← streamRange_eq 7024 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7032 : rangeOk 7032 8 = true := by
-  rw [← fusedRange_eq 7032 8]
+  rw [← streamRange_eq 7032 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7040 : rangeOk 7040 8 = true := by
-  rw [← fusedRange_eq 7040 8]
+  rw [← streamRange_eq 7040 8]
   decide +kernel
 
 set_option maxHeartbeats 0 in
 theorem rows7048 : rangeOk 7048 6 = true := by
-  rw [← fusedRange_eq 7048 6]
+  rw [← streamRange_eq 7048 6]
   decide +kernel
 
 end Unitary625Search
