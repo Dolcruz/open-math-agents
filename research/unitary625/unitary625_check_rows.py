@@ -22,11 +22,12 @@ def replay(folder, lean):
 
     def check(lo, width, theorem):
         name = 'Unitary625Part' + theorem
-        base = 'import Unitary625Join\n'
+        base = 'import Unitary625Join\nimport Unitary625Strict\n'
         start = '\nnamespace Unitary625Search\n'
         statement = f'theorem {theorem} : rangeOk {lo} {width} = true :='
         end = '\nend Unitary625Search\n'
-        code = base + start + 'set_option maxHeartbeats 0 in\n' + statement + ' by decide +kernel\n' + end
+        code = (base + start + 'set_option maxHeartbeats 0 in\n' + statement
+                + f' by\n  rw [← valueRange_eq {lo} {width}]\n  decide +kernel\n' + end)
         divided = (folder / f'{name}L.olean').is_file()
         error = 'excessive memory consumption' if divided else compile_file(name, code)
         if error is None:
