@@ -4,11 +4,11 @@ import Mathlib.NumberTheory.FactorisationProperties
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.Tactic
 
-/-! If an odd perfect number at most 10^1500 avoids 3, 5, and 7, then it is
-divisible by 11^6 * 13^4 * 17^2 * 19^4 * 23^4. Five divisor-sum certificates force the
-five primes. A sixth table forces n to exceed 10^1238. The product of the certified cofactors divides the part of the
-candidate supported outside the table and outside the primes up to 32768.
-All bounds use integer arithmetic. -/
+/-! If an odd perfect number at most 10^1500 is coprime to 105, then its
+valuations at 11, 13, 17, 19 and 23 lie in [6,148], [4,154], [2,124],
+[4,132] and [4,120]. Clipping the exponents at small primes still leaves a
+divisor larger than 10^1238. The estimate combines six abundancy certificates
+with the coprime factors of the individual divisor sums. -/
 
 open Nat ArithmeticFunction Finset
 
@@ -258,21 +258,31 @@ theorem residual_divides {n E : ℕ} (hn : n ≠ 0) (htwo : 2 ∣ E)
   exact hinside.dvd_of_dvd_mul_left (hsplit.symm ▸ hdn)
 
 theorem residual_budget {n E : ℕ} (hn : n ≠ 0) (htwo : 2 ∣ E) (hs : sigma 1 n = 2*n)
-    (c gain : ℕ → ℕ)
+    (c gain extra : ℕ → ℕ)
     (h : ∀ p ∈ n.primeFactors, c p ∣ sigma 1 (p^n.factorization p) ∧
-      (c p).Coprime E ∧ 2^(gain p) ≤ (c p)^31) :
-    2^(∑ p ∈ n.primeFactors, gain p) ≤ (∏ p ∈ n.primeFactors, outside n E p)^31 := by
-  have hd := residual_divides hn htwo hs c (fun p hp => ⟨(h p hp).1, (h p hp).2.1⟩)
+      (c p).Coprime E ∧ 2^(gain p) ≤ (c p)^31)
+    (he : ∀ p ∈ n.primeFactors, extra p = 1 ∨ (c p = 1 ∧ extra p ∣ sigma 1 (p^n.factorization p) ∧ (extra p).Coprime E)) :
+    2^(∑ p ∈ n.primeFactors, gain p) * (∏ p ∈ n.primeFactors, extra p)^31 ≤ (∏ p ∈ n.primeFactors, outside n E p)^31 := by
+  have hd := residual_divides hn htwo hs (fun p => c p * extra p) (by
+    intro p hp
+    rcases he p hp with hx | ⟨hc,hd,hcop⟩
+    · simpa only [hx,mul_one] using And.intro (h p hp).1 (h p hp).2.1
+    · simpa only [hc,one_mul] using And.intro hd hcop)
   have hpos : 0 < ∏ p ∈ n.primeFactors, outside n E p := by
     apply Finset.prod_pos
     intro p hp
     have hpp := (Nat.prime_of_mem_primeFactors hp).pos
     unfold outside
     split_ifs <;> positivity
+  have base : 2^(∑ p ∈ n.primeFactors, gain p) ≤ (∏ p ∈ n.primeFactors, c p)^31 := by
+    calc
+      _ = ∏ p ∈ n.primeFactors, 2^(gain p) := by rw [Finset.prod_pow_eq_pow_sum]
+      _ ≤ ∏ p ∈ n.primeFactors, (c p)^31 := Finset.prod_le_prod' (fun p hp => (h p hp).2.2)
+      _ = (∏ p ∈ n.primeFactors, c p)^31 := Finset.prod_pow _ _ _
   calc
-    _ = ∏ p ∈ n.primeFactors, 2^(gain p) := by rw [Finset.prod_pow_eq_pow_sum]
-    _ ≤ ∏ p ∈ n.primeFactors, (c p)^31 := Finset.prod_le_prod' (fun p hp => (h p hp).2.2)
-    _ = (∏ p ∈ n.primeFactors, c p)^31 := Finset.prod_pow _ _ _
+    _ ≤ (∏ p ∈ n.primeFactors, c p)^31 * (∏ p ∈ n.primeFactors, extra p)^31 :=
+      Nat.mul_le_mul_right _ base
+    _ = (∏ p ∈ n.primeFactors, c p * extra p)^31 := by rw [Finset.prod_mul_distrib, mul_pow]
     _ ≤ _ := Nat.pow_le_pow_left (Nat.le_of_dvd hpos hd) 31
 
 lemma weighted_component {p e h X Y : ℕ} (hp : p.Prime)
@@ -289,13 +299,13 @@ lemma weighted_component {p e h X Y : ℕ} (hp : p.Prime)
     _ ≤ (Y*(p-1)^h)*(p^e)^h := Nat.mul_le_mul_right _ bound
     _ = _ := by ac_rfl
 
-theorem combine {n E k : ℕ} (hn : n ≠ 0) (w charge refund gain : ℕ → ℕ)
+theorem combine {n E k mult : ℕ} (hn : n ≠ 0) (w charge refund gain part : ℕ → ℕ)
     (balanced : ∑ p ∈ n.primeFactors, charge p ≤ ∑ p ∈ n.primeFactors, refund p)
-    (paid : 2^(∑ p ∈ n.primeFactors, gain p) ≤ (∏ p ∈ n.primeFactors, outside n E p)^31)
+    (paid : 2^(∑ p ∈ n.primeFactors, gain p) * mult ≤ (∏ p ∈ n.primeFactors, outside n E p)^31)
     (localBound : ∀ p ∈ n.primeFactors,
       (2^(refund p)*(outside n E p)^31)*p^(32*k) ≤
-        (2^(w p+charge p+gain p)*(p^n.factorization p)^32)*(p-1)^(32*k)) :
-    (sigma 1 n)^(32*k) ≤ 2^(∑ p ∈ n.primeFactors, w p)*n^32*n^(32*k) := by
+        (2^(w p+charge p+gain p)*(part p)^32)*(p-1)^(32*k)) :
+    mult * (sigma 1 n)^(32*k) ≤ 2^(∑ p ∈ n.primeFactors, w p)*(∏ p ∈ n.primeFactors, part p)^32*n^(32*k) := by
   have hsize : (∏ p ∈ n.primeFactors, p^n.factorization p) = n := prod_factorization_pow_eq_self hn
   have hsig : sigma 1 n = ∏ p ∈ n.primeFactors, sigma 1 (p^n.factorization p) :=
     isMultiplicative_sigma.multiplicative_factorization _ hn
@@ -308,6 +318,8 @@ theorem combine {n E k : ℕ} (hn : n ≠ 0) (w charge refund gain : ℕ → ℕ
   let scale : ℕ := (2^(∑ p ∈ n.primeFactors, charge p))*(2^(∑ p ∈ n.primeFactors, gain p))
   apply Nat.le_of_mul_le_mul_left (c := scale) _ (by dsimp [scale]; positivity)
   calc
+    _ = (2^(∑ p ∈ n.primeFactors, charge p) * (2^(∑ p ∈ n.primeFactors, gain p) * mult)) *
+        (sigma 1 n)^(32*k) := by dsimp [scale]; ac_rfl
     _ ≤ _ := Nat.mul_le_mul_right ((sigma 1 n)^(32*k)) compare
     _ ≤ _ := hm.trans_eq (by dsimp [scale]; ac_rfl)
 
@@ -465,14 +477,16 @@ theorem local_bound {t : Table} {known : ℕ → Bool} {F k A T E C n p : ℕ}
     2^(refund t p)*p^(32*k) ≤
       2^(((weight t p + (if 2 ∣ sigma 1 (p^n.factorization p) then A else 0)) +
            PrimeFlow.charge n.primeFactors (incoming t) p) + (selected (row t p) (n.factorization p)).gain) *
-        (p^n.factorization p)^32 * (p-1)^(32*k) ∧
+        (p^min (n.factorization p) (row t p).threshold)^32 * (p-1)^(32*k) ∧
       valid (selected (row t p) (n.factorization p)) (sigma 1 (p^n.factorization p)) E := by
   by_cases hkey : p ∈ keys t
   · have hr := List.all_eq_true.mp rows p hkey
     simp only [rowOK, Bool.and_eq_true] at hr
     by_cases hth : (row t p).threshold ≤ n.factorization p
-    · exact ⟨upgrade hp (fits_sound hp hr.1) (by omega) hth, by
+    · rw [Nat.min_eq_right hth]
+      exact ⟨upgrade hp (fits_sound hp hr.1) (by omega) le_rfl, by
         simpa only [selected, if_neg (not_lt.mpr hth)] using valid_trivial _ _⟩
+    rw [Nat.min_eq_left (Nat.le_of_lt (not_le.mp hth))]
     have hh := List.all_eq_true.mp hr.2 _ (List.mem_range.mpr (not_le.mp hth))
     have hgeom : geometric p (n.factorization p) = sigma 1 (p^n.factorization p) :=
       (sigma_one_apply_prime_pow hp).symm
@@ -506,11 +520,24 @@ theorem local_bound {t : Table} {known : ℕ → Bool} {F k A T E C n p : ℕ}
       have hlow : p^(32*k) ≤ 2^0*(p^1)^32*(p-1)^(32*k) := by
         have h := Nat.pow_le_pow_left (tail_bound hT ht htail) 32
         simpa only [mul_pow, ← pow_mul, Nat.mul_comm k 32, pow_zero, one_mul, pow_one] using h
-      exact upgrade hp hlow (by omega) he
+      rw [show min (n.factorization p) (row t p).threshold = 1 by
+        rw [missing hkey]; exact Nat.min_eq_right he]
+      exact upgrade hp hlow (by omega) le_rfl
     · have ht' : ¬ n.factorization p < 1 := by omega
       simpa [missing hkey, selected, emptyRow, ht'] using valid_trivial (sigma 1 (p^n.factorization p)) E
 
-theorem cover_bound {t : Table} {known : ℕ → Bool} {F k A T W B E C n L : ℕ}
+def retained (t : Table) (E n p : ℕ) :=
+  if p ∣ E then min (n.factorization p) (row t p).threshold else n.factorization p
+
+def core (t : Table) (E n : ℕ) := ∏ p ∈ n.primeFactors, p^retained t E n p
+
+lemma core_le {t : Table} {E n : ℕ} (hn : n ≠ 0) : core t E n ≤ n := by
+  unfold core
+  refine le_trans ?_ (Nat.prod_factorization_pow_eq_self hn).le
+  exact Finset.prod_le_prod' fun p hp => Nat.pow_le_pow_right
+    (Nat.prime_of_mem_primeFactors hp).pos (by unfold retained; split <;> simp)
+
+theorem core_energy {t : Table} {known : ℕ → Bool} {F k A T W B E C n : ℕ}
     (primes : ∀ q, known q = true → Nat.Prime q) (hodd : Nat.Coprime 2 F)
     (hT : 2 ≤ T) (htail : T^k ≤ T*(T-1)^k)
     (cover : (List.range T).all (smallOK t F) = true)
@@ -518,9 +545,10 @@ theorem cover_bound {t : Table} {known : ℕ → Bool} {F k A T W B E C n L : �
     (hB : 2 ≤ B) (bigTail : B^(32*k) ≤ B^2*(B-1)^(32*k)) (specialTail : B ≤ 2^A)
     (smallDiv : ∀ p, 0 < p → p ≤ B → p ∣ E) (keyDiv : ∀ p ∈ keys t, p ∣ E)
     (budget : ((keys t).map (weight t)).sum = W)
-    (limit : 2^(W+A)*L^32 < 2^(32*k)) (ho : Odd n) (hn : n.Perfect) (hsize : n ≤ L) :
-    ¬ n.Coprime F := by
-  intro hc
+    (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime F) (extra : ℕ → ℕ)
+    (allow : ∀ p ∈ n.primeFactors, extra p = 1 ∨ ((selected (row t p) (n.factorization p)).part = 1 ∧
+      extra p ∣ sigma 1 (p^n.factorization p) ∧ (extra p).Coprime E)) :
+    (∏ p ∈ n.primeFactors, extra p)^31 * 2^(32*k) ≤ 2^(W+A) * (core t E n)^32 := by
   have hn0 := hn.2.ne'
   have hs : sigma 1 n = 2*n := by
     rw [sigma_one_apply, (perfect_iff_sum_divisors_eq_two_mul hn.2).mp hn]
@@ -554,13 +582,13 @@ theorem cover_bound {t : Table} {known : ℕ → Bool} {F k A T W B E C n L : �
       (hp.factorization_pos_of_dvd hn0 hd) hs (hs ▸ hodd.mul_left hc) h4
   let data (p : ℕ) := selected (row t p) (n.factorization p)
   have paid := OddPerfectResidual.residual_budget hn0 (smallDiv 2 (by decide) hB) hs
-    (fun p => (data p).part) (fun p => (data p).gain) (fun p hm => (hcomp p hm).2)
+    (fun p => (data p).part) (fun p => (data p).gain) extra (fun p hm => (hcomp p hm).2) allow
   have hall := OddPerfectResidual.combine (E := E) (k := k) hn0
     (fun p => weight t p + bonus p) (PrimeFlow.charge n.primeFactors (incoming t))
-    (refund t) (fun p => (data p).gain) (PrimeFlow.balanced _ _) paid (by
+    (refund t) (fun p => (data p).gain) (fun p => p^retained t E n p) (PrimeFlow.balanced _ _) paid (by
       intro p hm
       by_cases hd : p ∣ E
-      · simpa only [OddPerfectResidual.outside, if_pos hd, one_pow, mul_one] using
+      · simpa only [retained, OddPerfectResidual.outside, if_pos hd, one_pow, mul_one] using
           (hcomp p hm).1
       · have hp := Nat.prime_of_mem_primeFactors hm
         have hkey : p ∉ keys t := fun h => hd (keyDiv p h)
@@ -568,7 +596,7 @@ theorem cover_bound {t : Table} {known : ℕ → Bool} {F k A T W B E C n L : �
         have hlarge : B ≤ p := by
           by_contra! h
           exact hd (smallDiv p hp.pos h.le)
-        simp only [OddPerfectResidual.outside, if_neg hd, hz, pow_zero, one_mul]
+        simp only [retained, OddPerfectResidual.outside, if_neg hd, hz, pow_zero, one_mul]
         have hp2 : p ≠ 2 := by
           rintro rfl
           have h2 := Nat.dvd_of_mem_primeFactors hm
@@ -579,9 +607,159 @@ theorem cover_bound {t : Table} {known : ℕ → Bool} {F k A T W B E C n L : �
         dsimp only [bonus]
         omega)
   rw [hs, mul_pow] at hall
+  rw [← Nat.mul_assoc] at hall
   have hle := Nat.le_of_mul_le_mul_right hall (pow_pos hn.2 _)
-  exact (not_le_of_gt limit) (hle.trans (Nat.mul_le_mul
-    (Nat.pow_le_pow_right (by decide) hweights) (Nat.pow_le_pow_left hsize 32)))
+  exact hle.trans (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) hweights))
+
+
+def strip (E : ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => 1
+  | f+1, s => if s.Coprime E then s else strip E f (s / s.gcd E)
+
+lemma strip_spec (E f s : ℕ) : strip E f s ∣ s ∧ (strip E f s).Coprime E := by
+  induction f generalizing s with
+  | zero => simp [strip]
+  | succ f ih =>
+    simp only [strip]
+    split_ifs with h
+    · exact ⟨dvd_refl _, h⟩
+    · obtain ⟨hd,hc⟩ := ih (s / s.gcd E)
+      exact ⟨hd.trans (Nat.div_dvd_of_dvd (Nat.gcd_dvd_left s E)), hc⟩
+
+def geomFast (p e : ℕ) := (npowBinRec (e+1) p - 1) / (p-1)
+
+lemma geomFast_eq {p : ℕ} (hp : p.Prime) (e : ℕ) : geomFast p e = sigma 1 (p^e) := by
+  rw [geomFast, binpow, sigma_one_apply_prime_pow hp, ← geom_sum_mul_of_one_le hp.one_le]
+  exact Nat.mul_div_cancel _ (by have := hp.two_le; omega)
+
+def extraFactor (E p t e : ℕ) :=
+  if e < t then 1 else strip E (e+1) (geomFast p e)
+
+lemma extra_spec {E p t e : ℕ} (hp : p.Prime) :
+    extraFactor E p t e ∣ sigma 1 (p^e) ∧ (extraFactor E p t e).Coprime E := by
+  unfold extraFactor
+  split_ifs
+  · simp
+  · rw [← geomFast_eq hp]
+    exact strip_spec ..
+
+lemma split_component {t : Table} {E n p : ℕ} (hn : n ≠ 0) (hm : p ∈ n.primeFactors)
+    (hd : p ∣ E) : core t E n * p^(n.factorization p - (row t p).threshold) ≤ n := by
+  let loss (q : ℕ) := q^(n.factorization q - retained t E n q)
+  have eq : core t E n * (∏ q ∈ n.primeFactors, loss q) = n := by
+    unfold core
+    rw [← Finset.prod_mul_distrib]
+    refine Eq.trans ?_ (Nat.prod_factorization_pow_eq_self hn)
+    apply Finset.prod_congr rfl
+    intro q _
+    change q^retained t E n q * q^(n.factorization q - retained t E n q) = q^n.factorization q
+    rw [←pow_add, Nat.add_sub_of_le]
+    unfold retained
+    split <;> simp
+  have pos : 0 < ∏ q ∈ n.primeFactors, loss q := Finset.prod_pos fun q hq =>
+    pow_pos (Nat.prime_of_mem_primeFactors hq).pos _
+  have h := Nat.le_of_dvd pos (Finset.dvd_prod_of_mem loss hm)
+  have he : loss p = p^(n.factorization p - (row t p).threshold) := by
+    simp only [loss,retained,if_pos hd]
+    congr 1
+    omega
+  rw [he] at h
+  exact (Nat.mul_le_mul_left _ h).trans_eq eq
+
+def grant (E p t e q : ℕ) : ℕ := if p = q then extraFactor E p t e else 1
+
+lemma grant_ok {t : Table} {E n p : ℕ} (hp : p.Prime) (q : ℕ) (_ : q ∈ n.primeFactors) :
+    grant E p (row t p).threshold (n.factorization p) q = 1 ∨
+    ((selected (row t q) (n.factorization q)).part = 1 ∧
+      grant E p (row t p).threshold (n.factorization p) q ∣ sigma 1 (q^n.factorization q) ∧
+      (grant E p (row t p).threshold (n.factorization p) q).Coprime E) := by
+  by_cases he : p=q
+  · subst q
+    simp only [grant,if_true]
+    by_cases h : n.factorization p < (row t p).threshold
+    · exact Or.inl (by simp [extraFactor,h])
+    · exact Or.inr ⟨by simp [selected,h,trivialCase], extra_spec hp⟩
+  · exact Or.inl (by simp [grant,he])
+
+def allowance : ℕ := npowBinRec 48000 10 / npowBinRec 131696 2
+
+private lemma cancel_energy {r c x n h d b : ℕ} (hd : 0 < d) (hb : 0 < b)
+    (paid : c^31*h ≤ b*x^32) (split : x*r ≤ n) (eq : h = d*b) :
+    r^32*c^31 ≤ n^32/d := by
+  apply (Nat.le_div_iff_mul_le hd).mpr
+  apply Nat.le_of_mul_le_mul_right (c := b) _ hb
+  calc
+    _ = (c^31 * h) * r^32 := by rw [eq]; ac_rfl
+    _ ≤ (b*x^32)*r^32 := Nat.mul_le_mul_right _ paid
+    _ = (x*r)^32*b := by rw [mul_pow]; ac_rfl
+    _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left split 32)
+
+lemma valuation_cost {t : Table} {E n p : ℕ} (hn : n ≠ 0) (hm : p ∈ n.primeFactors)
+    (hd : p ∣ E) (hs : n ≤ 10^1500)
+    (paid : (∏ q ∈ n.primeFactors, grant E p (row t p).threshold (n.factorization p) q)^31 *
+      2^(32*15000) ≤ 2^(343684+4620)*(core t E n)^32) :
+    let e := n.factorization p
+    let v := (row t p).threshold
+    (p^(e-v))^32 * (extraFactor E p v e)^31 ≤ allowance := by
+  dsimp only
+  let r := p^(n.factorization p - (row t p).threshold)
+  let c := extraFactor E p (row t p).threshold (n.factorization p)
+  have hx : (∏ q ∈ n.primeFactors, grant E p (row t p).threshold (n.factorization p) q) = c := by
+    simp [grant,hm,c]
+  rw [hx] at paid
+  have split : core t E n * r ≤ n := split_component hn hm hd
+  have h2 : (2:ℕ)^(32*15000) = 2^131696 * 2^(343684+4620) := by rw [←pow_add]
+  have hal : allowance = ((10:ℕ)^1500)^32 / 2^131696 := by
+    unfold allowance
+    rw [binpow, binpow, ← pow_mul]
+  rw [hal]
+  change r^32*c^31 ≤ ((10:ℕ)^1500)^32 / 2^131696
+  apply cancel_energy (x := core t E n) (h := (2:ℕ)^(32*15000)) (b := (2:ℕ)^(343684+4620))
+  · exact pow_pos (by decide : 0 < 2) _
+  · exact pow_pos (by decide : 0 < 2) _
+  · exact paid
+  · exact split.trans hs
+  · exact h2
+
+def excludedExponent (E p v e : ℕ) : Bool :=
+  let s := geomFast p e
+  if ¬ s.Coprime 105 ∨ 4 ∣ s then true else
+    decide (allowance < (npowBinRec (e-v) p)^32 * (extraFactor E p v e)^31)
+
+lemma exponent_upper {E n p v top bound : ℕ} (hn : n.Perfect) (ho : Odd n) (hc : n.Coprime 105)
+    (hp : p.Prime)
+    (cost : (p^(n.factorization p-v))^32 * (extraFactor E p v (n.factorization p))^31 ≤ allowance)
+    (rough : allowance < (npowBinRec (top+1-v) p)^32)
+    (check : (List.range (top-bound)).all (fun i => excludedExponent E p v (bound+1+i)) = true) :
+    n.factorization p ≤ bound := by
+  let e := n.factorization p
+  have positive : 0 < extraFactor E p v e :=
+    Nat.pos_of_dvd_of_pos (extra_spec hp).1 (by
+      rw [sigma_one_apply_prime_pow hp]
+      exact Finset.sum_pos' (fun _ _ => Nat.zero_le _) ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ e), by simp⟩)
+  have upper : e ≤ top := by
+    by_contra! large
+    rw [binpow] at rough
+    have h := Nat.pow_le_pow_right hp.pos (Nat.sub_le_sub_right large v)
+    exact (not_lt_of_ge cost) (rough.trans_le ((Nat.pow_le_pow_left h 32).trans
+      (Nat.le_mul_of_pos_right _ (pow_pos positive _))))
+  by_contra! high
+  have hi : e - (bound+1) < top-bound := by dsimp [e] at *; omega
+  have test := List.all_eq_true.mp check _ (List.mem_range.mpr hi)
+  have eq : bound+1+(e-(bound+1))=e := by dsimp [e] at *; omega
+  rw [eq] at test
+  have hs : sigma 1 n = 2*n := by
+    rw [sigma_one_apply, (perfect_iff_sum_divisors_eq_two_mul hn.2).mp hn]
+  have hd : geomFast p e ∣ 2*n := hs ▸ (geomFast_eq hp e ▸ factor_divisor_sum hn.2.ne' hp)
+  have hcop := ((by decide : Nat.Coprime 2 105).mul_left hc).coprime_dvd_left hd
+  have h4 : ¬4 ∣ geomFast p e := by
+    intro h
+    have := h.trans hd
+    obtain ⟨a,ha⟩ := ho
+    omega
+  simp only [excludedExponent, not_or_intro (not_not.mpr hcop) h4, if_false, decide_eq_true_eq, binpow] at test
+  exact (not_lt_of_ge cost) test
+
 
 end ResidualBound
 
@@ -2431,16 +2609,20 @@ lemma large_tail {B k : ℕ} (hB : 2 ≤ B)
   simpa only [one_mul] using RatioBound.sound B (B-1) (32*k) 1 (B^2)
     (by omega) (by simpa only [one_mul] using h)
 
-lemma certify {t : Table} {F A W C B n T k digits : ℕ} (hodd : Nat.Coprime 2 F)
+lemma certify_core {t : Table} {F A W C B n T k digits : ℕ} (hodd : Nat.Coprime 2 F)
     (hT : 2 ≤ T) (tailT : T^k ≤ T*(T-1)^k)
     (cover : (List.range T).all (smallOK t F) = true)
     (rows : (keys t).all (rowOK t known F k A C) = true) (cop : C.Coprime (excluded t B))
     (hB : 2 ≤ B) (tail : B^(32*k) ≤ B^2*(B-1)^(32*k)) (special : B ≤ 2^A)
     (budget : ((keys t).map (weight t)).sum = W)
     (limit : npowBinRec (W+A) (2:ℕ)*(npowBinRec digits (10:ℕ))^32 < npowBinRec (32*k) (2:ℕ))
-    (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^digits) : ¬n.Coprime F := by
-  apply cover_bound known_prime hodd hT tailT cover rows cop
-    hB tail special (small_divides t B) (key_divides t B) budget _ ho hn hs
+    (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime F) : 10^digits < core t (excluded t B) n := by
+  have h := core_energy known_prime hodd hT tailT cover rows cop hB tail special
+    (small_divides t B) (key_divides t B) budget ho hn hc (fun _ => 1) (fun _ _ => Or.inl rfl)
+  simp only [Finset.prod_const_one,one_pow,one_mul] at h
+  by_contra! hh
+  have contra := h.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hh 32))
+  apply (not_lt_of_ge contra)
   simpa only [binpow] using limit
 
 namespace Cover1155
@@ -3222,9 +3404,13 @@ lemma checked_rows : (keys table).all (rowOK table known 1155 18000 4288 support
 
 lemma budget : ((keys table).map (weight table)).sum = 407552 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 1155) :
+    10^1500 < core table (excluded table 32768) n :=
+  certify_core (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1155)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500) : ¬n.Coprime 1155 :=
-  certify (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1155)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
 
 end Cover1155
 
@@ -4153,9 +4339,13 @@ lemma checked_rows : (keys table).all (rowOK table known 1365 18000 4576 support
 
 lemma budget : ((keys table).map (weight table)).sum = 393184 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 1365) :
+    10^1500 < core table (excluded table 32768) n :=
+  certify_core (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1365)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500) : ¬n.Coprime 1365 :=
-  certify (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1365)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
 
 end Cover1365
 
@@ -5006,9 +5196,13 @@ lemma checked_rows : (keys table).all (rowOK table known 1785 18000 4796 support
 
 lemma budget : ((keys table).map (weight table)).sum = 410520 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 1785) :
+    10^1500 < core table (excluded table 32768) n :=
+  certify_core (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1785)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500) : ¬n.Coprime 1785 :=
-  certify (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1785)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
 
 end Cover1785
 
@@ -5853,9 +6047,13 @@ lemma checked_rows : (keys table).all (rowOK table known 1995 18000 4483 support
 
 lemma budget : ((keys table).map (weight table)).sum = 404102 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 1995) :
+    10^1500 < core table (excluded table 28115) n :=
+  certify_core (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1995)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500) : ¬n.Coprime 1995 :=
-  certify (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 1995)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
 
 end Cover1995
 
@@ -6686,9 +6884,13 @@ lemma checked_rows : (keys table).all (rowOK table known 2415 18000 5115 support
 
 lemma budget : ((keys table).map (weight table)).sum = 410870 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 2415) :
+    10^1500 < core table (excluded table 28115) n :=
+  certify_core (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 2415)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500) : ¬n.Coprime 2415 :=
-  certify (k := 18000) (T := 2333) (digits := 1500) (by decide : Nat.Coprime 2 2415)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
 
 end Cover2415
 
@@ -7521,9 +7723,87 @@ lemma checked_rows : (keys table).all (rowOK table known 105 15000 4620 support)
 
 lemma budget : ((keys table).map (weight table)).sum = 343684 := by decide +kernel
 
+theorem core_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 105) :
+    10^1238 < core table (excluded table 23815) n :=
+  certify_core (k := 15000) (T := 1979) (digits := 1238) (by decide : Nat.Coprime 2 105)
+    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hc
+
 theorem divisor {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1238) : ¬n.Coprime 105 :=
-  certify (k := 15000) (T := 1979) (digits := 1238) (by decide : Nat.Coprime 2 105)
-    (by decide) (small_tail (by decide) (by decide +kernel)) coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel)) (by decide +kernel) budget (by decide +kernel) ho hn hs
+  fun hc => (not_lt_of_ge hs) ((core_lower ho hn hc).trans_le (core_le hn.2.ne'))
+
+open OMA.R_PerfectNumbers_odd_perfect_number_lower_bound_R1_H1_R1_H1_R1
+
+/-- Exponents retained when taking the divisor used in the size estimate. -/
+def exponentCap (p : ℕ) : ℕ :=
+  if p = 17 then 24 else if p = 19 then 38 else 42
+
+/-- Keep all components above 23815 and clip the exponents at the smaller primes. -/
+def boundedDivisor (n : ℕ) : ℕ :=
+  ∏ p ∈ n.primeFactors, p^(if p ≤ 23815 then min (n.factorization p) (exponentCap p)
+    else n.factorization p)
+
+def exponentBounds (n : ℕ) : Prop :=
+  n.factorization 11 ≤ 148 ∧ n.factorization 13 ≤ 154 ∧ n.factorization 17 ≤ 124 ∧
+  n.factorization 19 ≤ 132 ∧ n.factorization 23 ≤ 120
+
+def capOK (t : Table) (p : ℕ) := decide ((row t p).threshold ≤ exponentCap p)
+
+lemma core_le_bounded {n : ℕ} (t : Table) (E : ℕ)
+    (small : ∀ p, 0 < p → p ≤ 23815 → p ∣ E)
+    (checked : (keys t).all (capOK t) = true) : core t E n ≤ boundedDivisor n := by
+  apply Finset.prod_le_prod'
+  intro p hp
+  have pos := (Nat.prime_of_mem_primeFactors hp).pos
+  apply Nat.pow_le_pow_right pos
+  by_cases hs : p ≤ 23815
+  · rw [if_pos hs, retained, if_pos (small p pos hs)]
+    apply min_le_min_left
+    by_cases hk : p ∈ keys t
+    · exact of_decide_eq_true (List.all_eq_true.mp checked p hk)
+    · rw [missing hk]
+      simp only [emptyRow, exponentCap]
+      split_ifs <;> decide
+  · rw [if_neg hs]
+    unfold retained
+    split <;> simp
+
+lemma bounded_lower {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hc : n.Coprime 105) :
+    10^1238 < boundedDivisor n :=
+  (core_lower ho hn hc).trans_le (core_le_bounded table (excluded table 23815)
+    (small_divides table 23815) (by decide +kernel))
+
+private theorem prime_bound {n p v top bound : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500)
+    (hc : n.Coprime 105) (hp : p.Prime) (hsmall : p ≤ 23815) (ht : (row table p).threshold = v)
+    (rough : allowance < (npowBinRec (top+1-v) p)^32)
+    (check : (List.range (top-bound)).all
+      (fun i => excludedExponent (excluded table 23815) p v (bound+1+i)) = true) :
+    n.factorization p ≤ bound := by
+  by_cases hd : p ∣ n
+  · have hm := Nat.mem_primeFactors.mpr ⟨hp,hd,hn.2.ne'⟩
+    have h := core_energy (t := table) (k := 15000) (T := 1979) known_prime
+      (by decide : Nat.Coprime 2 105) (by decide) (small_tail (by decide) (by decide +kernel))
+      coverage checked_rows coprime (by decide) (large_tail (by decide) (by decide +kernel))
+      (by decide +kernel) (small_divides table 23815) (key_divides table 23815) budget ho hn hc
+      (grant (excluded table 23815) p (row table p).threshold (n.factorization p)) (grant_ok hp)
+    have cost := valuation_cost hn.2.ne' hm (small_divides table 23815 p hp.pos hsmall) hs h
+    dsimp only at cost
+    rw [ht] at cost
+    exact exponent_upper hn ho hc hp cost rough check
+  · simp [Nat.factorization_eq_zero_of_not_dvd hd]
+
+theorem bounds {n : ℕ} (ho : Odd n) (hn : n.Perfect) (hs : n ≤ 10^1500)
+    (hc : n.Coprime 105) : exponentBounds n := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · exact prime_bound (p := 11) (v := 42) (top := 293) (bound := 148) ho hn hs hc
+      (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  · exact prime_bound (p := 13) (v := 42) (top := 277) (bound := 154) ho hn hs hc
+      (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  · exact prime_bound (p := 17) (v := 24) (top := 236) (bound := 124) ho hn hs hc
+      (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  · exact prime_bound (p := 19) (v := 38) (top := 242) (bound := 132) ho hn hs hc
+      (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  · exact prime_bound (p := 23) (v := 42) (top := 234) (bound := 120) ho hn hs hc
+      (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end Cover105
 
@@ -7572,6 +7852,6 @@ end OddPerfectForcedPrimes
 
 theorem OMA.solution : OMA.R_PerfectNumbers_odd_perfect_number_lower_bound_R1_H1_R1_H1_R1.H3 := by
   intro n ho hn hs hc
-  refine ⟨?_, OddPerfectForcedPrimes.forced_prime_powers ho hn hs hc⟩
-  by_contra! hsmall
-  exact OddPerfectCertificates.Cover105.divisor ho hn hsmall hc
+  exact ⟨OddPerfectCertificates.Cover105.bounded_lower ho hn hc,
+    OddPerfectCertificates.Cover105.bounds ho hn hs hc,
+    OddPerfectForcedPrimes.forced_prime_powers ho hn hs hc⟩
