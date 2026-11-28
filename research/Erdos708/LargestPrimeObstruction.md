@@ -26,7 +26,7 @@ for every such $D$.
 
 For necessity, the eligible hosts of each $a\in D^\circ$ all lie in $D$ by upward closure. For sufficiency, take any set $X$ of inputs and let $D$ be the upward closure of all their eligible cofactors $a/p^{v_p(a)}$, using the cofactor $1$ for the input $1$. Then $X\subseteq D^\circ$ and $D\cap I$ is exactly its neighborhood. Inequality (1) is Hall's condition for $X$. Allowing smaller powers in addition would give no further eligible hosts since deleting the full power always gives a divisor of the smaller deletion's cofactor.
 
-The counting obstruction concerns ordered companions. The validity of (1) for all intervals and all upward-closed sets is a separate open step in this approach. [Companion-cover implication in Lean](PrimeGapCover.lean)
+For unrestricted adaptive choice, admissible tuples give intervals where (1) fails. In two explicit examples, matching just the inputs with at least three distinct prime divisors still suffices for the exact product bound on every input subset. [Admissible tuples and partial matchings](AdmissibleObstruction.md) · [Companion-cover implication in Lean](PrimeGapCover.lean)
 
 ## A lower bound on the number of generators of a failed Hall cut
 
