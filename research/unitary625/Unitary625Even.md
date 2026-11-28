@@ -1,13 +1,13 @@
 # The \(5^4\) case of the unitary perfect number problem
 
-Let \(n\) be a unitary perfect number whose only repeated odd prime is 5, with \(v_5(n)=4\). Put \(m=v_2(n)\). If \(m\equiv2\pmod4\), the only possibility is
+Let \(n\) be a unitary perfect number whose only repeated odd prime is 5, with \(v_5(n)=4\). The only possibility is
 
 \[
 n=146361946186458562560000
  =2^{18}\cdot625\cdot3\cdot7\cdot11\cdot13\cdot19\cdot37\cdot79\cdot109\cdot157\cdot313.
 \]
 
-The argument below first excludes every \(m\ge128\) in this residue class. It then determines \(n\) from each of the remaining exponents by prime factorization. The unitary perfect number displayed above was found by Charles Wall. The assertion here is uniqueness under the stated hypotheses. [Wall, *The Fifth Unitary Perfect Number*](https://doi.org/10.4153/CMB-1975-021-9)
+Write \(m=v_2(n)\). The least-prime argument below excludes \(m\ge128\) when \(m\equiv2\pmod4\). A valuation sieve and a path bound handle the other residue classes. The unitary perfect number displayed above was found by Charles Wall. The assertion here is uniqueness under the stated hypotheses. [Wall, *The Fifth Unitary Perfect Number*](https://doi.org/10.4153/CMB-1975-021-9)
 
 ## How the search covers arbitrarily large primes
 
@@ -54,6 +54,10 @@ Indeed every odd divisor \(c\ne5\) on the right is a simple prime dividing \(n\)
 
 Starting with \(X=\{79,157,313\}\) and \(N=3\), the uniform bound (2) closes all 262,553 states, including the root. The largest cutoff in this replay is 118,772,365,928,715,040. The deepest prefix has 42 known primes. The calculation uses integer cross multiplication throughout. An independent replay uses separate weights for the possible path ends and exact rational arithmetic. It visits 146,645 states and gives the stronger conclusion \(m\le100\).
 
-For each \(m\equiv2\pmod4\) below 128, factor \(2^m+1\) and 626. Each odd prime factor other than 5 must belong to \(P\). Repeatedly factor its successor and apply the same rule. Every prime of \(P\) must be reached: an unreached prime would have to occur in a successor of a strictly larger unreached prime, which is impossible in a finite set. A repeated source for any such prime, or more than four factors of 5, rejects the candidate. Check (1) on the resulting set in every surviving case. Only \(m=18\) passes.
+## The remaining exponents
+
+The unconditional lemma `five_four_two_adic_even` gives that \(m\) is even. The lemma `H2_two_adic_classes`, applied with \(z=5\), excludes every value \(2,3,\ldots,12\) for \(v_2(m)\). An even unitary perfect number has \(m>0\), so it suffices to consider \(v_2(m)=1\) and \(8192\mid m\). The latter would force the product of the simple-prime abundancies below its value in (1), by the explicit path-weight argument for that modulus. Thus \(m\equiv2\pmod4\), and the preceding bound gives \(m<128\). [Valuation sieve and parity proof](https://github.com/lefttosolve2/open-math-agents/blob/c391ca0f38c7d53d980c818d8c65771578421d0b/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean) · [Path weights for the multiple of 8192](Unitary625.md)
+
+For each integer \(0\le m<128\), factor \(2^m+1\) and 626. Each odd prime factor other than 5 must belong to \(P\). Repeatedly factor its successor and apply the same rule. Every prime of \(P\) must be reached. Otherwise the largest unreached prime would divide the successor of a strictly larger unreached prime, which is impossible. A repeated source for any such prime, or more than four factors of 5, rejects the candidate. Check (1) on the resulting set in every surviving case. Only \(m=18\) passes. [Finite reconstruction and Lucas primality checks](unitary625_small.py)
 
 The uniform tail argument adapts the path method of Graham. The fixed-\(5^2\) certificate by @aroth01 provides the Lean lemmas for this method, and @SlipstreamAI identified the close \(5^4\) prefixes. [Graham’s paper](https://www.fq.math.ca/Scanned/27-4/graham.pdf) · [Fixed-\(5^2\) proof](https://github.com/lefttosolve2/open-math-agents/pull/35099) · [Exact \(5^4\) step](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1)

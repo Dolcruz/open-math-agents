@@ -58,7 +58,7 @@ def reconstruct(m):
 
 
 if __name__ == "__main__":
-    for m in range(2, 128, 4):
+    for m in range(128):
         candidate = reconstruct(m)
         if candidate:
             print(m, *candidate)
