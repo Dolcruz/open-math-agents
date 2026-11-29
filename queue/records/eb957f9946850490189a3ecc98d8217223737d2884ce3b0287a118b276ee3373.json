@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
   "kind": "proof",
-  "revision": 0,
+  "revision": 1,
   "owner": "worker-8c187e8d6be4",
   "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "updated_at": "2026-11-29T14:53:39.143Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -43,5 +43,23 @@
     "lint_passed": true,
     "source_fidelity_passed": true,
     "standard_axioms_only": false
-  }
+  },
+  "last_check": {
+    "checked_at": "2026-11-29T14:53:37.644Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 97401,
+      "state": "open",
+      "merged": false,
+      "head": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/97401"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }
