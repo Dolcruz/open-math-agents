@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "statement_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+  "production_sha256": "d699da3dcdc0bda7a9e1daeafde34cfb1f0c1ce9f7a7db8cb059edcc7e8f7082",
+  "body_sha256": "68de51451d923fe3eef77b9a587b5b91ee338e9ca82de03862eed82350454788",
+  "exact_reassembly": true,
+  "modules": [
+    {
+      "module": "OMAStatements.S_oeis_a389364",
+      "source_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+      "statement": true
+    },
+    {
+      "module": "A389364Core",
+      "source_sha256": "b012e09b74dbadc7a82fc03be2b38d0249a279cefd31789042facbb60f62d047",
+      "body_sha256": "93ec49e19129d13e92a7e9ab345928d20f72b3fd0db83c218bea7966c83b417c",
+      "body_bytes": 18543,
+      "imports": [
+        "OMAStatements.S_oeis_a389364"
+      ]
+    },
+    {
+      "module": "A389364LayerSound",
+      "source_sha256": "9f90878e15c8bedd257ce417d58f5f86454fa8a6229835bd85469f634772d826",
+      "body_sha256": "7f84a20ff82b88080080a4bfd417c9da5fdf02daa70d6a05b3ab5fe174dafddc",
+      "body_bytes": 736,
+      "imports": [
+        "A389364Core"
+      ]
+    },
+    {
+      "module": "A389364Transition0",
+      "source_sha256": "ef304189bdd3b33244dca8c7a0c07c6b9acfe41558a5085b11b68f06c7923800",
+      "body_sha256": "fb849284ef873c74f9f09637e0f2f43fc77156e51a5c49a0b98217c9d6ff838e",
+      "body_bytes": 1636,
+      "imports": [
+        "A389364LayerSound"
+      ]
+    },
+    {
+      "module": "A389364Transition1",
+      "source_sha256": "340f3b538074c9dd5652615eb3ef4c935cb912526f297e630471ac07b479cb3b",
+      "body_sha256": "b008bb68e7b6244e34775b5f4f090255bc737c1f1a2cfc9963f2df1ed749ca87",
+      "body_bytes": 1467,
+      "imports": [
+        "A389364Transition0"
+      ]
+    },
+    {
+      "module": "A389364Transition2",
+      "source_sha256": "2795c12e6b0637f178bceda8d2620abe210239c7df1de420354f8a3dc1c88ab0",
+      "body_sha256": "6775f8bcf51575908b8d7ad3641e0ff8b0080d8a1abde0ead2cecf37f06e5811",
+      "body_bytes": 1530,
+      "imports": [
+        "A389364Transition1"
+      ]
+    },
+    {
+      "module": "A389364Transition3",
+      "source_sha256": "484e54c8979eb5332cc5865ad5110728ce89e8cbed23a361c8e6098288c5b491",
+      "body_sha256": "1182f2d89a430c3ca82a67d732fd6eb654fba54eebe449ff43a366f52faea1e7",
+      "body_bytes": 1536,
+      "imports": [
+        "A389364Transition2"
+      ]
+    },
+    {
+      "module": "A389364Transition4",
+      "source_sha256": "e5712418199977bd192bebc0d3fb5f971a79167e1dbda56fa78cbf8a1c60a1ea",
+      "body_sha256": "6e03b5efaeacdd99aa561fe6b385f5ef8bd9b7fc408807c51aed884120272053",
+      "body_bytes": 1506,
+      "imports": [
+        "A389364Transition3"
+      ]
+    },
+    {
+      "module": "A389364Transition5",
+      "source_sha256": "227ed35d0544e9865555bef36da8ed3261fa915281dc0bcd821b071727bc5a0b",
+      "body_sha256": "5c314fa466a114aebff1500b07aecb84ef08e0844d7544fa57969d8acbe341fa",
+      "body_bytes": 1578,
+      "imports": [
+        "A389364Transition4"
+      ]
+    },
+    {
+      "module": "A389364Transition6",
+      "source_sha256": "1ba1a830b6d1be24a46da12e5c3ee3cfeadc9396bfe9363410c9b172931cab9d",
+      "body_sha256": "a44e7dac83ad7f58908d9c7538fdc98be9f6fff1edf92d12097c8043fad0c819",
+      "body_bytes": 1584,
+      "imports": [
+        "A389364Transition5"
+      ]
+    },
+    {
+      "module": "A389364Transition7",
+      "source_sha256": "f636f3d5ad6262f717772ce602e4b9e6ac52a75e2382fdd74b45aeed6a42431f",
+      "body_sha256": "41556a7349fe32cc7332bb9903ac75c6b8baf6731727084d894e1ad50be76572",
+      "body_bytes": 1596,
+      "imports": [
+        "A389364Transition6"
+      ]
+    },
+    {
+      "module": "A389364Transition8",
+      "source_sha256": "b9f88bd7dfe0a46b343796651cb90b0ded6f8fffd4c03e0e1370cb6bd4890229",
+      "body_sha256": "6020e430ce3ab1bc6a568371aa6fecc3f97744709b6ed8e0b5bd92e5541f8c43",
+      "body_bytes": 1583,
+      "imports": [
+        "A389364Transition7"
+      ]
+    },
+    {
+      "module": "A389364Transition9",
+      "source_sha256": "c1b3f0132d513d94f9ac74db3265448756d6540f25be057bd9a84df11ab0e7e0",
+      "body_sha256": "05c365a461dfcef4fc8b5d109539998baa5a5528da05e7a424e91ede629d21ea",
+      "body_bytes": 1626,
+      "imports": [
+        "A389364Transition8"
+      ]
+    },
+    {
+      "module": "A389364Transition10",
+      "source_sha256": "16d51b3e8b3850d8abbecca6d5c03336156022e314273cc5bbe62a2de448870a",
+      "body_sha256": "9d667cacf43c232e122b65bfbee79f5e567c5114efc9fc312f5145534cc1b71f",
+      "body_bytes": 1641,
+      "imports": [
+        "A389364Transition9"
+      ]
+    },
+    {
+      "module": "A389364Transition11",
+      "source_sha256": "47f3523c9b771ed07fba8547384f3e5306240954664cf660656d63d85648ecfa",
+      "body_sha256": "849342edf674adc3d23435d3852de8845a02dbb30f740e4472bc61b4e77b1179",
+      "body_bytes": 1644,
+      "imports": [
+        "A389364Transition10"
+      ]
+    },
+    {
+      "module": "A389364Transition12",
+      "source_sha256": "086713c8af1dbdb8f8d01667df574cb3eb01a75039a324f334b19bda578730c4",
+      "body_sha256": "2c75ca82d7e6ba63cd7fa2a873d67cd9fdde75dd006f804f914f70e0d7f5d3e3",
+      "body_bytes": 1661,
+      "imports": [
+        "A389364Transition11"
+      ]
+    },
+    {
+      "module": "A389364Transition13",
+      "source_sha256": "a2cbe1e9f52587ccd6c90c0a05fb413bc8cebadfb1d48eb9f1479fc1706b68ae",
+      "body_sha256": "073fc519a577efe4e4fa847f995ece2f68976dacf59015a7e32cd44740e5a118",
+      "body_bytes": 1677,
+      "imports": [
+        "A389364Transition12"
+      ]
+    },
+    {
+      "module": "A389364Transition14",
+      "source_sha256": "fceed50f4a8652d88129738ad8c6c057f4690979664c062fc94d40f495e1b2b7",
+      "body_sha256": "69356df1248fffad100f69754cedd8f36110f6fcfa9bc96adf0b9dd7871678cc",
+      "body_bytes": 1692,
+      "imports": [
+        "A389364Transition13"
+      ]
+    },
+    {
+      "module": "A389364Transition15",
+      "source_sha256": "b11446e806720991560a0cfc377e989a22ca6952b55c2fd534999c6b71f7dc03",
+      "body_sha256": "bcb73d131a4073d24598a7c56b9eada56e5faa88cc03d3f0969030c4a4f873a8",
+      "body_bytes": 7742,
+      "imports": [
+        "A389364Transition14"
+      ]
+    },
+    {
+      "module": "A389364Stable0",
+      "source_sha256": "f1a653e2779ff62f0685919381a6f58ed612b7cdd060e0dc00d7e4919f0f164e",
+      "body_sha256": "e910e94d12a4539e00cb8eb5033f9f7cd0c370a80e06714ea5e0500931faf4a2",
+      "body_bytes": 1780,
+      "imports": [
+        "A389364Transition15"
+      ]
+    },
+    {
+      "module": "A389364Stable1",
+      "source_sha256": "755a1293dfd0aabad2cfcac7593f1805d7b0fc65eb753696f39a9961cefbc7fe",
+      "body_sha256": "c0edf8b8b5a883996cedded3eaccf3ecc8e5b59fdc44e4333ddb44d2e6a77014",
+      "body_bytes": 1584,
+      "imports": [
+        "A389364Stable0"
+      ]
+    },
+    {
+      "module": "A389364Stable2",
+      "source_sha256": "bb50c26e999f2e5fdf75611c91682095994b471a207f45fe00f8c68a81936800",
+      "body_sha256": "3c4d970692d992a86291296cad902e3f0911631cf85d01ec68de812f9bf2eb63",
+      "body_bytes": 1596,
+      "imports": [
+        "A389364Stable1"
+      ]
+    },
+    {
+      "module": "A389364Stable3",
+      "source_sha256": "49d012bcc61af08f0cbf3906ad5513c3a298b4af2b65c3ab781ba2dbab0b7737",
+      "body_sha256": "a75c4415a2aa00c5c6af04ba8c372396f6abfc70ec6ac148a9ee46a53a8061eb",
+      "body_bytes": 2930,
+      "imports": [
+        "A389364Stable2"
+      ]
+    },
+    {
+      "module": "A389364Predecessor",
+      "source_sha256": "0a36b233f6019424b8f50c8630696b0f1ab83d0da8bda298bcfb8f772b480691",
+      "body_sha256": "2f21ce862ee7b04cd035880df39467d6df64aea72f13da2ec9e0453ede7f7968",
+      "body_bytes": 789,
+      "imports": [
+        "A389364Stable3"
+      ]
+    },
+    {
+      "module": "A389364Final",
+      "source_sha256": "fb7c7d14f61e348c000673e5cd8357a240bf6662c70cc01ec301475ba247af33",
+      "body_sha256": "3c44a3c0f3506d4aa604a5e70361b74f41a05e97638e50940f07b51c2965b70c",
+      "body_bytes": 7127,
+      "imports": [
+        "A389364Predecessor"
+      ]
+    }
+  ],
+  "note": "Only local module import/namespace wrappers and final axiom print are added. Production theorem and proof bodies reassemble byte-for-byte. The statement module has its required placeholder; final solution must not depend on it."
+}

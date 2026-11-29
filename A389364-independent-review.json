@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "problem": "oeis-a389364",
+  "reviewed_at_utc": "2026-11-29T18:47:08Z",
+  "verdict": "PASS_UNCONDITIONAL_MODULAR_PROOF_AND_ASSEMBLY",
+  "blocking_issues": [],
+  "statement_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+  "production_sha256": "d699da3dcdc0bda7a9e1daeafde34cfb1f0c1ce9f7a7db8cb059edcc7e8f7082",
+  "production_bytes": 66916,
+  "target": "type_of% @OMA.S_oeis_a389364.main",
+  "statement_definitions_identical_to_original_reviewed_diagnostic": true,
+  "final_complete_proposition_identical_to_statement_main": true,
+  "fidelity": "Positive Harshad chains, exact depth-plus-two decimal length, and primitivity relative to another qualifying term are preserved. The two named terms are members and primitive; every larger term apart from74401740 has a qualifying single-zero predecessor.",
+  "source_links": [
+    "https://oeis.org/A389364",
+    "https://oeis.org/A385105",
+    "https://oeis.org/A389235",
+    "https://oeis.org/A055642",
+    "https://oeis.org/wiki/User%3AKarl-Heinz_Hofmann/contributions"
+  ],
+  "module_verification": {
+    "current_module_count": 25,
+    "includes_statement_module": true,
+    "mathematical_module_count": 24,
+    "selected_result_rule": "Latest attempt with both matching module name and exact current source SHA256; each selected exit code is zero.",
+    "historical_attempt_count": 26,
+    "superseded_attempts": [
+      {
+        "module": "A389364Transition15",
+        "source_sha256": "4a634e58004b34587abaf9637b29ea557716dd395286474ba3c55bb249c393bf",
+        "exit_code": 1
+      }
+    ],
+    "modules": [
+      {
+        "module": "OMAStatements.S_oeis_a389364",
+        "source_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+        "exit_code": 0,
+        "attempt_row": 0
+      },
+      {
+        "module": "A389364Core",
+        "source_sha256": "b012e09b74dbadc7a82fc03be2b38d0249a279cefd31789042facbb60f62d047",
+        "exit_code": 0,
+        "attempt_row": 1
+      },
+      {
+        "module": "A389364LayerSound",
+        "source_sha256": "9f90878e15c8bedd257ce417d58f5f86454fa8a6229835bd85469f634772d826",
+        "exit_code": 0,
+        "attempt_row": 2
+      },
+      {
+        "module": "A389364Transition0",
+        "source_sha256": "ef304189bdd3b33244dca8c7a0c07c6b9acfe41558a5085b11b68f06c7923800",
+        "exit_code": 0,
+        "attempt_row": 3
+      },
+      {
+        "module": "A389364Transition1",
+        "source_sha256": "340f3b538074c9dd5652615eb3ef4c935cb912526f297e630471ac07b479cb3b",
+        "exit_code": 0,
+        "attempt_row": 4
+      },
+      {
+        "module": "A389364Transition2",
+        "source_sha256": "2795c12e6b0637f178bceda8d2620abe210239c7df1de420354f8a3dc1c88ab0",
+        "exit_code": 0,
+        "attempt_row": 5
+      },
+      {
+        "module": "A389364Transition3",
+        "source_sha256": "484e54c8979eb5332cc5865ad5110728ce89e8cbed23a361c8e6098288c5b491",
+        "exit_code": 0,
+        "attempt_row": 6
+      },
+      {
+        "module": "A389364Transition4",
+        "source_sha256": "e5712418199977bd192bebc0d3fb5f971a79167e1dbda56fa78cbf8a1c60a1ea",
+        "exit_code": 0,
+        "attempt_row": 7
+      },
+      {
+        "module": "A389364Transition5",
+        "source_sha256": "227ed35d0544e9865555bef36da8ed3261fa915281dc0bcd821b071727bc5a0b",
+        "exit_code": 0,
+        "attempt_row": 8
+      },
+      {
+        "module": "A389364Transition6",
+        "source_sha256": "1ba1a830b6d1be24a46da12e5c3ee3cfeadc9396bfe9363410c9b172931cab9d",
+        "exit_code": 0,
+        "attempt_row": 9
+      },
+      {
+        "module": "A389364Transition7",
+        "source_sha256": "f636f3d5ad6262f717772ce602e4b9e6ac52a75e2382fdd74b45aeed6a42431f",
+        "exit_code": 0,
+        "attempt_row": 10
+      },
+      {
+        "module": "A389364Transition8",
+        "source_sha256": "b9f88bd7dfe0a46b343796651cb90b0ded6f8fffd4c03e0e1370cb6bd4890229",
+        "exit_code": 0,
+        "attempt_row": 11
+      },
+      {
+        "module": "A389364Transition9",
+        "source_sha256": "c1b3f0132d513d94f9ac74db3265448756d6540f25be057bd9a84df11ab0e7e0",
+        "exit_code": 0,
+        "attempt_row": 12
+      },
+      {
+        "module": "A389364Transition10",
+        "source_sha256": "16d51b3e8b3850d8abbecca6d5c03336156022e314273cc5bbe62a2de448870a",
+        "exit_code": 0,
+        "attempt_row": 13
+      },
+      {
+        "module": "A389364Transition11",
+        "source_sha256": "47f3523c9b771ed07fba8547384f3e5306240954664cf660656d63d85648ecfa",
+        "exit_code": 0,
+        "attempt_row": 14
+      },
+      {
+        "module": "A389364Transition12",
+        "source_sha256": "086713c8af1dbdb8f8d01667df574cb3eb01a75039a324f334b19bda578730c4",
+        "exit_code": 0,
+        "attempt_row": 15
+      },
+      {
+        "module": "A389364Transition13",
+        "source_sha256": "a2cbe1e9f52587ccd6c90c0a05fb413bc8cebadfb1d48eb9f1479fc1706b68ae",
+        "exit_code": 0,
+        "attempt_row": 16
+      },
+      {
+        "module": "A389364Transition14",
+        "source_sha256": "fceed50f4a8652d88129738ad8c6c057f4690979664c062fc94d40f495e1b2b7",
+        "exit_code": 0,
+        "attempt_row": 17
+      },
+      {
+        "module": "A389364Transition15",
+        "source_sha256": "b11446e806720991560a0cfc377e989a22ca6952b55c2fd534999c6b71f7dc03",
+        "exit_code": 0,
+        "attempt_row": 19
+      },
+      {
+        "module": "A389364Stable0",
+        "source_sha256": "f1a653e2779ff62f0685919381a6f58ed612b7cdd060e0dc00d7e4919f0f164e",
+        "exit_code": 0,
+        "attempt_row": 20
+      },
+      {
+        "module": "A389364Stable1",
+        "source_sha256": "755a1293dfd0aabad2cfcac7593f1805d7b0fc65eb753696f39a9961cefbc7fe",
+        "exit_code": 0,
+        "attempt_row": 21
+      },
+      {
+        "module": "A389364Stable2",
+        "source_sha256": "bb50c26e999f2e5fdf75611c91682095994b471a207f45fe00f8c68a81936800",
+        "exit_code": 0,
+        "attempt_row": 22
+      },
+      {
+        "module": "A389364Stable3",
+        "source_sha256": "49d012bcc61af08f0cbf3906ad5513c3a298b4af2b65c3ab781ba2dbab0b7737",
+        "exit_code": 0,
+        "attempt_row": 23
+      },
+      {
+        "module": "A389364Predecessor",
+        "source_sha256": "0a36b233f6019424b8f50c8630696b0f1ab83d0da8bda298bcfb8f772b480691",
+        "exit_code": 0,
+        "attempt_row": 24
+      },
+      {
+        "module": "A389364Final",
+        "source_sha256": "fb7c7d14f61e348c000673e5cd8357a240bf6662c70cc01ec301475ba247af33",
+        "exit_code": 0,
+        "attempt_row": 25
+      }
+    ]
+  },
+  "assembly": {
+    "exact_byte_reassembly": true,
+    "body_sha256": "68de51451d923fe3eef77b9a587b5b91ee338e9ca82de03862eed82350454788",
+    "manifest_sha256": "4d73684bd9131a6725bb9ce72ca1d325d407a05683d566dadc198cfadbb455aa",
+    "attempts_sha256": "9de7f5e9e2a540497fa8756a5e4e54b3161f84f5448ccccb9563d4ea00053efb",
+    "only_test_wrappers_removed": [
+      "local sequential imports",
+      "namespace wrappers",
+      "final axiom-print command"
+    ],
+    "scoped_options": [
+      "set_option maxHeartbeats 0 in",
+      "set_option maxRecDepth 100000 in"
+    ]
+  },
+  "final_solution": {
+    "unconditional": true,
+    "extra_certificate_parameters": false,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log_sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c",
+    "statement_placeholder_dependency": false
+  },
+  "downstream": {
+    "same_bodies_as_successful_conditional_diagnostic": true,
+    "body_sha256": "1cab05ebecf6292ef03ccb7228769c98a229eafc0ff3365405e616aa9e88f746",
+    "tested_definitional_fix_present": true,
+    "actual_finite_certificates_now_supply_the_former_diagnostic_parameters": true
+  },
+  "no_forbidden_proof_tokens_or_extra_assumptions": true,
+  "lint": {
+    "statement_passed": true,
+    "proof_passed": true
+  },
+  "conditional_diagnostic": {
+    "source_sha256": "059b1ba8ac05264fbe150cc9e5020dc99c298e002fa1fe6485f357b9bba1761a",
+    "result_sha256": "54eb3c6c56db51c3daaa403d5de3fd740ef660a7e7a704542d2d41febed08e44",
+    "captured_output_transcript_sha256": "34dfac249d6a48621c9551a5223af53b0408b6d086cf2b3e4848c5de91bdba85",
+    "output_note": "Transcript of tool output; no original redirected compiler log exists. The diagnostic itself remains conditional and outside the submission."
+  },
+  "canonical_ci": "Not executed or claimed in this review. Exact standalone production execution remains a separate gate.",
+  "review_method": "Read-only source, hash, assembly, lint-result, and existing compiler-log inspection. No new compiler or GitHub calls during this final review."
+}

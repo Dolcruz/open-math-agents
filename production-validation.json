@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "target": "oeis-a389364",
+  "model": "GPT-6 Astra Pro",
+  "local_verification": "complete_exact_source_modular_kernel_pass",
+  "production_sha256": "d699da3dcdc0bda7a9e1daeafde34cfb1f0c1ce9f7a7db8cb059edcc7e8f7082",
+  "production_bytes": 66916,
+  "statement_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+  "statement_bytes": 1842,
+  "body_sha256": "68de51451d923fe3eef77b9a587b5b91ee338e9ca82de03862eed82350454788",
+  "exact_reassembly": true,
+  "checked_module_count": 25,
+  "all_current_module_exit_codes_zero": true,
+  "raw_attempt_count": 26,
+  "historical_failed_attempt_count": 1,
+  "selection_rule": "Last attempt matching both module name and exact current source SHA256.",
+  "maximum_module_rss_kib": 2340800,
+  "total_compile_seconds": 65.724,
+  "toolchain": "Lean 4.33.1, official commit 819816b2",
+  "compiler_arguments": [
+    "-j1",
+    "-M3000",
+    "-s65536"
+  ],
+  "axioms": {
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "statement_placeholder_used_by_solution": false,
+  "lint": {
+    "statements": {
+      "file": "statements/oeis-a389364.lean",
+      "type": "statement",
+      "problem": "oeis-a389364",
+      "module": "OMAStatements.S_oeis_a389364",
+      "ok": true,
+      "kind": "statement",
+      "polarity": "proof",
+      "theorem": "OMA.S_oeis_a389364.main",
+      "imports": "Mathlib",
+      "errors": [],
+      "target": ""
+    },
+    "proofs": {
+      "file": "proofs/oeis-a389364.lean",
+      "type": "proof",
+      "problem": "oeis-a389364",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_oeis_a389364",
+      "errors": [],
+      "target": "type_of% @OMA.S_oeis_a389364.main",
+      "decl": "OMA.S_oeis_a389364.main",
+      "prerequisite": "statements/oeis-a389364.lean"
+    }
+  },
+  "generator_reproduces_all_mathematical_certificate_fields": true,
+  "historical_certificate_metadata_excluded_from_data_comparison": [
+    "interpretation",
+    "verification"
+  ],
+  "generator_reproduces_lean_tables_ignoring_terminal_blank_line": true,
+  "layer_sizes": [
+    9,
+    77,
+    137,
+    164,
+    175,
+    178,
+    179
+  ],
+  "primitive_count": 179,
+  "largest_primitive_terms": [
+    9723402,
+    74401740
+  ],
+  "certificate_chunks": {
+    "transition": 96,
+    "stable": 23,
+    "max_states_per_chunk": 8
+  },
+  "canonical_ci": "Pending. The full production file has not passed canonical single-file CI.",
+  "eligibility": "Root must refresh existing-solution and rival checks before statement publication; proof waits for actual statement merge."
+}

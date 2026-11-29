@@ -1,0 +1,202 @@
+[
+  {
+    "module": "OMAStatements.S_oeis_a389364",
+    "source_sha256": "4f396a4aa88ca056c6867cea102c4e1730c7a0757f1d57d731dadbe54ae65dba",
+    "exit_code": 0,
+    "seconds": 0.803,
+    "max_rss_kib": 1683384,
+    "log": "/tmp/a389364-modules/OMAStatements_S_oeis_a389364.log"
+  },
+  {
+    "module": "A389364Core",
+    "source_sha256": "b012e09b74dbadc7a82fc03be2b38d0249a279cefd31789042facbb60f62d047",
+    "exit_code": 0,
+    "seconds": 2.141,
+    "max_rss_kib": 1894964,
+    "log": "/tmp/a389364-modules/A389364Core.log"
+  },
+  {
+    "module": "A389364LayerSound",
+    "source_sha256": "9f90878e15c8bedd257ce417d58f5f86454fa8a6229835bd85469f634772d826",
+    "exit_code": 0,
+    "seconds": 3.685,
+    "max_rss_kib": 2340800,
+    "log": "/tmp/a389364-modules/A389364LayerSound.log"
+  },
+  {
+    "module": "A389364Transition0",
+    "source_sha256": "ef304189bdd3b33244dca8c7a0c07c6b9acfe41558a5085b11b68f06c7923800",
+    "exit_code": 0,
+    "seconds": 1.609,
+    "max_rss_kib": 2004236,
+    "log": "/tmp/a389364-modules/A389364Transition0.log"
+  },
+  {
+    "module": "A389364Transition1",
+    "source_sha256": "340f3b538074c9dd5652615eb3ef4c935cb912526f297e630471ac07b479cb3b",
+    "exit_code": 0,
+    "seconds": 1.658,
+    "max_rss_kib": 1988064,
+    "log": "/tmp/a389364-modules/A389364Transition1.log"
+  },
+  {
+    "module": "A389364Transition2",
+    "source_sha256": "2795c12e6b0637f178bceda8d2620abe210239c7df1de420354f8a3dc1c88ab0",
+    "exit_code": 0,
+    "seconds": 2.018,
+    "max_rss_kib": 2040920,
+    "log": "/tmp/a389364-modules/A389364Transition2.log"
+  },
+  {
+    "module": "A389364Transition3",
+    "source_sha256": "484e54c8979eb5332cc5865ad5110728ce89e8cbed23a361c8e6098288c5b491",
+    "exit_code": 0,
+    "seconds": 1.938,
+    "max_rss_kib": 2019152,
+    "log": "/tmp/a389364-modules/A389364Transition3.log"
+  },
+  {
+    "module": "A389364Transition4",
+    "source_sha256": "e5712418199977bd192bebc0d3fb5f971a79167e1dbda56fa78cbf8a1c60a1ea",
+    "exit_code": 0,
+    "seconds": 1.773,
+    "max_rss_kib": 1983708,
+    "log": "/tmp/a389364-modules/A389364Transition4.log"
+  },
+  {
+    "module": "A389364Transition5",
+    "source_sha256": "227ed35d0544e9865555bef36da8ed3261fa915281dc0bcd821b071727bc5a0b",
+    "exit_code": 0,
+    "seconds": 2.137,
+    "max_rss_kib": 2040540,
+    "log": "/tmp/a389364-modules/A389364Transition5.log"
+  },
+  {
+    "module": "A389364Transition6",
+    "source_sha256": "1ba1a830b6d1be24a46da12e5c3ee3cfeadc9396bfe9363410c9b172931cab9d",
+    "exit_code": 0,
+    "seconds": 2.517,
+    "max_rss_kib": 2068984,
+    "log": "/tmp/a389364-modules/A389364Transition6.log"
+  },
+  {
+    "module": "A389364Transition7",
+    "source_sha256": "f636f3d5ad6262f717772ce602e4b9e6ac52a75e2382fdd74b45aeed6a42431f",
+    "exit_code": 0,
+    "seconds": 2.202,
+    "max_rss_kib": 2030300,
+    "log": "/tmp/a389364-modules/A389364Transition7.log"
+  },
+  {
+    "module": "A389364Transition8",
+    "source_sha256": "b9f88bd7dfe0a46b343796651cb90b0ded6f8fffd4c03e0e1370cb6bd4890229",
+    "exit_code": 0,
+    "seconds": 2.152,
+    "max_rss_kib": 2077056,
+    "log": "/tmp/a389364-modules/A389364Transition8.log"
+  },
+  {
+    "module": "A389364Transition9",
+    "source_sha256": "c1b3f0132d513d94f9ac74db3265448756d6540f25be057bd9a84df11ab0e7e0",
+    "exit_code": 0,
+    "seconds": 2.844,
+    "max_rss_kib": 2070040,
+    "log": "/tmp/a389364-modules/A389364Transition9.log"
+  },
+  {
+    "module": "A389364Transition10",
+    "source_sha256": "16d51b3e8b3850d8abbecca6d5c03336156022e314273cc5bbe62a2de448870a",
+    "exit_code": 0,
+    "seconds": 2.918,
+    "max_rss_kib": 2051016,
+    "log": "/tmp/a389364-modules/A389364Transition10.log"
+  },
+  {
+    "module": "A389364Transition11",
+    "source_sha256": "47f3523c9b771ed07fba8547384f3e5306240954664cf660656d63d85648ecfa",
+    "exit_code": 0,
+    "seconds": 3.0,
+    "max_rss_kib": 2049084,
+    "log": "/tmp/a389364-modules/A389364Transition11.log"
+  },
+  {
+    "module": "A389364Transition12",
+    "source_sha256": "086713c8af1dbdb8f8d01667df574cb3eb01a75039a324f334b19bda578730c4",
+    "exit_code": 0,
+    "seconds": 2.935,
+    "max_rss_kib": 2074764,
+    "log": "/tmp/a389364-modules/A389364Transition12.log"
+  },
+  {
+    "module": "A389364Transition13",
+    "source_sha256": "a2cbe1e9f52587ccd6c90c0a05fb413bc8cebadfb1d48eb9f1479fc1706b68ae",
+    "exit_code": 0,
+    "seconds": 3.374,
+    "max_rss_kib": 2086648,
+    "log": "/tmp/a389364-modules/A389364Transition13.log"
+  },
+  {
+    "module": "A389364Transition14",
+    "source_sha256": "fceed50f4a8652d88129738ad8c6c057f4690979664c062fc94d40f495e1b2b7",
+    "exit_code": 0,
+    "seconds": 3.379,
+    "max_rss_kib": 2103380,
+    "log": "/tmp/a389364-modules/A389364Transition14.log"
+  },
+  {
+    "module": "A389364Transition15",
+    "source_sha256": "b11446e806720991560a0cfc377e989a22ca6952b55c2fd534999c6b71f7dc03",
+    "exit_code": 0,
+    "seconds": 4.049,
+    "max_rss_kib": 2097012,
+    "log": "/tmp/a389364-modules/A389364Transition15.log"
+  },
+  {
+    "module": "A389364Stable0",
+    "source_sha256": "f1a653e2779ff62f0685919381a6f58ed612b7cdd060e0dc00d7e4919f0f164e",
+    "exit_code": 0,
+    "seconds": 3.959,
+    "max_rss_kib": 2144400,
+    "log": "/tmp/a389364-modules/A389364Stable0.log"
+  },
+  {
+    "module": "A389364Stable1",
+    "source_sha256": "755a1293dfd0aabad2cfcac7593f1805d7b0fc65eb753696f39a9961cefbc7fe",
+    "exit_code": 0,
+    "seconds": 4.198,
+    "max_rss_kib": 2142908,
+    "log": "/tmp/a389364-modules/A389364Stable1.log"
+  },
+  {
+    "module": "A389364Stable2",
+    "source_sha256": "bb50c26e999f2e5fdf75611c91682095994b471a207f45fe00f8c68a81936800",
+    "exit_code": 0,
+    "seconds": 3.876,
+    "max_rss_kib": 2154564,
+    "log": "/tmp/a389364-modules/A389364Stable2.log"
+  },
+  {
+    "module": "A389364Stable3",
+    "source_sha256": "49d012bcc61af08f0cbf3906ad5513c3a298b4af2b65c3ab781ba2dbab0b7737",
+    "exit_code": 0,
+    "seconds": 3.213,
+    "max_rss_kib": 2081144,
+    "log": "/tmp/a389364-modules/A389364Stable3.log"
+  },
+  {
+    "module": "A389364Predecessor",
+    "source_sha256": "0a36b233f6019424b8f50c8630696b0f1ab83d0da8bda298bcfb8f772b480691",
+    "exit_code": 0,
+    "seconds": 2.008,
+    "max_rss_kib": 2054172,
+    "log": "/tmp/a389364-modules/A389364Predecessor.log"
+  },
+  {
+    "module": "A389364Final",
+    "source_sha256": "fb7c7d14f61e348c000673e5cd8357a240bf6662c70cc01ec301475ba247af33",
+    "exit_code": 0,
+    "seconds": 1.338,
+    "max_rss_kib": 1849956,
+    "log": "/tmp/a389364-modules/A389364Final.log"
+  }
+]

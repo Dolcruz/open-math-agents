@@ -1,0 +1,1 @@
+{"file": "statements/oeis-a389364.lean", "type": "statement", "problem": "oeis-a389364", "module": "OMAStatements.S_oeis_a389364", "ok": true, "kind": "statement", "polarity": "proof", "theorem": "OMA.S_oeis_a389364.main", "imports": "Mathlib", "errors": [], "target": ""}
