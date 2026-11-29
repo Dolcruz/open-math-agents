@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "oeis-a320493",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:07b5ddda3477f4165442b568ac97f08d47cc137e16d04cf2270bf951309481eb",
   "state": "waiting_dependency",
   "auto_submit": false,
-  "updated_at": "2026-11-29T17:08:28.547Z",
+  "updated_at": "2026-11-29T17:10:12.784Z",
   "auto_submit_after_release": true,
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
@@ -48,10 +48,22 @@
     "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/README.md",
     "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/periodic/a320493/public-validation.json"
   ],
+  "last_check": {
+    "checked_at": "2026-11-29T17:10:02.955Z",
+    "release_after_prs": [
+      {
+        "pr": 94042,
+        "merged": false,
+        "merge_commit": "a0e96d7a842a6411ffaf0b449985d5218a3dbb91"
+      }
+    ],
+    "release_ready": false,
+    "rivals": [],
+    "existing": null
+  },
   "last_decision": {
     "action": "waiting_dependency",
-    "state": "waiting_dependency",
-    "reason": "Complete target has a split Lean kernel audit with exact definitional bridges and standard axioms. Official canonical single-file CI remains required after eligible publication and before acceptance. Wait for actual PR94042 merge, exact current statement bytes, immutable proof identity, and fresh complete rival and reduction-closure eligibility."
+    "reason": "Publication waits for earlier PR 94042 to merge"
   },
   "retry_authorized": false,
   "attempts": []

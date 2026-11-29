@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "oeis-a260409",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f5c34e34b36238a96680a8e5b5f24785b515dc87788de218f1ef6f5cfbe27aff",
   "state": "waiting_dependency",
   "auto_submit": false,
-  "updated_at": "2026-11-29T17:08:28.548Z",
+  "updated_at": "2026-11-29T17:10:12.784Z",
   "auto_submit_after_release": true,
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
@@ -49,10 +49,22 @@
     "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/README.md",
     "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/prime-divisor-balance/a260409-validation-public.json"
   ],
+  "last_check": {
+    "checked_at": "2026-11-29T17:10:04.497Z",
+    "release_after_prs": [
+      {
+        "pr": 109386,
+        "merged": false,
+        "merge_commit": null
+      }
+    ],
+    "release_ready": false,
+    "rivals": [],
+    "existing": null
+  },
   "last_decision": {
     "action": "waiting_dependency",
-    "state": "waiting_dependency",
-    "reason": "Complete exact-file local Lean and standard-axiom check passed. Statement PR109386 is open; proof publication waits for its actual merge, exact current-main statement bytes, immutable proof identity, and fresh complete rival and reduction-closure eligibility."
+    "reason": "Publication waits for earlier PR 109386 to merge"
   },
   "retry_authorized": false,
   "attempts": [],
