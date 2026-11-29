@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "target": "mo-90024",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:d2b51d919e6673593227f635f719b9ef11d11ff7e85b2b3d18a732221de0bcce",
+  "state": "waiting_dependency",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T15:43:21.199Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "gemini/staged/mo-90024-18a642b1fc",
+    "title": "mo-90024",
+    "head_sha": null
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "d63802542c3fb8a2da8bac5e052618d4c1947d0e",
+    "path": "proofs/mo-90024.lean",
+    "git_blob_sha": "18a642b1fc0f5c275422dad414e635999bdf50ec",
+    "sha256": "7812c12312fe13cc2e5bcc66c39266878e07e434b192e4c1436cddca49820246"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 102589,
+      "path": "statements/mo-90024.lean",
+      "verified_blob_sha": "13a9ef5db88b9aee0712aed942eb5b1f6df9fff4",
+      "verified_sha256": "4f389ba24d5da31873109797ee8d41706e6777b72c47fa8310c1389e07bdc03b"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "canonical_kernel",
+    "proof_sha256": "7812c12312fe13cc2e5bcc66c39266878e07e434b192e4c1436cddca49820246",
+    "proof_git_blob_sha": "18a642b1fc0f5c275422dad414e635999bdf50ec"
+  },
+  "public_sources": []
+}
