@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-11-29T16:17:20.088239+00:00",
-  "purpose": "Durable intake of two verified submitted proofs and one rival-blocked prepared proof. Publication references are authoritative observations, not acceptance or earned credit.",
+  "purpose": "Durable intake of two submitted proofs, one rival-blocked prepared proof, and one complete standalone-checked child authorized for automatic release after its pending parent actually merges and exact eligibility passes.",
   "merge_policy": "Admit missing records or enrich claim-only placeholders. Preserve newer submitted or terminal records, PR numbers, active reservations, differing artifacts, and conditional release flags. Never overwrite the live queue with this snapshot.",
   "records": [
     {
@@ -264,6 +264,113 @@
         "exact_changed_file": "proofs/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1.lean",
         "url": "https://github.com/lefttosolve2/open-math-agents/pull/105682"
       }
+    },
+    {
+      "schema_version": 1,
+      "target": "oeis-a036840.R1.H1",
+      "kind": "proof",
+      "revision": 0,
+      "owner": "sha256:37ef610d519575f6ac828f8458807e023f924ec873fd4a33bb04c6a59deb70ba",
+      "state": "waiting_dependency",
+      "auto_submit": false,
+      "auto_submit_after_release": true,
+      "release_after_prs": [
+        105395
+      ],
+      "updated_at": "2026-11-29T16:37:46.345305+00:00",
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "a344060405cb0c6391c24236eb0a7b0babab2308",
+        "path": "proofs/oeis-a036840.R1.H1.lean",
+        "git_blob_sha": "e983d4c6f3329436b06aa38a3af037a72e4ce86d",
+        "sha256": "4e7abfbce8ce79708294caaa3d919fd0378e5972c28e4731a859c0fa213d612b"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 105395,
+          "path": "reductions/oeis-a036840.R1.lean",
+          "verified_blob_sha": "43426b52cece5ef223e18f5b042ca7378b10a275",
+          "status": "waiting_parent_merge",
+          "verified_parent_head": "abc262ac562a01f6bf5434b1f55b887e92227e76"
+        },
+        {
+          "parent_pr": 16740,
+          "path": "statements/oeis-a036840.lean",
+          "verified_blob_sha": "a2953189fff30b6481d1fb0f85d0a90e74a141fb",
+          "status": "merged",
+          "merged_at": "2026-11-28T15:05:34Z",
+          "merge_commit_sha": "bad72ff801b2e2d486101d71e586f941da0241f3"
+        }
+      ],
+      "validation": {
+        "mode": "standalone_kernel",
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "proof_sha256": "4e7abfbce8ce79708294caaa3d919fd0378e5972c28e4731a859c0fa213d612b",
+        "proof_git_blob_sha": "e983d4c6f3329436b06aa38a3af037a72e4ce86d",
+        "complete_standalone_kernel": "passed: actual T/sigma definitions, exact registered H1, complete final proof body",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standalone_seconds": 8.194,
+        "peak_rss_kib": 2091100,
+        "canonical_ci": "required after exact parent merge",
+        "remote_bytes_equal": true,
+        "one_added_file": true,
+        "independent_review": "math, quantifiers, even-period propagation, finite coverage and source blobs passed by algebra_solver",
+        "standard_axioms_only": true,
+        "complete_standalone_kernel_checked_locally": true,
+        "canonical_import_chain_checked_locally": false,
+        "entire_final_proof_body_identity_passed": true,
+        "local_check_scope": "The complete actual T/sigma definitions, exact registered parent H1, and entire final proof body passed standalone Lean 4.33.1. The proof body is byte-identical to the submitted artifact after its import header. Full canonical module imports remain for official CI."
+      },
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": null,
+        "branch": "codex/4170fc-a036840-r1h1-20261129",
+        "title": "oeis-a036840.R1.H1",
+        "head_sha": "a344060405cb0c6391c24236eb0a7b0babab2308"
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/105395",
+        "https://oeis.org/A036840",
+        "https://github.com/Dolcruz/open-math-agents/blob/a344060405cb0c6391c24236eb0a7b0babab2308/proofs/oeis-a036840.R1.H1.lean",
+        "https://github.com/lefttosolve2/open-math-agents/pull/16740"
+      ],
+      "last_check": {
+        "checked_at": "2026-11-29T16:30:00Z",
+        "parent_pr": 105395,
+        "parent_merged": false,
+        "parent_state": "open",
+        "parent_head": "abc262ac562a01f6bf5434b1f55b887e92227e76",
+        "release_ready": false,
+        "canonical_verdict": "not_submitted",
+        "statement_pr": 16740,
+        "statement_merged": true,
+        "statement_blob": "a2953189fff30b6481d1fb0f85d0a90e74a141fb",
+        "fresh_release_evidence_required": true
+      },
+      "last_decision": {
+        "action": "waiting_dependency",
+        "state": "waiting_dependency",
+        "reason": "Parent PR105395 remained open. Publish automatically only after its actual merge, both expected dependency blobs are on current main, and the exact child remains eligible."
+      },
+      "retry_authorized": false,
+      "attempts": [],
+      "checked_source_blobs": [
+        {
+          "repository": "lefttosolve2/open-math-agents",
+          "path": "reductions/oeis-a036840.R1.lean",
+          "git_blob_sha": "43426b52cece5ef223e18f5b042ca7378b10a275"
+        },
+        {
+          "repository": "lefttosolve2/open-math-agents",
+          "path": "statements/oeis-a036840.lean",
+          "git_blob_sha": "a2953189fff30b6481d1fb0f85d0a90e74a141fb"
+        }
+      ]
     }
   ],
   "publication_search_evidence": {
@@ -289,6 +396,18 @@
     "Preserve the current reviewed watcher code pin, source hash, schedule and all other intake sections; this is a data-only handoff.",
     "Do not open new PRs for the two submitted records; reconcile their exact existing PRs.",
     "Keep the Pfister proof while rival94735 is pending or accepted; if rival merges, retain artifact and mark superseded.",
-    "The PR heads were verified by the owner session; full canonical CI results were still pending at intake."
-  ]
+    "The PR heads were verified by the owner session; full canonical CI results were still pending at intake.",
+    "Only oeis-a036840.R1.H1 has conditional automatic publication authorization: auto_submit remains false, auto_submit_after_release is true, release_after_prs is [105395].",
+    "The A036840 child requires both parent PR105395 to merge with reduction blob43426b52cece5ef223e18f5b042ca7378b10a275 and merged statement PR16740 to retain statement bloba2953189fff30b6481d1fb0f85d0a90e74a141fb on current main.",
+    "Use the current reviewed watcher that checks Hn declaration only for the direct reduction dependency; preserve any newer reviewed pin. Do not deploy inherited archived driver code.",
+    "Fresh exact full-target PR search, exact proof absence, recursive descendant closure, immutable proof hash, and both dependency checks remain mandatory immediately before release."
+  ],
+  "intake_version": 2,
+  "updated_at": "2026-11-29T16:37:46.345305+00:00",
+  "supersedes_intake": {
+    "commit": "21c097a12e4a95e13bfcd2321fdce1fb64af4d20",
+    "path": "queue/inbox/4170fc-ready-20261129.json",
+    "sha256": "bbbae5af4e82a91462ef966d2b15f1fcff96f2428e8981119545f65b05bd03ef",
+    "preserve_newer_live_record_state": true
+  }
 }

@@ -1,8 +1,8 @@
 # Top-five technique application and candidate audit
 
-29 November 2026. The freshest all-time leaderboard observation available from the shared audit is 14:19 UTC: marcusbuffett, jleguina, Genbox, ivillar, and xor2k. Attempts to retrieve a newer all-time page did not produce a usable observation. This report does not label that earlier ranking as freshly verified, and does not infer acceptance rates or private compute from points.
+29 November 2026. Root retrieved and verified the current all-time leaderboard at 16:28 UTC: marcusbuffett 80,909; jleguina 44,595; Genbox 43,849; ivillar 39,180; xor2k 28,154. The same five names appeared in the earlier 14:19 snapshot. The observed rows are retained in `contributors-latest.json`; the public source is https://lefttosolve.com/contributors. Dolcruz was shown at 296 points and 20 solves in that snapshot; these totals are not credit for the newly submitted proofs. These point totals do not establish acceptance rates or private compute.
 
-Earlier shared source-linked audits already inspected the five contributors' accepted proof techniques. This report records the specific method applied in the current session, with public proof sources below.
+Earlier shared source-linked audits already inspected the five contributors' accepted proof techniques. This report records the specific methods applied in the current session, with public proof sources below.
 
 ## Technique actually applied
 
@@ -32,7 +32,7 @@ The exact file is durable at [commit fa82e86d](https://github.com/Dolcruz/open-m
 
 The local source builder `build_local_modules.py` is another throughput improvement. It traverses dependencies in the existing source tree, reuses cached modules, compiles only missing modules, and writes into an isolated symlink overlay. It makes no downloads and does not mutate shared caches. Root has already used it for algebraic dependencies. Run it under the shared Lean lock. The archived portable copy takes explicit paths: `python build_local_modules.py --shared-cache CACHE --packages PACKAGES --lean-home LEAN --cache ISOLATED_CACHE [--plan] Mathlib.Module ...`. Only machine-specific path configuration differs from the local script used in this session.
 
-Public handoff metadata and the published PR body are preserved in `erdos642-handoff.json` and `erdos642-pr-body.md`. The immutable proof, validation limits, and PR references are also retained in `queue/inbox/4170fc-ready-20261129.json`. Local compiler logs remain diagnostic working files; their outcome is summarized above.
+Public Erdos642 handoff metadata and the published PR body are preserved in `erdos642-handoff.json` and `erdos642-pr-body.md`. The immutable proof, validation limits, and PR references are also retained in `queue/inbox/4170fc-ready-20261129.json`. Compiler outcomes are summarized above.
 
 ## Bounded queue audit after submission
 
@@ -40,7 +40,7 @@ Three legacy own reduction PRs are occupied-path collisions, not valid future ch
 
 All current SQLite rows marked `waiting_dependency` have proof artifacts. A stale SQLite claim for `arxiv-2606.27961.R1.H2` must not be reclaimed: the durable queue already tracks its submitted PR95325. The latest bounded pending-PR sample was dominated by E1052/E142/E396 reductions with existing companion child proofs. E642 H2 requires all-time mixing propagation, an odd stride, and the full sampling-parameter construction; it is not a cheap continuation.
 
-A separate bounded preparation is now being considered for `oeis-a036840.R1.H1`, pending parent PR105395. This is the actual registered finite-seed eventual-periodicity claim. Numerical probing alone is not a proof; the intended artifact needs a generic propagation lemma and kernel-checked finite certificates, and must remain on hold until its exact parent merges. That child is not represented as ready by this report.
+The bounded audit produced a complete future child: `oeis-a036840.R1.H1`, dependent on [PR105395](https://github.com/lefttosolve2/open-math-agents/pull/105395). The entire proof with the actual T/sigma definitions and exact H1 passed Lean 4.33.1 in 8.194 seconds, with only propext, Classical.choice, and Quot.sound; current lint and independent review also pass. It proves that every seed 1 through 100 has equal states at times 10 and 22, then uses a generic even-period induction to cover every later index. The 147 distinct arithmetic transitions are kernel checked before rewriting the 101 finite seed cases. This avoids repeatedly recomputing nested totient/divisor-sum expressions and lowered the final run to 8.194 seconds. The harmless extra seed 0 simplifies the finite certificate. The 14,475-byte canonical proof is durable at [commit a3440604](https://github.com/Dolcruz/open-math-agents/commit/a344060405cb0c6391c24236eb0a7b0babab2308); exactly one added file and its bytes were verified. SQLite records `waiting_dependency`. Root confirmed the parent still open at 16:30 UTC. Hold until PR105395 actually merges with exact parent blob `43426b52cece5ef223e18f5b042ca7378b10a275`, then refresh child eligibility before publishing. No public child PR exists; canonical import verification remains for CI. Handoff and verification evidence are in `a036840/handoff.json` and `a036840/final2-metrics.json`.
 
 ### Exact-search lesson
 
