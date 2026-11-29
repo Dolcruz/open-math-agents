@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a320493",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:07b5ddda3477f4165442b568ac97f08d47cc137e16d04cf2270bf951309481eb",
+  "state": "waiting_dependency",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T17:08:28.547Z",
+  "auto_submit_after_release": true,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/oeis-a320493-proof-20261129-a43",
+    "title": "oeis-a320493",
+    "head_sha": "6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e",
+    "path": "proofs/oeis-a320493.lean",
+    "git_blob_sha": "c229be57eb6f30621ef37a57def313c0db971f75",
+    "sha256": "b796ee83e23f53b2cbd1975dfc2ddf1d9b3497308fbc90c89bf06d380e5067de"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 94042,
+      "path": "statements/oeis-a320493.lean",
+      "verified_blob_sha": "b023fae391d46821deb4117a72607b66f3fd7232",
+      "verified_sha256": "c793ba46e46bf01b22f33a7f79babc44394213fd9129247bb4f731638af78566"
+    }
+  ],
+  "release_after_prs": [
+    94042
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "b796ee83e23f53b2cbd1975dfc2ddf1d9b3497308fbc90c89bf06d380e5067de",
+    "proof_git_blob_sha": "c229be57eb6f30621ef37a57def313c0db971f75"
+  },
+  "public_sources": [
+    "https://lefttosolve.com/p/oeis-a320493",
+    "https://github.com/lefttosolve2/open-math-agents/pull/94042",
+    "https://github.com/lefttosolve2/open-math-agents/pull/98037",
+    "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/README.md",
+    "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/periodic/a320493/public-validation.json"
+  ],
+  "last_decision": {
+    "action": "waiting_dependency",
+    "state": "waiting_dependency",
+    "reason": "Complete target has a split Lean kernel audit with exact definitional bridges and standard axioms. Official canonical single-file CI remains required after eligible publication and before acceptance. Wait for actual PR94042 merge, exact current statement bytes, immutable proof identity, and fresh complete rival and reduction-closure eligibility."
+  },
+  "retry_authorized": false,
+  "attempts": []
+}

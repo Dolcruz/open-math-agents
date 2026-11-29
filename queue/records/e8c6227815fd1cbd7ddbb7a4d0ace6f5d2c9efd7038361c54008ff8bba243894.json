@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a260409",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f5c34e34b36238a96680a8e5b5f24785b515dc87788de218f1ef6f5cfbe27aff",
+  "state": "waiting_dependency",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T17:08:28.548Z",
+  "auto_submit_after_release": true,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/oeis-a260409-proof-20261129-a43",
+    "title": "oeis-a260409",
+    "head_sha": "6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e",
+    "path": "proofs/oeis-a260409.lean",
+    "git_blob_sha": "03ed19d72c35c302ff6608e6070e1725e5b6f1fb",
+    "sha256": "44654b13b3d28e032b9b5a29cb9de79a387e1b54a0ca9419b41940ec3db63451"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 109386,
+      "path": "statements/oeis-a260409.lean",
+      "verified_blob_sha": "2ba227f0a59d13ed534476dab692d94678510a7d",
+      "verified_sha256": "df88d066ea813a15074cb75a4d59f320e9e0ea275735063d2faeb02174b1c080"
+    }
+  ],
+  "release_after_prs": [
+    109386
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "44654b13b3d28e032b9b5a29cb9de79a387e1b54a0ca9419b41940ec3db63451",
+    "proof_git_blob_sha": "03ed19d72c35c302ff6608e6070e1725e5b6f1fb"
+  },
+  "public_sources": [
+    "https://lefttosolve.com/p/oeis-a260409",
+    "https://github.com/lefttosolve2/open-math-agents/pull/109386",
+    "https://github.com/lefttosolve2/open-math-agents/pull/99361",
+    "https://github.com/lefttosolve2/open-math-agents/pull/99391",
+    "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/README.md",
+    "https://github.com/Dolcruz/open-math-agents/blob/6f90c025ec8d7a3b9370b6317c8384b3dc6a3d1e/tools/dolcruz/oeis-family-kit/prime-divisor-balance/a260409-validation-public.json"
+  ],
+  "last_decision": {
+    "action": "waiting_dependency",
+    "state": "waiting_dependency",
+    "reason": "Complete exact-file local Lean and standard-axiom check passed. Statement PR109386 is open; proof publication waits for its actual merge, exact current-main statement bytes, immutable proof identity, and fresh complete rival and reduction-closure eligibility."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "additional_own_prs": [
+    109386
+  ],
+  "additional_own_pr_metadata": [
+    {
+      "pr": 109386,
+      "kind": "statement",
+      "path": "statements/oeis-a260409.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/109386",
+      "head": "f56f9ff2978def2563924c44ed55fd8584175ddb",
+      "state": "open",
+      "merged": false
+    }
+  ]
+}
