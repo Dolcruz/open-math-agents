@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "OeisA238902.conjecture_2.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:0a36e2b57495d7c29df2b31a797f4dd17b8901b004e3fed67717fb36810bf2eb",
-  "state": "kernel_accepted",
+  "state": "merged",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:41:48.261Z",
+  "updated_at": "2026-11-29T15:54:55.277Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 81033,
@@ -19,20 +19,18 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/81033"
   ],
   "last_check": {
-    "checked_at": "2026-11-29T15:41:43.830Z",
-    "main_sha": "903fd11d50f5be4a5c5134255bf086d30f496eb7",
-    "verdict": "accepted",
+    "checked_at": "2026-11-29T15:54:52.404Z",
     "rivals": [],
     "existing": {
       "number": 81033,
-      "state": "open",
-      "merged": false,
+      "state": "closed",
+      "merged": true,
       "head": "43094096435b50dc6ed91e34305bb85e25a9ad5f",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/81033"
     }
   },
   "last_decision": {
-    "action": "accepted"
+    "action": "merged"
   },
   "retry_authorized": false,
   "attempts": [],
