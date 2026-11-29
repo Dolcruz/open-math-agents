@@ -1,0 +1,26 @@
+{
+ "id": "wp-square-packing-in-a-square",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:21:41Z",
+ "history": [
+  [
+   "2026-11-29T19:21:41Z",
+   "held, waiting for parent PR #90985"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 90985,
+  "path": "statements/wp-square-packing-in-a-square.lean",
+  "blob": "997cabe30e5ab0abdd88acbaed3acc936685a3f7"
+ },
+ "proof": {
+  "path": "proofs/wp-square-packing-in-a-square.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-square-packing-in-a-square.lean",
+  "sha256": "ee66d93c899843969009376c6a4e198c19017291efd8516a4b9121601d6f1b2f",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:21:41Z"
+}
