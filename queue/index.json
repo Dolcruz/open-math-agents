@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:35:24.558Z",
+  "generated_at": "2026-11-29T15:35:32.142Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -276,7 +276,8 @@
       "path": "queue/records/0e02c7f42d58bb6ea6b8a73e79a7b0a6b69d256235c2795cac258f76f8e4ee9f.json",
       "state": "submitted",
       "pr": 73002,
-      "parent_prs": []
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R2.H2.R2.H1",
