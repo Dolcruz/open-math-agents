@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "component": "Left to Solve dependency watcher",
+  "base_commit": "08c2f25a4f77abe10022ac3c284c5349d460defd",
+  "base_source_sha256": "bc544dd5654c3a7927a4bd342b0ca36c53107004b7bd3b8e8c813ea92fa55966",
+  "source_sha256": "b8abdb28ec4110b803a3c47aead2ba35e7e3867bfd976e63c8002cc06b3c2ccc",
+  "validation": {
+    "independent_suite": {
+      "tests": 121,
+      "passed": 121,
+      "failed": 0
+    },
+    "negative_control_with_previous_107_test_source": {
+      "new_tests": 14,
+      "passed": 4,
+      "failed": 10
+    },
+    "test_command": "node --test test_dependency_watcher.cjs test_observation_batch.cjs test_duplicate_rejection.cjs test_kind_preserving_admission.cjs test_mixed_dependency_gate.cjs test_immutable_proof_fallback.cjs",
+    "other_baseline_test_files_byte_identical": true,
+    "source_changes_only_Connector_file": true
+  },
+  "scope": "Read-only fallback for exact proofs/<target>.lean paths in Dolcruz/open-math-agents at an immutable lowercase 40-hex commit. Existing commit/tree traversal and blob-content verification are unchanged.",
+  "authorization_boundary": "Explicit authentication and permission denials take precedence over timeout, 429, and inferred 404 handling. Mutable refs, other repositories, nested proof paths, and non-proof extensions are excluded.",
+  "validation_limits": "These are regression and source-review results; runtime performance was not measured.",
+  "activation": "This commit stores the reviewed candidate and public archive. Scheduler activation is a separate operation.",
+  "changed_code_files": [
+    {
+      "path": "tools/dolcruz/dependency_watcher.cjs",
+      "sha256": "b8abdb28ec4110b803a3c47aead2ba35e7e3867bfd976e63c8002cc06b3c2ccc",
+      "bytes": 55487
+    },
+    {
+      "path": "tools/dolcruz/test_dependency_watcher.cjs",
+      "sha256": "b0d3bf97bec56a22d1951f1b2ebb630fb0061bcdf9d1121fe1d08e3782143975",
+      "bytes": 38141
+    },
+    {
+      "path": "tools/dolcruz/test_immutable_proof_fallback.cjs",
+      "sha256": "30c54c20a15f482da11e088640505571fec0a522c8d189cce3994c3baab64f26",
+      "bytes": 12904
+    }
+  ],
+  "archive_paths": [
+    "tools/dolcruz/archives/bb7-20261129/statements/oeis-a260481.lean",
+    "tools/dolcruz/archives/bb7-20261129/proofs/oeis-a260481.lean",
+    "tools/dolcruz/archives/bb7-20261129/statements/oeis-a260844.lean",
+    "tools/dolcruz/archives/bb7-20261129/proofs/oeis-a260844.lean",
+    "tools/dolcruz/archives/bb7-20261129/README.md",
+    "tools/dolcruz/archives/bb7-20261129/manifest.json"
+  ]
+}

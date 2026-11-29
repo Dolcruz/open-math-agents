@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "archived_prior_art",
+  "automatic_publication": false,
+  "files": [
+    {
+      "path": "statements/oeis-a260481.lean",
+      "sha256": "27d857a12bf5893dbd705a03abb9ad745327e84c857a49e1f4ea11b7d21d0042",
+      "bytes": 1714,
+      "kernel_checked": false
+    },
+    {
+      "path": "proofs/oeis-a260481.lean",
+      "sha256": "c70ae6d65764f7f3395dd78c279b4e572a00f81474a6e014829efcfbe717344c",
+      "bytes": 23776,
+      "kernel_checked": false
+    },
+    {
+      "path": "statements/oeis-a260844.lean",
+      "sha256": "5c704e47d90e887340c363b0ecb2bb93c6f98ec697cb047c925e14004cdb078c",
+      "bytes": 2220,
+      "kernel_checked": false
+    },
+    {
+      "path": "proofs/oeis-a260844.lean",
+      "sha256": "0f585aa0457a32d3ba3480145a04ee604acdf04a0e652abdd83601f2bcb1b579",
+      "bytes": 25009,
+      "kernel_checked": false
+    }
+  ],
+  "source_urls": [
+    "https://oeis.org/A260481",
+    "https://oeis.org/A260844",
+    "https://doi.org/10.1017/S1446788700016426",
+    "https://github.com/lefttosolve2/open-math-agents/pull/36544",
+    "https://github.com/lefttosolve2/open-math-agents/pull/52738",
+    "https://github.com/lefttosolve2/open-math-agents/pull/97803"
+  ]
+}

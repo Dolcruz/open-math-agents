@@ -203,15 +203,22 @@ class Connector {
   }
   async file(repo,path,ref,missing=false) {
     const key=`file:${repo}:${ref}:${path}`;if(this.cache.has(key))return this.cache.get(key);
-    const parts=path.split('/'),eligible=repo===FORK&&SHA.test(ref||'')&&/^(?:queue\/|tools\/dolcruz\/)/.test(path)&&parts.length<=8&&parts.every(p=>p&&p!=='.'&&p!=='..');
+    const parts=path.split('/');
+    const proofTarget=parts.length===2&&parts[0]==='proofs'&&parts[1].endsWith('.lean')?parts[1].slice(0,-5):'';
+    const proofPath=TARGET.exec(proofTarget)?.[0]===proofTarget;
+    const eligible=repo===FORK&&typeof ref==='string'&&ref.length===40&&SHA.test(ref)&&(/^(?:queue\/|tools\/dolcruz\/)/.test(path)||proofPath)&&parts.length<=8&&parts.every(p=>p&&p!=='.'&&p!=='..');
     const fallback=async()=>{const result=await this.fileFromGit(repo,parts,ref,missing);if(result!==null)this.cache.set(key,result);return result;};
     // One primary timeout switches only this narrow immutable scope for the
-    // current run. Other repositories, proof files and mutable refs are unchanged.
+    // current run. Proof reads require one valid target filename in our fork;
+    // other repositories, nested proof paths and mutable refs are unchanged.
     if(eligible&&this.gitReadFallback)return fallback();
     try {const result=await this.call('mcp__codex_apps__github_fetch_file',{repository_full_name:repo,path,ref,encoding:'base64'});this.cache.set(key,result);return result;}
     catch(e){
+      const message=e.message||'';
+      const authDenied=[401,403].includes(e.status)||/\b(?:401|403|unauthorized|forbidden)\b|permission denied|access denied|resource not accessible|bad credentials|requires authentication|authentication required/i.test(message);
+      if(authDenied)throw e;
       if(missing&&e.status===404)return null;
-      const transient=![401,403,404].includes(e.status)&&(e.status===429||(/\b429\b|\btimeout\b|\btimed out\b|\b(?:ReadTimeout|ConnectTimeout)\b|haproxy.*queue/i.test(e.message||'')&&!/\b(?:401|403|404)\b/.test(e.message||'')));
+      const transient=e.status!==404&&!/\b404\b/.test(message)&&(e.status===429||/\b429\b|\btimeout\b|\btimed out\b|\b(?:ReadTimeout|ConnectTimeout)\b|haproxy.*queue/i.test(message));
       if(!eligible||!transient)throw e;
       this.gitReadFallback=true;return fallback();
     }

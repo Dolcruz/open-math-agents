@@ -302,8 +302,8 @@ test('wrong Git blob bytes or metadata cannot be cached as the pinned file',asyn
     await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/index.json',sha),/does not match/);assert.equal(f.api.cache.has(`file:Dolcruz/open-math-agents:${sha}:queue/index.json`),false);
   }
 });
-test('fallback is limited to the own-fork immutable queue and toolkit paths',async()=>{
-  for(const [repo,path,ref] of [['other/repo','queue/index.json',sha],['Dolcruz/open-math-agents','proofs/example.lean',sha],['Dolcruz/open-math-agents','queue/index.json','codex/lts-queue'],['Dolcruz/open-math-agents','queue/../proofs/example.lean',sha]]) {
+test('fallback excludes other repositories, statements, mutable refs and traversal',async()=>{
+  for(const [repo,path,ref] of [['other/repo','queue/index.json',sha],['Dolcruz/open-math-agents','statements/example.lean',sha],['Dolcruz/open-math-agents','queue/index.json','codex/lts-queue'],['Dolcruz/open-math-agents','queue/../proofs/example.lean',sha]]) {
     const f=gitReadFixture();await assert.rejects(f.api.file(repo,path,ref),/429/);assert.deepEqual(f.calls.urls,[]);assert.deepEqual(f.calls.blobs,[]);
   }
 });
