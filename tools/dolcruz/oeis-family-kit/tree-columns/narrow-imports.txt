@@ -1,0 +1,9 @@
+import Mathlib.Data.Nat.Digits.Lemmas
+import Mathlib.Data.Nat.Bits
+import Mathlib.Data.Finset.Card
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Logic.Function.Iterate
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
