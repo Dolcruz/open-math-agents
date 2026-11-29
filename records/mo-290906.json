@@ -1,0 +1,26 @@
+{
+ "id": "mo-290906",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:00:24Z",
+ "history": [
+  [
+   "2026-11-29T19:00:24Z",
+   "held, waiting for parent PR #112055"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 112055,
+  "path": "statements/mo-290906.lean",
+  "blob": "13275db3b6ca5f5e169df1195657b3c3ee411754"
+ },
+ "proof": {
+  "path": "proofs/mo-290906.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\mo-290906.lean",
+  "sha256": "ce7d10808cbff937df6f238e544c907cf8dd13687cfebe7a050b7a1dae4f62dd",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "own statement PR; proof held until it merges",
+ "updated": "2026-11-29T19:00:24Z"
+}
