@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
   "kind": "proof",
-  "revision": 2,
+  "revision": 3,
   "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T16:01:29.844Z",
+  "updated_at": "2026-11-29T16:17:10.269Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 103435,
@@ -14,8 +14,30 @@
     "title": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
     "head_sha": "086bee0a98b8230895c5a228b50929c369e9163a"
   },
-  "dependencies": [],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "086bee0a98b8230895c5a228b50929c369e9163a",
+    "path": "proofs/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.lean",
+    "git_blob_sha": "7d9d018ac3e301a84335ef4d9c37e0bea31a89be",
+    "sha256": "37f66d48fcd315707abbfb5dfad917cc53f473c1e8dd767d723f99cb2b85e068"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 4935,
+      "path": "reductions/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.lean",
+      "verified_blob_sha": "7ccb5192319948c8bc34653b461c4973dd363529"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "37f66d48fcd315707abbfb5dfad917cc53f473c1e8dd767d723f99cb2b85e068",
+    "proof_git_blob_sha": "7d9d018ac3e301a84335ef4d9c37e0bea31a89be"
+  },
   "public_sources": [],
+  "potential_points": 4,
   "last_check": {
     "checked_at": "2026-11-29T16:01:27.902Z",
     "verdict": "unknown",
