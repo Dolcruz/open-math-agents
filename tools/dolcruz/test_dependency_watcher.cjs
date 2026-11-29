@@ -338,3 +338,58 @@ test('ReadTimeout and ConnectTimeout primary failures enter the same bounded fal
   }
 });
 
+function conditionalRecord() {
+  const r={...record(),auto_submit_after_release:true,release_after_prs:[98574]};
+  r.proof.sha256='d'.repeat(64);
+  r.validation.canonical={mode:'standalone_kernel',lint_passed:true,source_fidelity_passed:true,proof_sha256:r.proof.sha256};
+  return r;
+}
+test('conditional public records remain disabled for an older auto_submit-only reader',()=>{
+  const raw=internalToCanonical(conditionalRecord()),olderReader=record=>record.auto_submit===true;
+  assert.equal(raw.auto_submit,false);assert.equal(raw.auto_submit_after_release,true);assert.equal(olderReader(raw),false);
+  const current=canonicalToInternal(raw);assert.equal(current.submission_authorized,true);assert.equal(current.auto_submit_after_release,true);
+});
+test('conditional authorization survives projection while still requiring the actual release',()=>{
+  let r=conditionalRecord();
+  for(let i=0;i<3;i++) {
+    const raw=internalToCanonical(r);assert.equal(raw.auto_submit,false);assert.equal(raw.auto_submit_after_release,true);
+    r=canonicalToInternal(raw);assert.deepEqual(r.release_after_prs,[98574]);assert.doesNotThrow(()=>validateRecord(r));
+  }
+  assert.equal(decide(r,evidence()).action,'waiting_dependency');
+  assert.equal(decide(r,{...evidence(),release_ready:false}).action,'waiting_dependency');
+  assert.equal(decide(r,{...evidence(),release_ready:true}).action,'submit');
+  assert.equal(decide(r,{...evidence(),release_ready:true,source_ready:false}).action,'blocked');
+});
+test('conditional publication without a release PR is invalid',()=>{
+  for(const release_after_prs of [undefined,[]])assert.throws(()=>validateRecord({...record(),auto_submit_after_release:true,release_after_prs}),/requires at least one release PR/);
+});
+test('deliberately disabling normalized authorization cannot revive a conditional flag from raw data',()=>{
+  const r=canonicalToInternal(internalToCanonical(conditionalRecord()));r.submission_authorized=false;
+  assert.equal(r._raw.auto_submit_after_release,true);
+  const raw=internalToCanonical(r);assert.equal(raw.auto_submit,false);assert.equal(raw.auto_submit_after_release,undefined);
+  const back=canonicalToInternal(raw);assert.equal(back.submission_authorized,false);assert.equal(back.auto_submit_after_release,false);
+});
+test('admitting an already-submitted own PR clears conditional publication authorization',async()=>{
+  const r=canonicalToInternal(internalToCanonical(conditionalRecord())),data={records:{[r.target]:r}},store={async update(fn){fn(data);return {data};}};
+  const api={async get(url){return url.includes('/files')?[{filename:r.proof.path}]:{number:42,user:{login:'Dolcruz'},state:'open',merged:false,head:{sha,ref:'proof-branch'},html_url:'https://github.com/lefttosolve2/open-math-agents/pull/42'};}};
+  assert.equal((await admitOwnPr(api,store,42)).action,'registered');assert.equal(r.submission_authorized,false);assert.equal(r.auto_submit_after_release,false);
+  const raw=internalToCanonical(r);assert.equal(raw.auto_submit,false);assert.equal(raw.auto_submit_after_release,undefined);
+});
+test('stale observations cannot restore a withdrawn conditional publication flag',()=>{
+  const observed={...conditionalRecord(),state:'waiting_dependency'},cur=structuredClone(observed);
+  cur.auto_submit_after_release=false;
+  assert.equal(persistObservation({records:{[cur.target]:cur}},observed,{...evidence(),release_ready:false},{action:'waiting_dependency'}),null);
+  assert.equal(cur.auto_submit_after_release,false);
+});
+test('withdrawal or replacement of conditional authorization fences the stale publisher',async()=>{
+  for(const remainAuthorized of [false,true]) {
+    const f=publicationFixture();f.r.auto_submit_after_release=true;f.r.release_after_prs=[98574];
+    Object.assign(f.state.records[f.r.target],{auto_submit_after_release:true,release_after_prs:[98574]});
+    const get=f.api.get,create=f.api.newCommit;
+    f.api.get=async url=>url.includes('/pulls/98574')?{number:98574,merged:true,merge_commit_sha:sha}:get(url);
+    f.api.newCommit=async(...args)=>{const commit=await create(...args);const cur=f.state.records[f.r.target];cur.auto_submit_after_release=false;cur.submission_authorized=remainAuthorized;return commit;};
+    const result=await publish(f.api,f.store,f.r,{},'worker');assert.equal(result.action,'blocked');assert.match(result.reason,/handoff changed/);assert.deepEqual(f.calls,[]);
+    assert.equal(f.state.records[f.r.target].auto_submit_after_release,false);
+  }
+});
+

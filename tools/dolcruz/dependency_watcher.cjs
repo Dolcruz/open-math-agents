@@ -32,7 +32,8 @@ function sha256(text) {
 function canonicalToInternal(raw,path) {
   const a=raw.artifact||{},v=raw.validation||{},s=raw.submission||{};
   return {target:raw.target,owner:raw.owner,state:raw.state,existing_pr:s.pr||undefined,
-    submission_authorized:raw.auto_submit===true,release_after_prs:raw.release_after_prs||[],
+    submission_authorized:raw.auto_submit===true||raw.auto_submit_after_release===true,
+    auto_submit_after_release:raw.auto_submit_after_release===true,release_after_prs:raw.release_after_prs||[],
     proof:a.commit?{repo:a.repository,commit:a.commit,path:a.path,blob:a.git_blob_sha||a.blob_sha,sha256:a.sha256,branch:s.branch}:undefined,
     dependencies:(raw.dependencies||[]).map(d=>({pr:d.parent_pr,path:d.path,blob:d.verified_blob_sha,sha256:d.verified_sha256})),
     validation:{status:{canonical_kernel:'canonical_pass',standalone_kernel:'local_pass',reviewed_ci_required:'reviewed_for_ci'}[v.mode],scope:v.mode==='standalone_kernel'?'standalone':'canonical',proof_blob:a.git_blob_sha||a.blob_sha,canonical:v},
@@ -47,7 +48,10 @@ function internalToCanonical(r) {
   // source manifests or prepared bodies from the caller's working record.
   const raw={schema_version:1,target:r.target,kind:r._raw?.kind||'proof',revision:(r._raw?.revision||0)+1};
   raw.owner=/^sha256:[0-9a-f]{64}$/.test(r.owner||'')?r.owner:'sha256:'+sha256(r.owner||'unassigned');
-  raw.state=r.state;raw.auto_submit=r.submission_authorized===true;raw.updated_at=new Date().toISOString();
+  raw.state=r.state;raw.auto_submit=r.submission_authorized===true&&r.auto_submit_after_release!==true;raw.updated_at=new Date().toISOString();
+  // Older runners honor auto_submit:false and cannot bypass a gate they do not
+  // understand. Disabling normalized authorization also withdraws this flag.
+  if(r.submission_authorized===true&&r.auto_submit_after_release===true)raw.auto_submit_after_release=true;
   raw.submission={repository:UPSTREAM,pr:r.existing_pr||null,branch:r.submission_branch||r.proof?.branch||null,title:r.target,head_sha:r.expected_head||null};
   if(r.proof)raw.artifact={repository:r.proof.repo,commit:r.proof.commit,path:r.proof.path,git_blob_sha:r.proof.blob,sha256:r.proof.sha256};
   raw.dependencies=(r.dependencies||[]).map(d=>({parent_pr:d.pr,path:d.path,verified_blob_sha:d.blob,verified_sha256:d.sha256}));
@@ -135,6 +139,7 @@ function validateRecord(r) {
   if(!r.owner) throw new Error('Missing owner');
   if(r.existing_pr && (!Number.isInteger(r.existing_pr)||r.existing_pr<=0)) throw new Error('Invalid PR');
   if(r.release_after_prs!==undefined && (!Array.isArray(r.release_after_prs)||r.release_after_prs.some(n=>!Number.isSafeInteger(n)||n<=0)))throw new Error('Release gates require positive PR numbers');
+  if(r.auto_submit_after_release===true&&!r.release_after_prs?.length)throw new Error('Conditional publication requires at least one release PR');
   if(r.submission_authorized) {
     if(r.proof?.repo!==FORK || !SHA.test(r.proof?.commit||'') || !SHA.test(r.proof?.blob||'')) throw new Error('Immutable proof commit and blob in own fork required');
     if(r.proof.path!==`proofs/${r.target}.lean`) throw new Error('Proof path must match exact target');
@@ -474,7 +479,7 @@ function persistObservation(data,r,e,d) {
   // Re-evaluate these conditions on every Git CAS retry.
   const handoff=x=>JSON.stringify({
     proof:x.proof?[x.proof.repo,x.proof.commit,x.proof.path,x.proof.blob,x.proof.sha256]:null,
-    authorized:x.submission_authorized===true,retry:x.retry_authorized===true,retry_reason:x.retry_reason||null,
+    authorized:x.submission_authorized===true,after_release:x.auto_submit_after_release===true,retry:x.retry_authorized===true,retry_reason:x.retry_reason||null,
     branch:x.submission_branch||null,dependencies:x.dependencies||[],release_after_prs:x.release_after_prs||[],validation:x.validation||null
   });
   if(handoff(cur)!==handoff(r))return null;
@@ -510,7 +515,7 @@ async function publish(api,store,r,initial,actor) {
     const current=(await store.load({targets:[r.target]})).data.records[r.target];
     if(current?.action_lock?.token!==token)throw new Error('Publication reservation was replaced; stale worker stopped');
     if(current.action_lock.expires_at&&Date.parse(current.action_lock.expires_at)<=Date.now())throw new Error('Publication reservation expired; stale worker stopped');
-    if(TERMINAL.has(current.state)||current.proof?.blob!==r.proof.blob||current.existing_pr!==r.existing_pr||current.submission_authorized!==true||JSON.stringify(current.release_after_prs||[])!==JSON.stringify(r.release_after_prs||[]))throw new Error('Publication handoff changed; stale worker stopped');
+    if(TERMINAL.has(current.state)||current.proof?.blob!==r.proof.blob||current.existing_pr!==r.existing_pr||current.submission_authorized!==true||(current.auto_submit_after_release===true)!==(r.auto_submit_after_release===true)||JSON.stringify(current.release_after_prs||[])!==JSON.stringify(r.release_after_prs||[]))throw new Error('Publication handoff changed; stale worker stopped');
     return current;
   }
   async function beginPublication(stage,branch,intendedHead) {
@@ -615,7 +620,7 @@ async function admitOwnPr(api,store,number) {
       const raw={schema_version:1,target,kind:{proofs:'proof',reductions:'reduction',statements:'statement'}[match[1]],revision:0,owner:'worker-public-pr-discovery',state:'submitted',auto_submit:false,dependencies:[],artifact:null,submission:{repository:UPSTREAM,pr:null,branch:null,title:target,body:null},history:[],provenance:[]};
       r=canonicalToInternal(raw,`queue/records/${sha256(target)}.json`);data.records[target]=r;
     }
-    r.existing_pr=number;r.expected_head=pr.head.sha;r.submission_branch=pr.head.ref;r.submission_authorized=false;
+    r.existing_pr=number;r.expected_head=pr.head.sha;r.submission_branch=pr.head.ref;r.submission_authorized=false;r.auto_submit_after_release=false;
     r.state=pr.merged?'merged':pr.state==='closed'?'closed':'submitted';
     r._raw.last_observation={source:'public GitHub PR and exact changed-file metadata',at:new Date().toISOString(),pr:number,author:'Dolcruz',state:pr.state,merged:pr.merged,head:pr.head.sha,url:pr.html_url};
     result={pr:number,target,action:'registered',state:r.state};return data;

@@ -10,7 +10,8 @@ Each record includes the exact target, pseudonymous owner, original proof commit
 checked dependency PR/path/blob, public source references, typed validation limits,
 known PR, and last decision. The driver generates the PR body from those public
 references and validation fields at publication time; prepared private bodies
-are not stored in the public queue. `auto_submit` is explicit in the canonical record. A registration is not
+are not stored in the public queue. Publication authorization is explicit in the
+canonical record through `auto_submit` or the conditional flag below. A registration is not
 checker acceptance, and a green checker is not a merge or awarded points.
 
 `dependency_watcher.cjs` is a portable CommonJS module. It has no filesystem,
@@ -54,9 +55,22 @@ listed upstream PR must actually be merged before this proof is submitted or
 retried. This is separate from a Lean reduction dependency: it does not request
 a reduction file or an H1 declaration from the earlier proof PR. Use this when
 publishing a child first would close a pending direct proof's target and lose its
-credit. Keep `auto_submit: true` once the prepared artifact is reviewed; after
-the earlier merge, the watcher reruns normal parent, exact-source, reduction
-closure, and competitor checks. Release PRs are included in the index's
+credit. Once the artifact is reviewed, use the backwards-compatible conditional
+authorization:
+
+```json
+{"auto_submit": false, "auto_submit_after_release": true, "release_after_prs": [98574]}
+```
+
+Older runners continue to see `auto_submit: false`. This driver recognizes the
+separate conditional flag but still requires every listed PR to be merged, then
+reruns normal parent, exact-source, reduction closure, and competitor checks.
+The public projection always retains `auto_submit: false` for conditional
+records. A conditional record without a release PR is invalid. To withdraw
+publication, set both authorization flags to false, or set the normalized
+`submission_authorized` field to false; projection then removes the conditional
+flag. Admitting an already-submitted own PR clears both authorizations.
+Release PRs are included in the index's
 `parent_prs` so their events select the waiting record too.
 
 Publication obtains an atomic Git-ref compare-and-swap reservation shared across
