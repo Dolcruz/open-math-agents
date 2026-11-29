@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:d2b51d919e6673593227f635f719b9ef11d11ff7e85b2b3d18a732221de0bcce",
+  "state": "waiting_dependency",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T15:37:19.642Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "gemini/staged/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2.H1-6482d9775c",
+    "title": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2.H1",
+    "head_sha": null
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "5a33970b0108ef13675476b941b88a769341d9fc",
+    "path": "proofs/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2.H1.lean",
+    "git_blob_sha": "6482d9775c8a0ea619ace3a71a9674d0c4c2a290",
+    "sha256": "9a04534e41585b115e4c919feb6cc6ba6d4760ebf55c18bce164a8b326e86526"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 102007,
+      "path": "reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2.lean",
+      "verified_blob_sha": "3986fbb504ae8279a5438fb2c16031b84d95c341",
+      "verified_sha256": "eb5a6ca48fa881c09b7f9b3e859e24949c79d72d56aae9afdee9ea23dccc2767"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "canonical_kernel",
+    "proof_sha256": "9a04534e41585b115e4c919feb6cc6ba6d4760ebf55c18bce164a8b326e86526",
+    "proof_git_blob_sha": "6482d9775c8a0ea619ace3a71a9674d0c4c2a290"
+  },
+  "public_sources": []
+}
