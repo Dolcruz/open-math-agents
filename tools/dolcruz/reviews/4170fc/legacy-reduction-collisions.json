@@ -1,0 +1,46 @@
+{
+  "audited_at": "2026-11-29T16:11:41Z",
+  "mode": "read_only",
+  "cases": [
+    {
+      "pr": 48717,
+      "title": "Erdos101.erdos_101.R1.H1.R3.H2.R2",
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head_sha": "076c66bdda353d789573bd86235187ee10dc1fbf",
+      "head_blob": "d9b8a90f52dc893391d78977548e9187565ad2e3",
+      "canonical_main_blob": "21d14a84283b8ec593ec36bfe94b347a299296aa",
+      "same_bytes": false,
+      "head_intro": "import OMAReductions.R_Erdos101_erdos_101_R1_H1_R3\n\n-- Reduction Erdos101.erdos_101.R1.H1.R3.H2.R2 of step Erdos101.erdos_101.R1.H1.R3.H2\n-- Credit: @Dolcruz\n\n/-!\n# Affine standard-frame normalization and polynomial pullback for focal three-web curve capture\n\nThis reduction attacks `Erdos101.erdos_101.R1.H1.R3.H2` (bounded-degree algebraic curve capture\nfor regularized focal-triangle three-webs) via an invertible affine change of frame to standard\ncoordinates `((0, 0), (1, 0), (0, 1))`, independent of fourth-hub extraction (`R3`):\n\n1. `H1` (affine standard-frame normalization and quadratic line density): from any regularized\n   focal-triangle three-web `(S, W, q1, q2, q3)` with pairwise disjoint linear-sized pencils of\n   ray capacity at most `3` and linear four-point-line degree on `W`, c",
+      "canonical_intro": "import OMAReductions.R_Erdos101_erdos_101_R1_H1_R3\n\n/-!\n# Focal-triangle three-web non-focal line abundance and general-position shear reduction\n\nWe reduce `Erdos101.erdos_101.R1.H1.R3.H2` into four steps:\n- `H1`: each focal pencil satisfies the upper bound `3 * |P_i| ≤ |S| - 1`, and every point\n  `p ∈ W` lies on at least `η * |S| - 3` four-point lines of `S` avoiding all three focal\n  vertices `q1, q2, q3`.\n- `H2`: planar three-web transversality bounds `|W|` by each pairwise product `|P_i| * |P_j|`,\n  and incidence double counting produces a global family `A0` of four-point lines avoiding\n  `{q1, q2, q3}` with `(η * |S| - 3) * |W| ≤ 4 * |A0|`.\n- `H3`: general-position horizontal shear projection `p ↦ p 0 + t * p 1` injective on `S`.\n- `H4`: bounded-degree algebraic curve capture on a foc"
+    },
+    {
+      "pr": 48520,
+      "title": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head_sha": "7ed06df1a816633189a45eecb6f1130543e55412",
+      "head_blob": "0b996f71d8aafd155b04be75522ae22b055f7f01",
+      "canonical_main_blob": "54d10123e2316a26b55cae9fd770e912243e8de1",
+      "same_bytes": false,
+      "head_intro": "import OMAReductions.R_Erdos101_erdos_101_R1_H1_R2\n\n-- Reduction Erdos101.erdos_101.R1.H1.R2.H2.R1 of step Erdos101.erdos_101.R1.H1.R2.H2\n-- Credit: @Dolcruz\n\n/-!\n# Affine three-anchor frame normalization and polynomial pullback for rainbow curve capture\n\nThis reduction attacks `Erdos101.erdos_101.R1.H1.R2.H2` (regularized four-partite rainbow\nbounded-degree curve capture) by separating affine focal-triangle normalization (`H1`) from\ncurve capture in standard coordinates (`H2`), connected in `main` by an explicit affine\npolynomial pullback theorem:\n\n1. `H1` (affine three-anchor rainbow normalization): from any regularized four-partite rainbow\n   configuration `(S, W0, W1, W2, W3, B)` with `NonCollinearFor 5 S`, extract an affine\n   equivalence `e : ℝ² ≃ᵃ[ℝ] ℝ²` mapping a non-collinear foca",
+      "canonical_intro": "import OMAReductions.R_Erdos101_erdos_101_R1_H1_R2\n\n/-!\n# Non-vertical line extraction for four-partite rainbow curve capture\n\nWe reduce the regularized four-partite rainbow curve-capture step\n`OMA.R_Erdos101_erdos_101_R1_H1_R2.H2` by separating out vertical lines:\n\n1. `H1` (vertical-line elimination): since distinct vertical lines partition `S` and each\n   four-point line carries four points of `S`, at most `|S| / 4` lines in `B` are vertical,\n   leaving a subfamily `B' ⊆ B` of density `η / 2` consisting entirely of non-vertical lines.\n2. `H2` (non-vertical four-partite rainbow curve capture): any dense four-partite rainbow\n   family of non-vertical four-point lines places a positive proportion of `W0` on a\n   bounded-degree nonzero curve.\n-/\n\nnamespace OMA.R_Erdos101_erdos_101_R1_H1_R2_H"
+    },
+    {
+      "pr": 28125,
+      "title": "NLSCritical.NLS_apriori.R1",
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head_sha": "ee58c2fb949154da62d7e83bed3dd9b68f8760bb",
+      "head_blob": "64cfa1beb829739a2cf785d9c4d9739245067be6",
+      "canonical_main_blob": "04964ab787ad5cdf4a23314f14cdae52da2c6ac8",
+      "same_bytes": false,
+      "head_intro": "import FormalConjectures.Paper.NLSCritical\n\n/-!\nThe critical dilation multiplies the solution by a, space by a², and time by a⁴.\nEnergy and the spacetime tenth-power integral are invariant. Initial squared mass\nand interval radius both decrease by a factor of a⁴. Thus one only needs the\nuniform estimate on intervals of radius at most one with initial squared mass\nat most one.\n-/\n\nopen MeasureTheory Set NLSCritical\nopen scoped Pointwise\n\nnamespace OMA.R_NLSCritical_NLS_apriori_R1\n\ndef H1 : Prop :=\n  ∀ (l a : ℝ), 0 < l → 0 < a → ∀ s : LocalSchwartzSolution l,\n    ∃ v : LocalSchwartzSolution (l / a ^ 4),\n      ∀ t x, v.u t x = a • s.u (a ^ 4 * t) (a ^ 2 • x)\n\ndef H2 : Prop :=\n  ∃ f : ℝ → ℝ, ∀ l > 0, l ≤ 1 → ∀ s : LocalSchwartzSolution l,\n    (∫ x, ‖s.u 0 x‖ ^ 2) ≤ 1 → L10_local l s.u ≤ f (ene",
+      "canonical_intro": "import FormalConjectures.Paper.NLSCritical\n\n/-!\nReduction `NLSCritical.NLS_apriori.R1` of the energy-critical 3D NLS a priori spacetime bound\n(Colliander, Keel, Staffilani, Takaoka, and Tao, Annals of Mathematics 167 (2008), 767-865).\nCredit: @B221393 (incorporating the critical-energy induction structure discussed by\n@MechaNuggan in note #43531 and @deepqntm in note #53366).\n\n- `H1`: Small-energy Strichartz scattering bound: there exists `E0 > 0` and `C0` such that every\n  local Schwartz solution with initial energy at most `E0` has `L10_local <= C0`.\n- `H2`: CKSTT induction-on-energy step (exclusion of a minimal-energy blowup threshold): if every\n  energy strictly below `E > 0` admits a uniform `L10_local` bound, then there exists `eps > 0`\n  such that energies up to `E + eps` also admit"
+    }
+  ],
+  "recommendation": "Reconcile as occupied reduction-path collisions; never submit children against the unmerged alternate definitions. Do not rename without checking every occupied sibling index."
+}

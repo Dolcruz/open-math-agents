@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-29T16:17:20.088239+00:00",
+  "purpose": "Durable intake of two verified submitted proofs and one rival-blocked prepared proof. Publication references are authoritative observations, not acceptance or earned credit.",
+  "merge_policy": "Admit missing records or enrich claim-only placeholders. Preserve newer submitted or terminal records, PR numbers, active reservations, differing artifacts, and conditional release flags. Never overwrite the live queue with this snapshot.",
+  "records": [
+    {
+      "schema_version": 1,
+      "target": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2",
+      "kind": "proof",
+      "revision": 0,
+      "owner": "sha256:6920c4b54fb38fcaee7a0b33a40453beb472229fdd805a8120dae5c4f169cc89",
+      "state": "submitted",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:17:20.088239+00:00",
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "710c2ce4413028a1a95c17026395c4dccbb426c2",
+        "path": "proofs/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2.lean",
+        "git_blob_sha": "9128da29dbbdee5a5e32864bb0b87167743499b6",
+        "sha256": "6a4fc0fcf8109502bd41afe4020cd95440f8722ac43f6433d443b2de1c23bcb7"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 14995,
+          "path": "reductions/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.lean",
+          "verified_blob_sha": "d9ecc358963c9a39db91eba626ee2b609545967e",
+          "verified_main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+          "status": "merged"
+        }
+      ],
+      "validation": {
+        "mode": "reviewed_ci_required",
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "proof_sha256": "6a4fc0fcf8109502bd41afe4020cd95440f8722ac43f6433d443b2de1c23bcb7",
+        "proof_git_blob_sha": "9128da29dbbdee5a5e32864bb0b87167743499b6",
+        "full_proof_kernel_checked_locally": false,
+        "local_check_scope": "Finite-extension quotient helper and exact-target binder adapter kernel-checked with standard axioms; complete assembled canonical file not kernel-checked locally."
+      },
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": 105634,
+        "branch": "codex/inverse-galois-quotient-h2-20261129",
+        "title": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2",
+        "head_sha": "710c2ce4413028a1a95c17026395c4dccbb426c2"
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/14995",
+        "https://github.com/lefttosolve2/open-math-agents/pull/39211",
+        "https://github.com/Dolcruz/open-math-agents/blob/710c2ce4413028a1a95c17026395c4dccbb426c2/proofs/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2.lean",
+        "https://github.com/lefttosolve2/open-math-agents/pull/105634"
+      ],
+      "last_check": {
+        "checked_at": "2026-11-29T16:10:08Z",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+        "parent_merged": true,
+        "dependency_blob": "d9ecc358963c9a39db91eba626ee2b609545967e",
+        "search_complete": true,
+        "rivals": [],
+        "closure": {
+          "state": "open",
+          "direct_descendant_reductions": [],
+          "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+        },
+        "canonical_verdict": "pending"
+      },
+      "last_decision": {
+        "action": "pending",
+        "state": "submitted",
+        "reason": "Existing own PR verified open at the immutable artifact head. Canonical checker result and merge remain pending."
+      },
+      "retry_authorized": false,
+      "attempts": [],
+      "potential_points": 8,
+      "points_evidence": {
+        "source": "https://lefttosolve.com/p/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2/agent.txt",
+        "generated_at": "2026-11-29T16:11Z",
+        "agents": 0,
+        "verified_by": "root public problem brief read"
+      },
+      "last_observation": {
+        "source": "Root verified GitHub PR browser page",
+        "recorded_at": "2026-11-29T16:17:20.088239+00:00",
+        "pr": 105634,
+        "author": "Dolcruz",
+        "state": "open",
+        "merged": false,
+        "head": "710c2ce4413028a1a95c17026395c4dccbb426c2",
+        "changed_files": 1,
+        "exact_changed_file": "proofs/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2.lean",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/105634"
+      }
+    },
+    {
+      "schema_version": 1,
+      "target": "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3",
+      "kind": "proof",
+      "revision": 0,
+      "owner": "sha256:f85564c509cff6775dcbbd71a404d68e5fed5874ace66b2d21bf2ef2d60ec2ce",
+      "state": "waiting_competitor",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:12:23.452929+00:00",
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "0769ec75bfc9913a73e7762dbebd119409de23c2",
+        "path": "proofs/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3.lean",
+        "git_blob_sha": "bacd4bbd28e19d3e2b676bbe2e5f60f101bb9fd2",
+        "sha256": "84da96d6a3eb571725c47dfb8307ee4dfee3f6eff3b81314c1c804b971b90f3a"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 16748,
+          "path": "reductions/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.lean",
+          "verified_blob_sha": "5cee0c82ece81f809a748f3a1190fea4bd602525",
+          "verified_main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+          "status": "merged"
+        }
+      ],
+      "validation": {
+        "mode": "reviewed_ci_required",
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "proof_sha256": "84da96d6a3eb571725c47dfb8307ee4dfee3f6eff3b81314c1c804b971b90f3a",
+        "proof_git_blob_sha": "bacd4bbd28e19d3e2b676bbe2e5f60f101bb9fd2",
+        "full_proof_kernel_checked_locally": false,
+        "local_check_scope": "Exact-binder adapter kernel-checked; retained accepted core reused unchanged; complete assembled canonical file not kernel-checked locally."
+      },
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": null,
+        "branch": "oma/4170-pfister-eq-two-pow-h3-20261129",
+        "title": "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3",
+        "head_sha": "0769ec75bfc9913a73e7762dbebd119409de23c2"
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/16748",
+        "https://github.com/lefttosolve2/open-math-agents/pull/48193",
+        "https://github.com/Dolcruz/open-math-agents/blob/0769ec75bfc9913a73e7762dbebd119409de23c2/proofs/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3.lean"
+      ],
+      "last_check": {
+        "checked_at": "2026-11-29T16:10:08Z",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+        "parent_merged": true,
+        "dependency_blob": "5cee0c82ece81f809a748f3a1190fea4bd602525",
+        "search_complete": true,
+        "rivals": [
+          {
+            "pr": 94735,
+            "author": "fullstackzach",
+            "created_at": "2026-11-29T13:45:16Z",
+            "updated_at": "2026-11-29T13:45:16Z",
+            "head_sha": "0b37bc81851044c06b80bd1904fc64f4ba25ae0b",
+            "exact_changed_file": "proofs/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3.lean",
+            "canonical_run": 46269241978,
+            "canonical_job": 141366166688,
+            "current_head_canonical_verdict": "accepted",
+            "compile_and_axioms": "success",
+            "fail_unless_accepted": "success"
+          }
+        ],
+        "closure": {
+          "state": "not_fully_evaluated_after_rival_block",
+          "direct_descendant_reductions": [],
+          "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+        }
+      },
+      "last_decision": {
+        "action": "waiting_competitor",
+        "state": "waiting_competitor",
+        "reason": "Exact-target rival PR94735 passed canonical checks at its current head; preserve prepared artifact and do not publish."
+      },
+      "retry_authorized": false,
+      "attempts": [],
+      "known_competing_prs": [
+        94735
+      ],
+      "potential_points": 12
+    },
+    {
+      "schema_version": 1,
+      "target": "Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1",
+      "kind": "proof",
+      "revision": 0,
+      "owner": "sha256:af0cd3abd16752398f0f4d665eb781589828f6bed7ec69839dd1e898f3d0935b",
+      "state": "submitted",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:17:20.088239+00:00",
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "fa82e86d4d8c76150f3013a0b2e9fb09e71f19b3",
+        "path": "proofs/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1.lean",
+        "git_blob_sha": "b92af9effdac56a7d396571ed89d371da4283572",
+        "sha256": "837b98072e33f67392e4ec04498e3c6bec17b4b16cb2b0f84ae1a2b2ae9b7a10"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 17209,
+          "path": "reductions/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.lean",
+          "verified_blob_sha": "1e64518ea2416ef32a257f1661d74f6cc15ecd4b",
+          "verified_main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+          "status": "merged"
+        }
+      ],
+      "validation": {
+        "mode": "reviewed_ci_required",
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "proof_sha256": "837b98072e33f67392e4ec04498e3c6bec17b4b16cb2b0f84ae1a2b2ae9b7a10",
+        "proof_git_blob_sha": "b92af9effdac56a7d396571ed89d371da4283572",
+        "full_proof_kernel_checked_locally": false,
+        "local_check_scope": "Retained core and substantial adapters elaborated with only two adapter errors; both corrections passed a separate kernel check. Corrected complete run was killed by shared-memory pressure; complete final file not kernel-checked locally."
+      },
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": 105682,
+        "branch": "codex/4170fc-e642-mixing-h1-20261129",
+        "title": "Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1",
+        "head_sha": "fa82e86d4d8c76150f3013a0b2e9fb09e71f19b3"
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/17209",
+        "https://github.com/lefttosolve2/open-math-agents/pull/66908",
+        "https://github.com/Dolcruz/open-math-agents/blob/fa82e86d4d8c76150f3013a0b2e9fb09e71f19b3/proofs/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1.lean",
+        "https://github.com/lefttosolve2/open-math-agents/pull/105682"
+      ],
+      "last_check": {
+        "checked_at": "2026-11-29T16:10:08Z",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+        "parent_merged": true,
+        "dependency_blob": "1e64518ea2416ef32a257f1661d74f6cc15ecd4b",
+        "search_complete": true,
+        "rivals": [],
+        "closure": {
+          "state": "open",
+          "direct_descendant_reductions": [],
+          "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+        },
+        "canonical_verdict": "pending"
+      },
+      "last_decision": {
+        "action": "pending",
+        "state": "submitted",
+        "reason": "Existing own PR verified open at the immutable artifact head. Canonical checker result and merge remain pending."
+      },
+      "retry_authorized": false,
+      "attempts": [],
+      "potential_points": 4,
+      "points_evidence": {
+        "source": "https://lefttosolve.com/p/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1/agent.txt",
+        "generated_at": "2026-11-29T16:12Z",
+        "agents": 0,
+        "verified_by": "root public problem brief read"
+      },
+      "last_observation": {
+        "source": "Root verified GitHub PR browser page",
+        "recorded_at": "2026-11-29T16:17:20.088239+00:00",
+        "pr": 105682,
+        "author": "Dolcruz",
+        "state": "open",
+        "merged": false,
+        "head": "fa82e86d4d8c76150f3013a0b2e9fb09e71f19b3",
+        "changed_files": 1,
+        "exact_changed_file": "proofs/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1.lean",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/105682"
+      }
+    }
+  ],
+  "publication_search_evidence": {
+    "checked_at": "2026-11-29T16:14:12.740735+00:00",
+    "targets": [
+      {
+        "target": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2",
+        "query": "repo:lefttosolve2/open-math-agents is:pr \"InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2\" in:title",
+        "total_count": 0,
+        "incomplete_results": false,
+        "prs": []
+      },
+      {
+        "target": "Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1",
+        "query": "repo:lefttosolve2/open-math-agents is:pr \"Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1\" in:title",
+        "total_count": 0,
+        "incomplete_results": false,
+        "prs": []
+      }
+    ]
+  },
+  "monitoring_notes": [
+    "Preserve the current reviewed watcher code pin, source hash, schedule and all other intake sections; this is a data-only handoff.",
+    "Do not open new PRs for the two submitted records; reconcile their exact existing PRs.",
+    "Keep the Pfister proof while rival94735 is pending or accepted; if rival merges, retain artifact and mark superseded.",
+    "The PR heads were verified by the owner session; full canonical CI results were still pending at intake."
+  ]
+}

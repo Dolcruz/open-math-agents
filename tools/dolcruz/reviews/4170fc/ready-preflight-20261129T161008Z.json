@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-29T16:10:08Z",
+  "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79",
+  "root_tree_truncated": false,
+  "reductions_tree_sha": "0ba1ea67f507b462a01fbf43d9de2c72abd2407a",
+  "reductions_tree_truncated": false,
+  "reduction_entries": 10883,
+  "proofs_tree_sha": "acdd2e96f29c813985ffcd78da4bc100f920530b",
+  "proofs_tree_read": "two connector transport failures; used exact immutable-main Contents reads instead",
+  "records": [
+    {
+      "target": "InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2",
+      "status": "eligible_for_manual_publication",
+      "parent": {
+        "pr": 14995,
+        "merged": true,
+        "merged_at": "2026-11-28T13:42:36Z",
+        "merge_commit_sha": "3d5d8534d84a5faf48c7017f7554df9187b4df2c"
+      },
+      "dependency": {
+        "path": "reductions/InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.lean",
+        "git_blob_sha": "d9ecc358963c9a39db91eba626ee2b609545967e",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79"
+      },
+      "recursive_closure": {
+        "state": "open",
+        "direct_descendant_reductions": [],
+        "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+      },
+      "exact_proof_absence": {
+        "method": "GitHub Contents API exact proof path at pinned main",
+        "status": 404,
+        "checked_at": null,
+        "observation_window_utc": [
+          "2026-11-29T16:07:07Z",
+          "2026-11-29T16:10:08Z"
+        ]
+      },
+      "search": {
+        "query": "repo:lefttosolve2/open-math-agents is:pr is:open in:title \"InverseGalois.inverse_galois_problem.variants.complex_rational_functions.R1.H2\"",
+        "total_count": 0,
+        "incomplete_results": false,
+        "returned_items": [],
+        "complete": true
+      },
+      "rival": null
+    },
+    {
+      "target": "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3",
+      "status": "waiting_competitor",
+      "parent": {
+        "pr": 16748,
+        "merged": true,
+        "merged_at": "2026-11-28T14:54:05Z",
+        "merge_commit_sha": "2837f441b77568b0a4a7662d91a0d887ac94e3b5"
+      },
+      "dependency": {
+        "path": "reductions/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.lean",
+        "git_blob_sha": "5cee0c82ece81f809a748f3a1190fea4bd602525",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79"
+      },
+      "recursive_closure": {
+        "state": "not_fully_evaluated_after_rival_block",
+        "direct_descendant_reductions": [],
+        "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+      },
+      "exact_proof_absence": "not checked after definitive accepted rival found",
+      "search": {
+        "query": "repo:lefttosolve2/open-math-agents is:pr is:open in:title \"PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3\"",
+        "total_count": 1,
+        "incomplete_results": false,
+        "returned_items": [
+          {
+            "number": 94735,
+            "title": "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3",
+            "state": "open",
+            "url": "https://github.com/lefttosolve2/open-math-agents/pull/94735"
+          }
+        ],
+        "complete": true
+      },
+      "rival": {
+        "pr": 94735,
+        "author": "fullstackzach",
+        "created_at": "2026-11-29T13:45:16Z",
+        "updated_at": "2026-11-29T13:45:16Z",
+        "head_sha": "0b37bc81851044c06b80bd1904fc64f4ba25ae0b",
+        "exact_changed_file": "proofs/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3.lean",
+        "canonical_run": 46269241978,
+        "canonical_job": 141366166688,
+        "current_head_canonical_verdict": "accepted",
+        "compile_and_axioms": "success",
+        "fail_unless_accepted": "success"
+      }
+    },
+    {
+      "target": "Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1",
+      "status": "eligible_for_manual_publication",
+      "parent": {
+        "pr": 17209,
+        "merged": true,
+        "merged_at": "2026-11-28T16:02:01Z",
+        "merge_commit_sha": "e50b8a736ba456a0ed33ef32329a02032ee3e797"
+      },
+      "dependency": {
+        "path": "reductions/Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.lean",
+        "git_blob_sha": "1e64518ea2416ef32a257f1661d74f6cc15ecd4b",
+        "main_sha": "2bcdaea3fa72bd316e023ec8d6aa20712b485d79"
+      },
+      "recursive_closure": {
+        "state": "open",
+        "direct_descendant_reductions": [],
+        "method": "complete reductions subtree has no direct or deeper descendant reductions; no recursive child proof closure exists"
+      },
+      "exact_proof_absence": {
+        "method": "GitHub Contents API exact proof path at pinned main",
+        "status": 404,
+        "checked_at": "2026-11-29T16:10:08Z"
+      },
+      "search": {
+        "query": "repo:lefttosolve2/open-math-agents is:pr is:open in:title \"Erdos642.erdos_642.variants.upper_bound_n_log_pow_eight.R1.H2.R1.H1\"",
+        "total_count": 0,
+        "incomplete_results": false,
+        "returned_items": [],
+        "complete": true
+      },
+      "rival": null
+    }
+  ],
+  "queue_schema": {
+    "index_records": 107,
+    "targets_already_indexed": [],
+    "version": 1
+  },
+  "post_preflight_hold": {
+    "reason": "Root notified shared GitHub secondary-rate-limit pause through 2026-11-29T16:14:00Z",
+    "publication_authorized_in_this_artifact": false
+  },
+  "notes": [
+    "Parent-prefix search returning zero was not sufficient for Pfister H3; exact full target search found the existing accepted rival.",
+    "No new PR or live queue mutation was made by this audit. Root owns manual publication and will provide the observed PR numbers."
+  ]
+}
