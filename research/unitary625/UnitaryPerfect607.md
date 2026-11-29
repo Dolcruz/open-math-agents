@@ -72,3 +72,17 @@ If \(v_p(n)=2^t u\) with \(u\) odd, then \(p^{2^t}+1\) divides the component \(p
 Here 3 and 5 have already been used by other components. All other witnesses are absent prime divisors. Taking the product of these six minimum prime powers with \(2^{48}\prod_{p\in P}p\) gives a divisor of \(n\) with 961 decimal digits.
 
 The exact rational bounds, the short enumeration and every exponent witness are reproduced by [the arithmetic checker](unitary_607_bounds.py). The [Lean certificate generator](unitary_607_certificates.py) uses [binary modular exponentiation](Unitary607Modular.lean) for its [primality certificates](Unitary607Primes.lean). The [Lean support proof](Unitary607Support.lean) deduces \(C\subseteq S\) and \(k\ge7\) directly from the integer balance and the indicated hypotheses.
+
+## Exactly seven repeated odd primes
+
+Write \(S=C\cup\{z\}\) with \(z\notin C\). The two rational product inequalities leave 3522 primes for \(z\), with smallest 5717 and largest 40823. Then
+
+\[
+ 64\mid v_{4365089}(n),\qquad n>10^{1371}.
+\]
+
+In addition, either \(8\mid v_z(n)\), or \(v_z(n)\) is odd and \(z\in\{7933,8191,16381,19423,37633\}\).
+
+For the first assertion, put \(t=v_2(v_{4365089}(n))\). For \(t=0,1,2,3,4,5\), the respective divisors of \(4365089^{2^t}+1\) are \(3,84589,87121,97,193,769\). The first duplicates the 3 supplied by \(5+1\). The last three are absent by the small-prime list. Neither 84589 nor 87121 belongs to the seven repeated primes. If either divides \(n\), its simple successor forces the absent prime 11 or 127 respectively. Hence \(t\ge6\). Replacing the exponent 2 by 64 in the six-prime divisor above yields a 1372-digit divisor of \(n\).
+
+For the assertion on \(z\), write \(v_z(n)=du\) with \(d\) a power of two and \(u\) odd. For each candidate \(z\), the [successor checker](unitary_607_seeds.py) starts with \(z^d+1\) and the successors of the seven simple primes in \(P\). For each odd prime factor outside \(S\), it adds its successor once. A square factor, a duplicate contribution from distinct components, or a forced prime below 5707 outside \(P\cup\{3967\}\) excludes that candidate. The exact factor products and Lucas primality checks are replayed for every exclusion. For \(d=2,4\) all candidates are excluded. For \(d=1\) only the five displayed primes survive this test.
