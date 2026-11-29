@@ -95,4 +95,20 @@ In fact the possible prime bases have **convergent reciprocal sum** if the multi
 
 For \(x\le q<2x\), choose the largest \(k\) with \((h+1)D_k<(\log x)^\varepsilon\); it exists for sufficiently large \(x\). The preceding proof restricts the primes to at most \(\varphi(M)2^{-k(k+1)/2}\) reduced classes modulo \(M=\prod_{i<k}p_i\). Here \(M\le\prod_{i<k}F_i=2^{2^k}-1\le(\log x)^{2\varepsilon}<x\), so the exceptional primes \(p_i\) lie below \(x\). The Brun–Titchmarsh inequality bounds the count in all these classes together by \(O_\varepsilon(x\,2^{-k(k+1)/2}/\log x)\). For fixed \(h,\varepsilon\) we have \(k=\log\log\log x/\log 2+O_{h,\varepsilon}(1)\). At \(x=2^t\), the contribution to the reciprocal sum is therefore \(O_{h,\varepsilon}(t^{-1}\exp(-c_0(\log\log t)^2))\) for an absolute \(c_0>0\). Summability follows by substituting \(y=\log t\) in the integral test. [Montgomery and Vaughan, *The large sieve*](https://doi.org/10.1112/S0025579300004708)
 
-The [rational inequalities](UnitaryDivisorLayers.lean) and the [progression count, subgroup restriction, and numerical lower bound](UnitaryFermatSieve.lean) have separate Lean proofs. The group construction, application to unitary perfect numbers, and density and summability arguments are given on paper above.
+## A uniform bound for each prime, at every dyadic level
+
+For every odd prime \(q\), set \(k=v_2(q-1)\) and \(Y=2^{2^k}\). For every unitary perfect number \(n\),
+\[
+               v_q\bigl(v_2(n)\bigr)\ \le\ (h+1)(q+Y-1).
+\]
+This bound depends only on \(q\) and the number \(h\) of repeated odd prime factors counted with multiplicity. In particular, for fixed \(h\) and a finite set \(Q\) of odd primes, the odd part of \(v_2(n)\) takes only finitely many values if its prime factors all lie in \(Q\). This holds even when the dyadic level \(s=v_2(v_2(n))\) is allowed to vary without bound.
+
+If \(s=0\), every positive index \(j< v_q(a)\) has \(q^j+1\) even and at least four. Each of these indices costs a unit of \(h\), so \(v_q(a)\le h+1\). If \(s>0\) and \(2^k\nmid s\), the preceding bound with \(r=v_2(s)<k\) suffices.
+
+It remains to treat \(s=2^k t\) with \(t>0\). Since \(2^{k+1}\mid Y\) and \(q\not\equiv1\bmod 2^{k+1}\), some prime \(p\mid q+Y\) satisfies \(p\not\equiv1\bmod 2^{k+1}\). Otherwise their product with multiplicities would equal one modulo \(2^{k+1}\). This \(p\) is odd and does not divide \(q\). Write \(p-1=2^r w\) with \(w\) odd. Then \(r\le k\), and Fermat's little theorem gives \(Y^w\equiv1\bmod p\). We also have \(q\equiv -Y\bmod p\) and \(2^s=Y^t\). The positive odd integer \(j_0=w+(w-1)t\) satisfies
+\[
+                  2^s q^{j_0}\equiv -Y^{t+j_0}=-Y^{w(t+1)}\equiv-1\pmod p .
+\]
+Take the representative \(1\le j\le p-1\) of \(j_0\bmod(p-1)\). At every index \(j+i(p-1)\) the number \(2^s q^{j+i(p-1)}+1\) has the proper divisor \(p\), since \(p\le q+Y<2^s q+1\). Among the first \((h+1)(p-1)\) positive indices this supplies \(h+1\) charged indices. Thus \(v_q(a)\le(h+1)(p-1)\le(h+1)(q+Y-1)\).
+
+The [source partition](UnitarySourcePartition.lean) proves an exact integral factorization by successively removing the largest simple odd prime. The [geometric threshold estimates](UnitaryGeometricTail.lean) and [counting argument](UnitaryLayerBudget.lean) prove the budget for every actual unitary perfect number, starting from the competition's unitary divisor formula. The [fixed-prime multiplicity theorem](UnitaryPrimeMultiplicity.lean) applies it for every odd prime power dividing \(v_2(n)\). The [cyclotomic inequalities](UnitaryDivisorLayers.lean) and [congruence and subgroup estimates](UnitaryFermatSieve.lean) have separate Lean proofs. The general divisor counts and the analytic density and summability conclusions above have proofs on paper.
