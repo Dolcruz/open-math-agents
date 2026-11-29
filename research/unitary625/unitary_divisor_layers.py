@@ -3,7 +3,7 @@
 from fractions import Fraction
 from math import prod
 
-from sympy import divisors, factorint, mobius, reduced_totient, totient
+from sympy import divisors, factorint, isprime, mobius, n_order, reduced_totient, totient
 
 
 def layers(a):
@@ -74,4 +74,24 @@ if __name__ == "__main__":
             for t in (1, 2, 8):
                 j = 1 + t*period
                 assert (B * pow(q, j, L) + 1) % L == 0
+    for s in range(1, 128):
+        r = (s & -s).bit_length() - 1
+        F = 2**(2**r) + 1
+        ell = 3 if r == 0 else next(p for p in factorint(F) if p % 3 == 2)
+        for q in {3, 5, 7, 11, 17, 257, 641, 65537, ell}:
+            if q != ell:
+                L, period, first = ell, ell-1, ell-1
+            elif r:
+                L, period, first = 3, 2, 1
+            else:
+                L, period, first = 5, 4, (3*(2-s)) % 4
+            assert 0 < first <= max(4, F-1) and period <= max(4, F-1)
+            assert (2**s)*q > L or first > 1
+            for t in (0, 1, 7):
+                assert (pow(2, s, L)*pow(q, first+t*period, L)+1) % L == 0
+    primes = (3, 5, 17, 257, 65537)
+    assert [n_order(2, p) for p in primes] == [2, 4, 8, 16, 32]
+    modulus = prod(primes)
+    assert modulus == 2**32-1
+    assert next(t for t in range(1, 23) if isprime(1+t*modulus)) == 22
     print("Exact layer and periodicity checks passed.")

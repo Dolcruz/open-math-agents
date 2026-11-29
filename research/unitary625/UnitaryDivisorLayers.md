@@ -62,4 +62,33 @@ For \(q\nmid B+1\), take instead \(L=B+1\) and \(j=t\varphi(L)\) to obtain \(v_q
 
 If an odd integer \(\ell>1\) divides \(s\), take \(j=\ell t\) for \(0\le t\le h\). Then \(m=(2^{s/\ell}q^t)^\ell\), and \(m+1\) is composite. Thus \(v_q(b)\le\ell h\) simultaneously for all \(q\). At \(s=20\), this gives \(v_q(b)\le5h\). For \(c=3^7\), the successors \(137+1\) and \(23+1\) in the obligatory chain \(3^7\to547\to137\to23\) already use two factors of 3 outside the binary groups. Hence \(h\) can be replaced by five in this last argument: \(q^{26}\nmid b\) for every odd prime \(q\).
 
-The accompanying [Lean file](UnitaryDivisorLayers.lean) verifies the rational separation inequalities. The group construction, counting, and uniform conclusions above are mathematical proofs on paper.
+A prior [competition proof by drdedge](https://github.com/lefttosolve2/open-math-agents/pull/47451) gives the stronger conclusion \(b=1\) for this particular \(3^7\), \(s=20\) case. Its general lemma treats \(a=T b\) for \(T\ge100\) with \(T+1\) composite and \(b\) odd. It splits the five remaining threes between two groups and certifies the exclusions near \(3/2\) and \(9/8\). The bounds for arbitrary repeated odd components above do not require those finite exclusions.
+
+## Removing the dependence on the size of the dyadic level
+
+Let \(s\ge1\), write \(r=v_2(s)\), and put \(F_r=2^{2^r}+1\). For **every** odd prime \(q\),
+\[
+ v_q(b)\le (h+1)\max(4,F_r-1).
+\]
+Only \(r\) appears on the right. Thus one bound covers infinitely many values of \(s\).
+
+For \(r\ge1\), \(F_r\equiv2\bmod3\); choose a prime \(\ell\mid F_r\) congruent to 2 modulo 3. Since \(s/2^r\) is odd, \(B\equiv-1\bmod\ell\). If \(q\ne\ell\), use \(j=t(\ell-1)\) for \(1\le t\le h+1\). The integer \(Bq^j+1\) is a proper multiple of \(\ell\) and each corresponding divisor \(q^{j+1}\) costs a unit. If \(q=\ell\), then \(B\equiv1\bmod3\) and \(q\equiv-1\bmod3\). Every odd \(j\ge1\) works, now with divisor 3. For \(r=0\), \(s\) is odd and \(B\equiv-1\bmod3\). For \(q\ne3\) take even positive \(j\). For \(q=3\) choose \(1\le j_0\le4\) with \(s+3j_0\equiv2\bmod4\). Since \(3\equiv2^3\bmod5\), every \(j=j_0+4t\), \(0\le t\le h\), makes \(B3^j+1\) a proper multiple of 5. In each case the last index \(j\) bounds \(v_q(b)\), since \(h+1\) charged indices cannot all occur.
+
+**Fermat factors restrict the prime bases.** For \(k\ge1\), set \(D_k=\max(4,2^{2^{k-1}})\). Suppose an odd prime \(q\) occurs in \(a=v_2(n)\) with exponent \(e>(h+1)D_k\). Then \(a=2^s q^e\), where \(s>0\) and \(2^k\mid s\). Indeed, odd \(a\) is excluded by its divisor bound, a second odd prime is excluded by \(e\le h+1\), and \(v_2(s)<k\) is excluded by the preceding inequality. For every prime \(p\mid F_i\) with \(0\le i<k\), either \(q=p\) or the multiplicative order of \(q\bmod p\) is odd.
+
+To prove the order assertion, \(\operatorname{ord}_p(2)=2^{i+1}\), so \(2^s\equiv1\bmod p\). Moreover \(2^s\ge2^{2^k}>F_i\). If the order of \(q\) is an even integer \(d\), take \(j=d/2+td\), \(0\le t\le h\). Then \(q^j\equiv-1\bmod p\). Each \(2^s q^j+1\) is a proper multiple of \(p\), and its layer has to be charged. The last \(j\) is less than \((h+1)(p-1)\le(h+1)D_k<e\), which exceeds the available budget.
+
+For \(k=5\), the five primes \(3,5,17,257,65537\) have multiplicative groups of power-of-two order. Thus for \(e>65536(h+1)\) one has
+\[
+   32\mid s,\qquad q\equiv1\pmod{4294967295},\qquad q\ge94489280491 .
+\]
+The possibility that \(q\) equals one of the five is excluded by another of the five: use 5 for \(q=3\) and 3 for the others. To check the last bound, the integers \(1+t(2^{32}-1)\) for \(1\le t\le21\) have proper factors in \(\{2,7,11,13,31,37,43,83,5113,62549\}\).
+
+There is also a density consequence. For fixed \(h\), let \(S_E\) consist of primes that can occur in a binary exponent to multiplicity greater than \(E\) for some unitary perfect number with \(\Omega(c)\le h\). Then
+\[
+ \lim_{E\to\infty}\limsup_{x\to\infty}
+ \frac{\#\{q\in S_E:q\le x\}}{\pi(x)}=0.
+\]
+Choose one prime divisor \(p_i\) of each \(F_i\), \(0\le i<k\). The Fermat numbers are pairwise coprime. In the cyclic unit group modulo \(p_i\), the proportion of elements of odd order is \(2^{-v_2(p_i-1)}\le2^{-(i+1)}\). The exceptional \(q=p_i\) contribute finitely many primes for fixed \(k\). For \(E=(h+1)D_k\), the Chinese remainder theorem and the prime number theorem in fixed arithmetic progressions bound the upper relative density by \(2^{-k(k+1)/2}\). Taking \(k\) arbitrarily large gives the claim. This conclusion concerns the proportion of possible prime bases; finiteness of the unitary perfect numbers remains open.
+
+The [rational inequalities](UnitaryDivisorLayers.lean) and the [progression counting and numerical lower bound](UnitaryFermatSieve.lean) have separate Lean proofs. The group construction, application to unitary perfect numbers, and density argument are given on paper above.
