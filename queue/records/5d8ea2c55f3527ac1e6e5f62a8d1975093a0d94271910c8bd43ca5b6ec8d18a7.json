@@ -2,27 +2,38 @@
   "schema_version": 1,
   "target": "OeisA234809.conjecture.R1.H1",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-b0abf7e5fbb1",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:183c92b8b2bdffbea9bfd4266cafe362ab557e76821846bf2d0d5bb7dadb4bb2",
+  "state": "merged",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:41:04.328Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 78397,
     "branch": null,
     "title": "OeisA234809.conjecture.R1.H1",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/78397"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [
-    {
+  "dependencies": [],
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/78397"
+  ],
+  "last_check": {
+    "checked_at": "2026-11-29T15:41:01.299Z",
+    "rivals": [],
+    "existing": {
+      "number": 78397,
+      "state": "closed",
+      "merged": true,
+      "head": "1bae67b5583e757ce3bc1d72753214bc50b7cf33",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/78397"
     }
-  ],
+  },
+  "last_decision": {
+    "action": "merged"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
