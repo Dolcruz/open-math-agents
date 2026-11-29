@@ -2,23 +2,38 @@
   "schema_version": 1,
   "target": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R2.H2.R2.H1",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
   "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:35:41.164Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 72995,
     "branch": null,
     "title": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R2.H2.R2.H1",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/72995"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:35:37.836Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 72995,
+      "state": "open",
+      "merged": false,
+      "head": "0668c6cf46fe26c98a31dc0c2a507a6ed5a735d3",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/72995"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
