@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Constant7a.c7a_lt_14_797075.R2.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
   "state": "proof_ready",
-  "auto_submit": false,
-  "updated_at": "2026-11-29T16:54:34.310Z",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T16:59:26.916Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
@@ -42,14 +42,36 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/15860",
     "https://github.com/Dolcruz/open-math-agents/blob/412534f0f355d1f27b861a3b751bf8f43448522b/proofs/Constant7a.c7a_lt_14_797075.R2.H1.lean"
   ],
-  "manual_publication_hold": {
-    "reason": "active_agent_handoff",
-    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  "last_check": {
+    "checked_at": "2026-11-29T16:59:16.273Z",
+    "main_sha": "d0361c2f352bea7316c254605adad2d613a22c35",
+    "dependencies": [
+      {
+        "pr": 15860,
+        "path": "reductions/Constant7a.c7a_lt_14_797075.R2.lean",
+        "merged": true,
+        "blob": "d0fd46a77aaaa0f3f3e2e0bf9f8724f1f8063bbd",
+        "merge_commit": "b55ff1d711c009f9ddcf82272f0b0ab81cf776ea"
+      }
+    ],
+    "closure": {
+      "state": "open",
+      "checked_reductions": []
+    },
+    "rivals": []
   },
   "last_decision": {
-    "action": "prepared_for_browser",
-    "reason": "Known-result step; exact adapter and accepted cores independently reviewed. Official kernel/axiom CI still required."
+    "action": "submit",
+    "reason": "Fresh exact-target checks passed; durable intent before normal browser publication."
   },
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "connector_lock": {
+    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:2026-11-29T16:59:22.031Z:1tan23fh3ls",
+    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+    "stage": "publishing",
+    "acquired_at": "2026-11-29T16:59:26.916Z",
+    "expires_at": null,
+    "intended_head": "412534f0f355d1f27b861a3b751bf8f43448522b"
+  }
 }

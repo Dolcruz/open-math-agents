@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos128.erdos_128.R2.H2.R2.H1.R1.H2",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
   "state": "proof_ready",
-  "auto_submit": false,
-  "updated_at": "2026-11-29T16:36:11.932Z",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T16:59:26.916Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
@@ -42,14 +42,36 @@
     "https://github.com/Dolcruz/open-math-agents/blob/ec2750a350cda2485a9bd1d3e95358faaa7638d3/proofs/Erdos128.erdos_128.R2.H2.R2.H1.R1.H2.lean"
   ],
   "potential_points": 6,
-  "manual_publication_hold": {
-    "reason": "active_agent_handoff",
-    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  "last_check": {
+    "checked_at": "2026-11-29T16:59:09.276Z",
+    "main_sha": "983879fce65463e18ee02d1ea717f632cbfa2726",
+    "dependencies": [
+      {
+        "pr": 21105,
+        "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H1.R1.lean",
+        "merged": true,
+        "blob": "289bd883fac9275dfb20572626550ce9b42a20a0",
+        "merge_commit": "69e679495b94415ba1d9b2cf8081c3c84b90fff5"
+      }
+    ],
+    "closure": {
+      "state": "open",
+      "checked_reductions": []
+    },
+    "rivals": []
   },
   "last_decision": {
-    "action": "prepared_for_browser",
-    "reason": "Known-lemma step formalization, fully attributed. Source and exact target independently reviewed; final live eligibility and official canonical CI remain required."
+    "action": "submit",
+    "reason": "Fresh exact-target checks passed; durable intent before normal browser publication."
   },
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "connector_lock": {
+    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:2026-11-29T16:59:22.031Z:1tan23fh3ls",
+    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+    "stage": "publishing",
+    "acquired_at": "2026-11-29T16:59:26.916Z",
+    "expires_at": null,
+    "intended_head": "ec2750a350cda2485a9bd1d3e95358faaa7638d3"
+  }
 }
