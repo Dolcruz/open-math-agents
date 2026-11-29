@@ -1,0 +1,26 @@
+{
+ "id": "wp-babai-s-problem",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:18:22Z",
+ "history": [
+  [
+   "2026-11-29T19:18:22Z",
+   "held, waiting for parent PR #90688"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 90688,
+  "path": "statements/wp-babai-s-problem.lean",
+  "blob": "7f32bcaaaf11ebf5e6730a8a68cd9466b019b219"
+ },
+ "proof": {
+  "path": "proofs/wp-babai-s-problem.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-babai-s-problem.lean",
+  "sha256": "4073a83041242fd2c46279176613cfc58e3eccfa89652bf31cf30e236c4b4083",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:18:22Z"
+}
