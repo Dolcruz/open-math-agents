@@ -90,5 +90,27 @@ and concise newly authored submission summaries. It excludes local filesystem
 paths, raw memory/automation prompts, unpublished correspondence, and private
 source excerpts. Rich local checkpoints remain separate from this snapshot.
 
-Initial snapshots use `public_queue_snapshot.py`. Do not publish the legacy
-`export_queue.py` output: that preserves local diagnostic details for local use.
+Initial snapshots use `public_queue_snapshot.py`, which exports an explicit
+allowlist of public fields.
+
+Before creating or repairing a proof, the driver also checks complete reduction
+closure at the current immutable main commit. It reads the full reductions Git
+subtree (requiring `truncated: false`), discovers every actual numbered reduction,
+and recursively checks its hypotheses. This includes historical R4 and later
+files. A target closed through proved children is superseded even if its exact
+proof path is absent. An incomplete index or exhausted traversal budget blocks
+publication and preserves the checkpoint for review.
+
+## New PRs and periodic reconciliation
+
+A webhook invocation with `apply:true, prNumbers:[N]` automatically registers a
+previously unknown PR only after verifying that its author is Dolcruz and its
+changed-file list identifies exactly one canonical Lean target. Registration
+never enables a new proof publication. A foreign parent event merely wakes its
+already registered children. Conflicting own PRs are retained for explicit
+review rather than silently replacing the primary submission.
+
+The periodic task can use `discoverOwn:true` to import newly observed open own
+PRs from a complete raw REST author search. Use targeted webhook checks for the
+fast path and periodic reconciliation for missed events. API failures never
+become an empty search or an inferred rejection.
