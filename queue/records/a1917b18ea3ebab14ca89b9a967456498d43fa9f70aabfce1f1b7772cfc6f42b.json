@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
   "kind": "reduction",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
-  "state": "needs_repair",
+  "state": "superseded",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:30:10.673Z",
+  "updated_at": "2026-11-29T16:23:02.561Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 48520,
@@ -17,7 +17,8 @@
   "dependencies": [],
   "public_sources": [],
   "last_check": {
-    "checked_at": "2026-11-29T15:30:05.871Z",
+    "checked_at": "2026-11-29T16:22:58.102Z",
+    "main_sha": "3f8df9c29894aeff2d8ca0038d8e4bb49260b993",
     "verdict": "rejected",
     "rivals": [],
     "existing": {
@@ -29,9 +30,8 @@
     }
   },
   "last_decision": {
-    "action": "needs_repair",
-    "state": "needs_repair",
-    "reason": "Proof publication has not been authorized in this record"
+    "action": "superseded",
+    "reason": "Exact proof is already on upstream main"
   },
   "retry_authorized": false,
   "attempts": [],
