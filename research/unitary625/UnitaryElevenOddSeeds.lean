@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Nat.Factorization.Basic
 
 /-! Cancellation of factors forced by an odd multiple in the binary exponent. -/
 
@@ -33,5 +34,25 @@ theorem three_seeds {a : ℕ} :
     (a % 26 = 13 → 3*2731 ∣ 2^a+1) :=
   ⟨fun h => odd_index_factor (d:=9) h, fun h => odd_index_factor (d:=11) h,
    fun h => odd_index_factor (d:=13) h⟩
+
+/-- A completed prefix in the normalized balance must have deficit exactly one. -/
+theorem terminal_deficit {a k L : ℕ} (ha : 0 < a) (hL : Odd L)
+    (balance : 2^k * (2^a+1) = L * 2^a) : k = a ∧ L = 2^k+1 := by
+  have evenA : 2 ∣ (2:ℕ)^a := dvd_pow_self _ ha.ne'
+  have oddA : ¬2 ∣ (2:ℕ)^a+1 := by omega
+  have oddL : ¬2 ∣ L := by obtain ⟨u, hu⟩ := hL; omega
+  have exp : ∀ s : ℕ, ((2:ℕ)^s).factorization 2 = s := by
+    intro s
+    simp [Nat.factorization_pow, Nat.Prime.factorization_self Nat.prime_two]
+  have val := congrArg (fun x : ℕ => x.factorization 2) balance
+  change (2^k * (2^a+1)).factorization 2 = (L * 2^a).factorization 2 at val
+  rw [Nat.factorization_mul (by positivity) (by omega),
+    Nat.factorization_mul (by omega) (by positivity)] at val
+  have eq : k = a := by
+    simpa [exp, Nat.prime_two.factorization_self, Nat.factorization_eq_zero_of_not_dvd oddA,
+      Nat.factorization_eq_zero_of_not_dvd oddL] using val
+  subst a
+  rw [mul_comm L] at balance
+  exact ⟨rfl, (Nat.eq_of_mul_eq_mul_left (by positivity) balance).symm⟩
 
 end UnitaryElevenOddSeeds

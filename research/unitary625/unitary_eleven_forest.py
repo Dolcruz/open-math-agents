@@ -1,7 +1,6 @@
 """Search the stripped balance for a single repeated odd prime 3 of exponent 11."""
 
 from functools import cache
-from itertools import combinations
 from math import prod
 import argparse
 
@@ -23,19 +22,26 @@ def path(p):
 
 def candidates(free, tokens, first, last):
     """All possible least new primes, with their already-paid odd factors."""
-    for count in range(len(free)+1):
-        for group in combinations(free, count):
-            d = prod(group)
-            for j in range(tokens+1):
-                if 2*d > last+1:
-                    break
-                power = d << max(1, (first//d).bit_length())
-                while power <= last+1:
-                    p = power-1
-                    if p not in FORBIDDEN and prime(p):
-                        yield p, group, j
-                    power *= 2
-                d *= 3
+    limit = (last+1)//2
+
+    def groups(start, group, d):
+        yield group, d
+        for i in range(start, len(free)):
+            new_d = d*free[i]
+            if new_d <= limit:
+                yield from groups(i+1, group+(free[i],), new_d)
+
+    for group, d in groups(0, (), 1):
+        for j in range(tokens+1):
+            if d > limit:
+                break
+            power = d << max(1, (first//d).bit_length())
+            while power <= last+1:
+                p = power-1
+                if p not in FORBIDDEN and prime(p):
+                    yield p, group, j
+                power *= 2
+            d *= 3
 
 
 def tail_ratio(first, free, tokens):
