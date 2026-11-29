@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H2",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:d8527666500f16b545ef178dbf9a1db5830f20ea9216cc51ac2457d744d203b7",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:01:13.997Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 103843,
+    "branch": "codex/7a790a-e131-pz-h2-20261129",
+    "title": "Erdos131.erdos_131.variants.pham_zakharov.R1.H2",
+    "head_sha": "44742261bf69ab800f7a41c7c5e8e9d1252500a5"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "44742261bf69ab800f7a41c7c5e8e9d1252500a5",
+    "path": "proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H2.lean",
+    "git_blob_sha": "884f5a57638df0355e33c3c20a8dcc6b68ba39ad",
+    "sha256": "dc7f8fb32557b4a2ef13b26979b24c3cc38b043bbca4c9b0ec13b93e2d864194"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 9641,
+      "path": "reductions/Erdos131.erdos_131.variants.pham_zakharov.R1.lean",
+      "verified_blob_sha": "bde4a41ad2c431b0bfaea9e5a123f6d16f7c42b9"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "dc7f8fb32557b4a2ef13b26979b24c3cc38b043bbca4c9b0ec13b93e2d864194",
+    "proof_git_blob_sha": "884f5a57638df0355e33c3c20a8dcc6b68ba39ad"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/38789",
+    "https://github.com/lefttosolve2/open-math-agents/pull/28768",
+    "https://github.com/Dolcruz/open-math-agents/blob/44742261bf69ab800f7a41c7c5e8e9d1252500a5/proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H2.lean"
+  ],
+  "potential_points": 5,
+  "last_action": {
+    "action": "submitted",
+    "pr": 103843,
+    "head": "44742261bf69ab800f7a41c7c5e8e9d1252500a5",
+    "recovered_after_timeout": true,
+    "at": "2026-11-29T16:01:13.997Z"
+  },
+  "retry_authorized": false,
+  "attempts": []
+}

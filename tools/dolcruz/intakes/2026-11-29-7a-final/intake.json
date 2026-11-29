@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "verified_queue_metadata_intake",
+  "repository": "Dolcruz/open-math-agents",
+  "canonical_queue_branch": "codex/lts-queue",
+  "prepared_at": "2026-11-29T16:06:44.187Z",
+  "purpose": "Preserve verified publication and repair metadata while the canonical queue is contended. This archive is an intake, not a second active queue.",
+  "merge_policy": {
+    "read_current_records_first": true,
+    "merge_additively": true,
+    "preserve_owner_and_reservations": true,
+    "preserve_newer_current_head_verdicts": true,
+    "preserve_terminal_states": true,
+    "never_publish_or_retry_proofs": true,
+    "only_record_existing_verified_own_prs": true,
+    "stop_on_unexpected_head_or_artifact": true
+  },
+  "records": [
+    {
+      "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
+      "pr": 99185,
+      "head": "430186c49aa455a2415d5a4fb0f048e7f5e75f35",
+      "record_blob": "d8abb7bbe189939ec53e30786a4d3a199e6575a7",
+      "expected_previous_heads": [
+        "a693f6cb38f04ea52dbeb386601c39154e758562",
+        "430186c49aa455a2415d5a4fb0f048e7f5e75f35"
+      ],
+      "record_path": "records/a453745bae123545e2996bc28a0cb785c61a2dc2a4ffefb828141cdb9096907f.json"
+    },
+    {
+      "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
+      "pr": 99043,
+      "head": "77aec41f09296a2764353f68db7a427244c6400b",
+      "record_blob": "91a0aac85f2df3d76ddd5133bcd1186f05caa310",
+      "expected_previous_heads": [
+        "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+        "77aec41f09296a2764353f68db7a427244c6400b"
+      ],
+      "record_path": "records/e71095b321f7830e07b9726a64198c6ba5935bd7fc331d8403db44a7a0715dff.json"
+    },
+    {
+      "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H2",
+      "pr": 103843,
+      "head": "44742261bf69ab800f7a41c7c5e8e9d1252500a5",
+      "record_blob": "f95ce3fa85b7b7bd0e8313848f3e35eff837062b",
+      "expected_previous_heads": [
+        null,
+        "44742261bf69ab800f7a41c7c5e8e9d1252500a5"
+      ],
+      "record_path": "records/898688f972fb038e5c0b74e2a69a95b6ce023062c5d29902e84fd1a856c8f46b.json"
+    }
+  ]
+}
