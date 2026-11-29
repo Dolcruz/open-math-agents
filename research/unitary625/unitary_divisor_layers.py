@@ -38,6 +38,7 @@ def check_number(n):
     s = (a & -a).bit_length() - 1
     h = sum(e for p,e in f.items() if p != 2 and e >= 2)
     b = a >> s
+    assert (factorint(a).get(3, 0) > h) == (n == 87360)
     used = set()
     charges = []
     for d, C in layers(a).items():
@@ -62,9 +63,28 @@ def check_number(n):
     return a, h, charges
 
 
+def check_cubic_chain(m):
+    if m < 10:
+        t = (1, 3, 1, 2, 1, 1, 1)[m - 3]
+        assert not isprime(1 + 2**t * (2**m - 1))
+        return
+    if m % 10:
+        factor = 11
+        t = next(j for j in range(1, 11) if
+                 (1 + pow(2, j, factor) * (pow(2, m, factor) - 1)) % factor == 0)
+    else:
+        k = m // 5
+        factor = 2**k + 1
+        t = 2*k - 1
+    entry = 1 + 2**t * (2**m - 1)
+    assert 1 <= t <= m and 1 < factor < entry and entry % factor == 0
+
+
 if __name__ == "__main__":
     for exponent in range(1, 1025):
         layers(exponent)
+        if exponent >= 3:
+            check_cubic_chain(exponent)
     for n in (6, 60, 90, 87360, 146361946186458562560000):
         print(n, check_number(n))
     for B in (2, 4, 16, 2**20):

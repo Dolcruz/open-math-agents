@@ -95,6 +95,8 @@ Put \(R_t=1+2^t(x-1)\). We have \(R_m=C\) and \(R_{t+1}+1=2R_t\). For \(1\le t<m
 
 This is impossible for every \(m\ge3\). For \(3\le m\le9\), respective composite witnesses are \(R_1,R_3,R_1,R_2,R_1,R_1,R_1\), with values \(15,121,63,253,255,511,1023\). For \(m\ge10\) with \(10\nmid m\), the order of 2 modulo 11 is ten. Since \(x-1\not\equiv0\pmod{11}\), some \(1\le t\le10\) gives \(11\mid R_t\), and \(R_t>11\). For \(10\mid m\), write \(m=5k\), \(k\ge2\), and take \(t=2k-1\). Modulo \(2^k+1\) we have \(x\equiv-1\) and \(2^{t+1}\equiv1\). Thus \(2^k+1\) is a proper divisor of \(R_t\).
 
+The threshold is exact for closed groups. At \(m=0,1,2\) the respective groups \(\varnothing,\{3\},\{7,13\}\) give exactly the required Euler products \(1,4/3,16/13\). The Lean theorem `cubic_obstruction_iff` characterizes all starting exponents. The final `exceptional_set` theorem proves the set equality and verifies the unitary divisor sum of 87360.
+
 Now write \(a=B3^e\). If \(B\ge3\), the \(e\) successive cubic quotients beginning at \(B\) each consume one unit. If \(B=1\) and \(e\ge1\), the initial factor \(2^3+1=9\) itself consumes a unit because a product of distinct simple odd primes is squarefree. The remaining \(e-1\) cubic quotients begin at 3.
 
 For \(B=2\), \(e\ge2\), the initial binary factor \(2^{18}+1=5\cdot13\cdot37\cdot109\) consumes at least two units. One comes from \(109\). Without an odd remainder, its successors force 5 and 11 into its group, and both supply 3. A second comes from \(5\cdot37\). Without an odd remainder, the path \(37\to19\to5\) would supply another 5 in addition to the one in the original source. These contradictions use disjoint sources. The remaining \(e-2\) cubic quotients begin at 18.

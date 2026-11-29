@@ -178,6 +178,28 @@ theorem cubic_obstruction {m : ℕ} (hm : 3 ≤ m) : Obstructed m 3 := by
   obtain ⟨t,tp,le,comp⟩ := composite_entry hm
   exact comp (pr _ (forced_chain (by omega) Q pr closed value t tp le)).1
 
+/-- Exact threshold for the abstract closed-group obstruction. -/
+theorem cubic_obstruction_iff (m : ℕ) : Obstructed m 3 ↔ 3 ≤ m := by
+  refine ⟨fun obs => ?_,cubic_obstruction⟩
+  by_contra! small
+  have witness {C t : ℕ} (Q : Finset ℕ) (pr : ∀p∈Q,p.Prime ∧ p≠2)
+      (bal : C*(∏p∈Q,(p+1))=2^t*(∏p∈Q,p))
+      (val : (∏p∈Q,(1+1/(p:ℚ)))=(1+1/(2:ℚ)^m)/(1+1/((2:ℚ)^m)^3)) : False := by
+    obtain ⟨closed,unique⟩ := UnitarySourcePartition.dyadic_closed pr bal
+    exact obs Q pr closed unique val
+  interval_cases m
+  · exact witness (C:=1) (t:=0) ∅ (by simp) (by decide) (by norm_num)
+  · apply witness (C:=3) (t:=2) {3}
+    · intro p hp; simp only [mem_singleton] at hp; subst p; decide
+    · decide
+    · norm_num
+  · apply witness (C:=13) (t:=4) {7,13}
+    · intro p hp
+      simp only [mem_insert,mem_singleton] at hp
+      rcases hp with rfl|rfl <;> decide
+    · decide
+    · norm_num
+
 /-- Each of the e cubic steps is charged as soon as their initial exponent is at least three. -/
 theorem full_cubic_budget {n B e : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
     (eq : n.factorization 2=B*3^e) (big : 3 ≤ B) : e ≤ Ω (oddCore n) := by
@@ -397,5 +419,32 @@ theorem ternary_except_87360 {n e : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
   rcases ternary_exception hn div with h | ⟨six,_,empty⟩
   · exact Or.inl h
   · exact Or.inr (six_with_empty_core hn six empty)
+
+/-- The exceptional integer actually attains the bound plus one. -/
+theorem exceptional_number : Erdos1052.IsUnitaryPerfect 87360 ∧
+    (87360:ℕ).factorization 2=6 ∧ Ω (oddCore 87360)=0 := by
+  have formula := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.sum_udiv_eq_prod
+    (n:=87360) (by decide)
+  have split := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.sum_udiv_eq_sum_proper_add
+    (n:=87360) (by decide)
+  have sum : (∏ p∈(87360:ℕ).primeFactors,(1+p^(87360:ℕ).factorization p))=174720 := by decide +kernel
+  rw [formula,sum] at split
+  refine ⟨⟨by omega,by decide⟩,by decide +kernel,?_⟩
+  have core : oddCore 87360=1 := by decide +kernel
+  simp [core]
+
+/-- Exact classification starting from the original unitary-perfect predicate. -/
+theorem exceptional_set :
+    {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧
+      Ω (oddCore n)<(n.factorization 2).factorization 3} = {87360} := by
+  ext n
+  constructor
+  · rintro ⟨hn,less⟩
+    rcases ternary_except_87360 hn (Nat.ordProj_dvd (n.factorization 2) 3) with le | eq
+    · omega
+    · exact eq
+  · rintro rfl
+    obtain ⟨perfect,two,core⟩ := exceptional_number
+    exact ⟨perfect,by rw [two,core]; decide +kernel⟩
 
 end UnitaryCubicLayers
