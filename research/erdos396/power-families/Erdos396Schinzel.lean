@@ -2,6 +2,7 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Nat.Choose.Factorization
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Nat.GCD.BigOperators
+import Mathlib.Data.Nat.Factorization.PrimePow
 import Mathlib.Tactic
 
 namespace Erdos396Schinzel
@@ -116,4 +117,73 @@ theorem eighteen (primeValues : PrimeValuesOnPowers) (F : Family 18 1 1) (bound 
   exact ⟨F.n t,h₀ t hd,by simpa using specialize F ha hp⟩
 
 #print axioms eighteen
+
+/-- The universal prime-values input already contains the prime-tuples conjecture
+for admissible lists of monic integer translates. -/
+theorem monic_shifts (primeValues : PrimeValuesOnPowers) {r : ℕ}
+    (offset : Fin r → ℕ)
+    (locally : ∀ p : ℕ, p.Prime → ∃ t : ℕ, ∀ i, ¬p ∣ t + offset i)
+    (bound : ℕ) : ∃ t ≥ bound, ∀ i, (t + offset i).Prime := by
+  let fs : Fin r → ℤ[X] := fun i => X + C (offset i : ℤ)
+  have hf : PowerTuple fs := by
+    refine ⟨?_,?_,1,1,1,0,by decide,by decide,by decide,?_⟩
+    · intro i
+      constructor
+      · simpa [fs,sub_eq_add_neg] using
+          (Polynomial.irreducible_X_sub_C (-(offset i : ℚ)))
+      · change 0 < (X + C (offset i : ℤ)).leadingCoeff
+        rw [leadingCoeff_X_add_C]
+        decide
+    · intro p hp
+      obtain ⟨t,ht⟩ := locally p hp
+      refine ⟨t,fun i hd => ht i ?_⟩
+      exact_mod_cast (by simpa [fs] using hd : (p:ℤ) ∣ (t:ℤ)+(offset i:ℤ))
+    · intro i
+      exact ⟨-(offset i : ℤ),by simp [fs,sub_eq_add_neg]⟩
+  obtain ⟨t,ht,hp⟩ := primeValues r fs hf bound
+  refine ⟨t,ht,fun i => ?_⟩
+  have h := hp i
+  simp only [value,fs,eval_add,eval_X,eval_C] at h
+  rwa [← Nat.cast_add,Int.toNat_natCast] at h
+
+theorem twin_primes_of_prime_values (primeValues : PrimeValuesOnPowers) (bound : ℕ) :
+    ∃ t ≥ bound, t.Prime ∧ (t+2).Prime := by
+  let offset : Fin 2 → ℕ := fun i => 2*i.val
+  have locally : ∀ p : ℕ, p.Prime → ∃ t : ℕ, ∀ i, ¬p ∣ t + offset i := by
+    intro p hp
+    by_cases he : p=2
+    · subst p
+      exact ⟨1,by intro i; fin_cases i <;> decide⟩
+    · have htwo : ¬p ∣ 2 := fun h => he ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h)
+      refine ⟨2,?_⟩
+      intro i
+      fin_cases i
+      · exact htwo
+      · exact fun h => (hp.dvd_mul.mp (show p ∣ 2*2 from h)).elim htwo htwo
+  obtain ⟨t,ht,h⟩ := monic_shifts primeValues offset locally bound
+  exact ⟨t,ht,by simpa [offset] using h 0,by simpa [offset] using h 1⟩
+
+#print axioms monic_shifts
+#print axioms twin_primes_of_prime_values
+
+/-- On a rough value with more than one prime base, the exact power of each
+prime leaves a distinct large prime in the same value. -/
+theorem distinct_companion {g p y : ℕ} (hg : 0 < g) (hp : p.Prime) (hpg : p ∣ g)
+    (hn : ¬IsPrimePow g) (rough : ∀ q, q.Prime → q ∣ g → y < q) :
+    ∃ q, q.Prime ∧ q ≠ p ∧ y < q ∧ q * p^(g.factorization p) ∣ g ∧
+      y * p^(g.factorization p) < g := by
+  have ex : ∃ q, q.Prime ∧ q ∣ g ∧ q ≠ p := by
+    by_contra! h
+    exact hn (isPrimePow_iff_unique_prime_dvd.mpr
+      ⟨p,⟨hp,hpg⟩,fun q hq => h q hq.1 hq.2⟩)
+  obtain ⟨q,hq,hd,hne⟩ := ex
+  have hc := (Nat.coprime_primes hq hp).mpr hne
+  have hpow : p^(g.factorization p) ∣ g :=
+    (hp.pow_dvd_iff_le_factorization hg.ne').mpr le_rfl
+  have hx := (hc.pow_right (g.factorization p)).mul_dvd_of_dvd_of_dvd hd hpow
+  exact ⟨q,hq,hne,rough q hq hd,hx,
+    lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right (rough q hq hd) (pow_pos hp.pos _))
+      (Nat.le_of_dvd hg hx)⟩
+
+#print axioms distinct_companion
 end Erdos396Schinzel
