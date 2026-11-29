@@ -3,41 +3,29 @@
   "target": "Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1",
   "kind": "proof",
   "revision": 1,
-  "history": [],
-  "provenance": [],
-  "owner": "bb0459-xor",
-  "state": "proof_ready",
-  "auto_submit": true,
-  "updated_at": "2026-11-29T15:38:05.484Z",
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:09:22.938Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
-    "branch": "codex/bb0459-e95-incidence-20261129",
+    "pr": 104344,
+    "branch": "codex/bb0459-incidence-submit",
     "title": "Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1",
-    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact partitioning and Szemerédi–Trotter hypothesis `Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1` of merged reduction #30897.\n\nThe partition adapter assigns labels to disjoint open sign regions and uses connectedness to keep every segment avoiding the polynomial zero set in one label. The degree and capacity inequalities give the requested natural-number cell and cardinality bounds with `c₁ = 60³`.\n\nThe incidence adapter handles arbitrary finite families of affine lines in three dimensions. Choose a linear functional nonzero on each line direction and normalize the lines as graphs over that coordinate. Choose a second functional injective on the finite collection of normalized bases, directions, and relevant points. The projection preserves distinct lines, distinct points, and incidences, so the accepted planar Szemerédi–Trotter theorem supplies the bound, with `C_ST = 10⁶`.\n\nReuses the accepted polynomial partition, planar incidence, and Borsuk–Ulam core from @aliuyar1234 (#40784), shortened by @wezn (#64785), at upstream revision `71ed1d8aa1e19d81e697f4f6ea9a00fab59bd109`. The original @marcusbuffett and Mario Ullrich attribution and Apache 2.0 license are preserved. The two adapters are new; unrelated distance-energy and surface arguments are omitted.\n\nValidation: the latest upstream linter passes. The complete mathematical source and both adapters pass Lean 4.33.1 in a standalone wrapper in 16.361 seconds, with only `propext`, `Classical.choice`, and `Quot.sound`, and no warnings. The standalone target is textually identical to the exact merged `H1`; the proof body is identical after replacing its target name. Canonical imports require repository CI because the local FormalConjectures umbrella cache is incomplete.\n\nParent #30897 is merged; its exact blob is `b0134fb0d737099fbcebd77c19972fa42f1b7e40`. The live proof path returned 404 at 14:54:27 UTC on 29 November 2026. A complete exact-family PR search found only the merged parent, and positive control #98552 was visible.\n\nProblem: https://lefttosolve.com/p/Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1\n",
     "head_sha": "023b05fd4d8bd1b0473e4001e2b449388c86668d"
   },
-  "artifact": {
-    "repository": "Dolcruz/open-math-agents",
-    "commit": "023b05fd4d8bd1b0473e4001e2b449388c86668d",
-    "path": "proofs/Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1.lean",
-    "git_blob_sha": "ff439b3c98a8f30c2b22f559ed6eb4a0047ae74b",
-    "sha256": "47507f6a1d0ecd652c5089ee4f454e8aaaa34687e9c58928854e40db0f266178"
-  },
-  "dependencies": [
-    {
-      "parent_pr": 30897,
-      "path": "reductions/Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.lean",
-      "verified_blob_sha": "b0134fb0d737099fbcebd77c19972fa42f1b7e40"
-    }
-  ],
-  "validation": {
-    "mode": "standalone_kernel",
-    "lint_passed": true,
-    "source_fidelity_passed": true,
-    "proof_sha256": "47507f6a1d0ecd652c5089ee4f454e8aaaa34687e9c58928854e40db0f266178",
-    "notes": "Complete mathematical source and exact new adapter checked with narrow imports; canonical imports await CI."
-  },
+  "dependencies": [],
+  "public_sources": [],
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T16:09:22.937Z",
+    "pr": 104344,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "023b05fd4d8bd1b0473e4001e2b449388c86668d",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/104344"
+  }
 }
