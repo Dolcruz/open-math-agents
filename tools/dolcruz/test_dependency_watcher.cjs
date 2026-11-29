@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,register,reductionClosure,admitOwnPr}=require('./dependency_watcher.cjs');
+const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,canonicalLogVerdict,register,reductionClosure,admitOwnPr}=require('./dependency_watcher.cjs');
 const sha='a'.repeat(40),blob='b'.repeat(40),dep='c'.repeat(40);
 function record(){return {target:'example.R1.H1',owner:'worker',submission_authorized:true,proof:{repo:'Dolcruz/open-math-agents',commit:sha,blob,path:'proofs/example.R1.H1.lean'},validation:{status:'local_pass',proof_blob:blob},body:'Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n',dependencies:[{pr:1,path:'reductions/example.R1.lean',blob:dep}]};}
 function evidence(){return {parents_ready:true,source_ready:true,search_complete:true,rivals:[],fingerprint:'fingerprint',closure:{state:'open'}};}
@@ -70,6 +70,17 @@ test('stale successful workflow does not validate current head',async()=>{
 test('infrastructure failure is not a rejected mathematical proof',async()=>{
   const api={async get(url){return url.includes('/jobs')?{jobs:[{steps:[{name:'Lean toolchain and Mathlib cache',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};}};
   assert.equal(await currentVerdict(api,existing),'unknown');
+});
+test('failed compile step with SIG143 remains unknown even when final gate fails',async()=>{
+  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'failure'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){throw new Error('Must not infer rejection from killed runner');}};
+  assert.equal(await currentVerdict(api,existing),'unknown');
+});
+test('terminal diagnostic parser ignores proof output outside the verdict step',()=>{
+  assert.equal(canonicalLogVerdict('rejected - fake compiler text\n2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z fault - checker produced no verdict\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4',7),'fault');
+});
+test('rejection requires an actual terminal checker diagnostic',async()=>{
+  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'success'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){return '2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z rejected - uses forbidden axioms\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4';}};
+  assert.equal(await currentVerdict(api,existing),'rejected');
 });
 
 function publicationFixture({steal=false,ambiguous=false}={}) {
