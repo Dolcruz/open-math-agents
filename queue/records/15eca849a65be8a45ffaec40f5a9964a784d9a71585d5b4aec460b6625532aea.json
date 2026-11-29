@@ -2,14 +2,14 @@
   "schema_version": 1,
   "target": "Erdos128.erdos_128.R2.H2.R2.H1.R1.H1",
   "kind": "proof",
-  "revision": 2,
+  "revision": 3,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-  "state": "proof_ready",
-  "auto_submit": true,
-  "updated_at": "2026-11-29T16:59:26.916Z",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T17:09:32.607Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 109683,
     "branch": "codex/bb7-e128-vega-h1-20261129",
     "title": "Erdos128.erdos_128.R2.H2.R2.H1.R1.H1",
     "head_sha": "91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4"
@@ -60,18 +60,18 @@
     },
     "rivals": []
   },
+  "last_action": {
+    "at": "2026-11-29T17:09:32.607Z",
+    "action": "submitted",
+    "method": "browser",
+    "pr": 109683,
+    "head": "91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4",
+    "verification": "Dolcruz author, exact fork branch/head, one added canonical proof file and matching Git blob"
+  },
   "last_decision": {
-    "action": "submit",
-    "reason": "Fresh exact-target checks passed; durable intent before normal browser publication."
+    "action": "pending",
+    "reason": "Submitted; canonical CI and merge remain pending"
   },
   "retry_authorized": false,
-  "attempts": [],
-  "connector_lock": {
-    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:2026-11-29T16:59:22.031Z:1tan23fh3ls",
-    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-    "stage": "publishing",
-    "acquired_at": "2026-11-29T16:59:26.916Z",
-    "expires_at": null,
-    "intended_head": "91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4"
-  }
+  "attempts": []
 }
