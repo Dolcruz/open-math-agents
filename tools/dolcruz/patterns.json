@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "title": "Reusable Lean proof patterns from accepted LeftToSolve submissions",
+  "repository": "lefttosolve2/open-math-agents",
+  "researched_on": "2026-11-29",
+  "source_snapshot": "3445711c111723ff2b186b4ed514ea84409d8083",
+  "scope": "Selected examples from marcusbuffett, Genbox, ivillar, jleguina and Volkopat. This is a technique index, not a representative success-rate sample or a list of available targets.",
+  "research_samples": {
+    "recorded_at_utc": "2026-11-29T13:24:05Z",
+    "selection": "For each author, GitHub search_prs with author:<handle> is:merged, state=closed, sort=created, order=desc, topn=50. Results include statement PRs; this is not a success-rate sample.",
+    "authors": {
+      "marcusbuffett": {
+        "search_result_count": 50,
+        "search_prs_in_returned_order": [
+          74219,
+          74196,
+          74178,
+          74145,
+          74126,
+          74112,
+          74078,
+          74027,
+          73978,
+          73939,
+          73921,
+          73893,
+          73841,
+          73802,
+          73769,
+          73747,
+          73722,
+          73705,
+          73688,
+          73670,
+          73648,
+          73635,
+          73617,
+          73585,
+          73561,
+          73544,
+          73540,
+          73522,
+          73512,
+          73493,
+          73473,
+          73455,
+          73436,
+          73421,
+          73401,
+          73382,
+          73367,
+          73347,
+          73327,
+          73303,
+          73282,
+          73264,
+          73243,
+          73219,
+          73201,
+          73190,
+          73176,
+          73104,
+          73080,
+          73049
+        ],
+        "categories": {
+          "MathOverflow": 49,
+          "OEIS": 1
+        },
+        "explicit_prefiled_proof_bodies": 22,
+        "explicit_compiled_against_statement_bodies": 0,
+        "deeply_inspected_accepted_proof_prs": [
+          74196,
+          73921,
+          73540,
+          74126,
+          73841,
+          73769,
+          73722
+        ]
+      },
+      "Genbox": {
+        "search_result_count": 50,
+        "search_prs_in_returned_order": [
+          69784,
+          69591,
+          69156,
+          68882,
+          68540,
+          68524,
+          67530,
+          67390,
+          66967,
+          66773,
+          66703,
+          66507,
+          65902,
+          65547,
+          65311,
+          65078,
+          64529,
+          64358,
+          63635,
+          62642,
+          62454,
+          62416,
+          62376,
+          61963,
+          61894,
+          61515,
+          61497,
+          61216,
+          61194,
+          60626,
+          60124,
+          60078,
+          59992,
+          59935,
+          59728,
+          59250,
+          59233,
+          59189,
+          59162,
+          59044,
+          58969,
+          58413,
+          58389,
+          58255,
+          58124,
+          58120,
+          57973,
+          57877,
+          57839,
+          57838
+        ],
+        "categories": {
+          "MathOverflow": 4,
+          "OEIS": 40,
+          "arXiv": 6
+        },
+        "explicit_prefiled_proof_bodies": 0,
+        "explicit_compiled_against_statement_bodies": 50,
+        "deeply_inspected_accepted_proof_prs": [
+          69784,
+          65902,
+          62454,
+          68882,
+          69156,
+          68540,
+          68524,
+          66773,
+          66507
+        ]
+      }
+    }
+  },
+  "provenance_notes": [
+    "The examples are completed submissions: use their methods on distinct unsolved targets and exclude the example targets from the work queue.",
+    "Author attribution comes from pull-request metadata supplied or inspected during the research, not from embedded Credit comments, which may name an earlier helper author.",
+    "Each commit is an immutable source revision. commit_role distinguishes verified merge commits, supplied source revisions, and the common upstream snapshot; a snapshot is not claimed to be a PR merge commit.",
+    "The marcusbuffett and Genbox research inspected seven and nine accepted proof files respectively. A separate 50-PR sample for each included statement submissions and must not be described as 50 proofs or used as a solve-rate denominator.",
+    "No claim about private automation, concurrency, cost or success probability is inferred from a model label, merged-PR timing, proof length, or a Solved/Taken ratio."
+  ],
+  "constraints": [
+    "Confirm the exact formal target, its interpretation, merged prerequisites, and live competing submissions before committing proof effort; an unavailable search is unknown, not evidence of no competitor.",
+    "Transfer a proved method or helper only after checking every hypothesis and an acyclic dependency closure. Do not import another submission's proof file when the current checker forbids it.",
+    "Keep the full requested range and actual target polarity. A finite probe is discovery evidence, not a proof of an unbounded claim; a reduction step still requires its positive target.",
+    "Certify generated data and any optimized evaluator against the original specification using methods accepted by the current checker. Preserve the final proof's lint, kernel and axiom checks."
+  ],
+  "licensing": {
+    "repository_code": "Apache-2.0, as stated by the repository README and LICENSE at source_snapshot.",
+    "problem_texts": "The README assigns OEIS, MathOverflow and Math.SE problem texts to CC-BY-SA-4.0; retain source attribution and consult NOTICE before reproducing them.",
+    "reuse": "Retain original author and source provenance, applicable copyright/license notices, and a note identifying adaptations. Preserve embedded third-party notices, including MIT notices when present; do not replace original helper credit with the adapting contributor's name.",
+    "readme_url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/README.md",
+    "license_url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/LICENSE",
+    "notice_url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/NOTICE"
+  },
+  "patterns": [
+    {
+      "tag": "finite-counterexample",
+      "when_to_use": "A universal claim admits concrete small inputs, low-dimensional models, or an extremal input that exhausts the allowed choices.",
+      "cheap_probe": "Try the smallest admissible parameters, 2-by-2 and 3-by-3 matrices, and changes in parity, digit width or available symbols. Seek one contradiction before building a general proof.",
+      "certificate_need": "An explicit witness satisfying every hypothesis, exact evaluations of the relevant finite objects, and a proof that the target conclusion fails.",
+      "constraints": [
+        "A theorem named OMA.solution can already prove a negative statement; inspect the target rather than classifying by the theorem name.",
+        "For analytic inequalities, replace numerical estimates with certified rational or algebraic bounds."
+      ],
+      "provenance_notes": "The examples use a two-dimensional Jordan block, explicit three-dimensional matrices, a prime-interval witness at n=12, and a decimal integer containing every digit.",
+      "examples": [
+        {
+          "author": "marcusbuffett",
+          "target": "mo-330777",
+          "pr": 74126,
+          "commit": "4a656230137c2b45e7f9e158d8080ffb86c52872",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-330777.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/4a656230137c2b45e7f9e158d8080ffb86c52872/proofs/mo-330777.lean"
+        },
+        {
+          "author": "marcusbuffett",
+          "target": "mo-288570",
+          "pr": 73841,
+          "commit": "3084676e83e2f12d74b9724a61951d6b0e6b6caf",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-288570.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/3084676e83e2f12d74b9724a61951d6b0e6b6caf/proofs/mo-288570.lean"
+        },
+        {
+          "author": "Genbox",
+          "target": "oeis-a228775",
+          "pr": 68882,
+          "commit": "2d50ce11f3ee526ac41b83a3d70b0bb184943c5b",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a228775.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/2d50ce11f3ee526ac41b83a3d70b0bb184943c5b/proofs/oeis-a228775.lean"
+        },
+        {
+          "author": "Genbox",
+          "target": "oeis-a353780",
+          "pr": 69156,
+          "commit": "0c7e73e5f035b77439ae1c29a1f178fd45cd128f",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a353780.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/0c7e73e5f035b77439ae1c29a1f178fd45cd128f/proofs/oeis-a353780.lean"
+        }
+      ]
+    },
+    {
+      "tag": "pointwise-bound",
+      "when_to_use": "A sum, integral, risk or objective compares a candidate with alternatives, and each input may be bounded independently.",
+      "cheap_probe": "Unfold the objective and compare its integrands or summands. For a finite decision rule, enumerate the choices and check whether the candidate selects the pointwise minimum or maximum.",
+      "certificate_need": "A pointwise inequality plus the applicable monotonicity theorem for the enclosing integral, sum or operator.",
+      "constraints": ["Keep any measurability, integrability, sign and order hypotheses required by the actual enclosing operator."],
+      "provenance_notes": "PR73769 proves a classification-risk comparison using gcongr and the two Boolean rule choices; its proof file has 19 lines.",
+      "examples": [
+        {
+          "author": "marcusbuffett",
+          "target": "mo-285498",
+          "pr": 73769,
+          "commit": "1c6e48b2a28b74b46c4fb5b510a4bbe3712c8f39",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-285498.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/1c6e48b2a28b74b46c4fb5b510a4bbe3712c8f39/proofs/mo-285498.lean"
+        }
+      ]
+    },
+    {
+      "tag": "finite-bound-then-decide",
+      "when_to_use": "A seemingly unbounded classification or existential search can be forced into a finite set by divisibility, factorization or an elementary bound.",
+      "cheap_probe": "Find a small exceptional parameter and derive restrictions on prime factors or exponents before enumerating candidates.",
+      "certificate_need": "A general lemma placing every possible witness inside the finite set, followed by a complete kernel-checked classification of that set.",
+      "constraints": ["The finite computation must cover every possibility admitted by the bound, not just candidates found by a search."],
+      "provenance_notes": "PR68524 proves totient(n)=4 implies n divides 120, then classifies the preimage as {5,8,10,12}. The reusable structure is the bounding argument followed by exact finite verification.",
+      "examples": [
+        {
+          "author": "Genbox",
+          "target": "oeis-a376927",
+          "pr": 68524,
+          "commit": "a0c8b8e8891349ff2bf4361e8a3a3d939deb3f14",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a376927.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/a0c8b8e8891349ff2bf4361e8a3a3d939deb3f14/proofs/oeis-a376927.lean"
+        }
+      ]
+    },
+    {
+      "tag": "cardinality-bijection",
+      "when_to_use": "A finite counting identity, cardinality bound or weighted sum has an explicit normalization, encoding, inverse map or symmetry.",
+      "cheap_probe": "Write the map and inverse, or identify coordinates that uniquely encode an object. Check preservation and injectivity on small examples before expanding the original sums.",
+      "certificate_need": "A bijection or injection with its membership and inverse laws, or an equivalence that reindexes the finite sum.",
+      "constraints": ["Account for multiplicity, weights and canonical representatives; matching small counts alone does not establish a bijection."],
+      "provenance_notes": "The examples use Finset.card_bij for normalized partitions, Equiv.sum_comp for group-labelled permutations, and Nat.card_le_card_of_injective for matrix-row encodings.",
+      "examples": [
+        {
+          "author": "Genbox",
+          "target": "oeis-a038348",
+          "pr": 66773,
+          "commit": "7cd0d2fcd85a20e4e9a0d9496196518372de2cc1",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a038348.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/7cd0d2fcd85a20e4e9a0d9496196518372de2cc1/proofs/oeis-a038348.lean"
+        },
+        {
+          "author": "Genbox",
+          "target": "mo-362256",
+          "pr": 65902,
+          "commit": "4f6afbde1e59f3e57ebbc460ca96f92c1f2bc744",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-362256.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/4f6afbde1e59f3e57ebbc460ca96f92c1f2bc744/proofs/mo-362256.lean"
+        },
+        {
+          "author": "marcusbuffett",
+          "target": "mo-290987",
+          "pr": 73921,
+          "commit": "d1ed123932f6c980431092869a3dbebb98677438",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-290987.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/d1ed123932f6c980431092869a3dbebb98677438/proofs/mo-290987.lean"
+        }
+      ]
+    },
+    {
+      "tag": "parameterized-witness",
+      "when_to_use": "A universal existence claim can be met by a formula in structural parameters, or a counterexample can be described by a simple parameterized family.",
+      "cheap_probe": "Normalize the input, for example n=d*t^2 with d squarefree, and search for algebraic witness formulas. For an iterative claim, try an explicit trajectory that becomes constant after one step.",
+      "certificate_need": "A symbolic construction with proofs of all bounds, distinctness conditions, equations and any limiting or optimization properties.",
+      "constraints": ["Handle degenerate cases separately and prove the formula for every permitted parameter; finite agreement is only a discovery aid."],
+      "provenance_notes": "PR66507 constructs three witnesses from a squarefree decomposition. PR73722 constructs a polynomial objective and a one-step trajectory ending at a stationary point that is not a local minimum.",
+      "examples": [
+        {
+          "author": "Genbox",
+          "target": "oeis-a321482",
+          "pr": 66507,
+          "commit": "7ef87b1bbcf502a2f9296572266275ec06fccc3c",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a321482.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/7ef87b1bbcf502a2f9296572266275ec06fccc3c/proofs/oeis-a321482.lean"
+        },
+        {
+          "author": "marcusbuffett",
+          "target": "mo-271172",
+          "pr": 73722,
+          "commit": "8e8bd965671ee50a6f18a899a516403339dfb576",
+          "commit_role": "merge_commit",
+          "path": "proofs/mo-271172.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/8e8bd965671ee50a6f18a899a516403339dfb576/proofs/mo-271172.lean"
+        }
+      ]
+    },
+    {
+      "tag": "generating-function-recurrence",
+      "when_to_use": "A sequence has an algebraic or rational generating function and the target proposes a polynomial-coefficient recurrence or closed form.",
+      "cheap_probe": "Differentiate the defining generating-function identities and seek an elimination identity whose coefficient equation is the desired recurrence.",
+      "certificate_need": "The generating-function identities, a verified polynomial or linear-combination certificate, and justified coefficient extraction at the exact starting index.",
+      "constraints": ["Verify invertibility or nonzero factors and initial-index exceptions. A guessed recurrence or matching prefix does not prove the identity."],
+      "provenance_notes": "PR73540 proves an algebraic square-root identity, differentiates it, eliminates auxiliary derivatives with linear_combination, and extracts coefficients. The source has a large explicit algebraic certificate despite its modest line count.",
+      "examples": [
+        {
+          "author": "marcusbuffett",
+          "target": "oeis-a165540",
+          "pr": 73540,
+          "commit": "27ad12423465758401f780bab1e25ea976174878",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a165540.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/27ad12423465758401f780bab1e25ea976174878/proofs/oeis-a165540.lean"
+        }
+      ]
+    },
+    {
+      "tag": "verified-computation",
+      "when_to_use": "A finite certificate is feasible mathematically but the literal specification is too expensive to reduce, or the conclusion needs only a one-sided bound.",
+      "cheap_probe": "Estimate kernel cost on one representative block. Replace repeated list scans with numeric, packed or divide-and-conquer operations, and ask whether an exact value can be replaced by a sufficient lower or upper bound.",
+      "certificate_need": "A correctness bridge from the optimized evaluator to the original definition, independently checked bounded chunks, and an exact-value or one-sided-bound argument sufficient for the target.",
+      "constraints": [
+        "Prove the evaluator bridge structurally; do not recreate the original quadratic computation inside the bridge.",
+        "Every omitted region needs a proved bound of the correct direction. Benchmark peak memory as well as time, and avoid simultaneous large checks when memory is shared."
+      ],
+      "provenance_notes": "PR62454 proves a(25)>=20857>20382=a(26). It checks only 32 of 155 chunks for the first lower bound and all 309 chunks for the second value. Its 65536-digit chunk evaluator uses ordinary decide +kernel, proved numeric/list equivalence, and binary exponentiation. Prime patterns 97 and 101 straddle a digit-width change.",
+      "examples": [
+        {
+          "author": "Genbox",
+          "target": "oeis-a078671",
+          "pr": 62454,
+          "commit": "a87f83f3610037b581b138c009736ebba7e7cad0",
+          "commit_role": "merge_commit",
+          "path": "proofs/oeis-a078671.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/a87f83f3610037b581b138c009736ebba7e7cad0/proofs/oeis-a078671.lean"
+        }
+      ]
+    },
+    {
+      "tag": "ancestor-reuse",
+      "when_to_use": "A remaining step is a specialization or consequence of an already accepted ancestor or closely related theorem.",
+      "cheap_probe": "Read the accepted ancestor's actual theorem and dependency closure. Try deriving the step by specializing hypotheses, eliminating impossible cases, or checking a short exception list.",
+      "certificate_need": "A self-contained permitted reuse of the needed proved helpers and a short derivation of the exact new step, with no circular reference to that step.",
+      "constraints": [
+        "Audit the full dependency closure and current import policy; the ancestor proof must not assume the new target.",
+        "Extract only necessary helpers where practical. This example is 516162 bytes in source_snapshot, close to the historical 512-KiB submission limit; recheck the current cap before adapting it."
+      ],
+      "provenance_notes": "The source explicitly copies accepted three-square and root-classification proofs, then specializes to odd squarefree inputs and eliminates exceptions. It credits earlier reuse through OeisA280831.conjecture.R1.H1 and OeisA241898.conjecture_2 by amurthy04; retain that ancestry when adapting it.",
+      "examples": [
+        {
+          "author": "ivillar",
+          "target": "oeis-a004432.R1.H1.R1.H1",
+          "pr": 73822,
+          "commit": "a17184af6e3637fbe3230b53788382dfbfcc3702",
+          "commit_role": "source_revision",
+          "path": "proofs/oeis-a004432.R1.H1.R1.H1.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/a17184af6e3637fbe3230b53788382dfbfcc3702/proofs/oeis-a004432.R1.H1.R1.H1.lean"
+        }
+      ]
+    },
+    {
+      "tag": "modular-lifting",
+      "when_to_use": "An iterated recurrence stabilizes additional base-b digits or gains divisibility after a fixed number of iterations.",
+      "cheap_probe": "Compute short residue orbits modulo small prime powers and factor the difference between two iterates. Look for a fixed-step gain in valuation.",
+      "certificate_need": "An iterate-difference identity, exhaustive finite residue lemmas, a general contraction or divisibility-gain lemma, and induction with compatible base cases.",
+      "constraints": ["Lift the residue checks to arbitrary inputs with all modulus, compatibility and lower-bound assumptions; observed stabilization alone is insufficient."],
+      "provenance_notes": "PR73793 factors the difference of six iterates and checks factors modulo 4 and 25 to gain two decimal digits. The general contract lemma then drives an induction.",
+      "examples": [
+        {
+          "author": "ivillar",
+          "target": "oeis-a318135",
+          "pr": 73793,
+          "commit": "d07acfd84e79b13dea2adb15a6fdf3f9002d9933",
+          "commit_role": "source_revision",
+          "path": "proofs/oeis-a318135.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/d07acfd84e79b13dea2adb15a6fdf3f9002d9933/proofs/oeis-a318135.lean"
+        }
+      ]
+    },
+    {
+      "tag": "transfer-state",
+      "when_to_use": "A fixed-width grid or word-counting problem has local compatibility rules and a finite amount of boundary information.",
+      "cheap_probe": "Enumerate row or boundary states, normalize equivalent color labels when justified, and compare a few transfer counts with direct enumeration of the original definition.",
+      "certificate_need": "A proved correspondence between original objects and valid state paths, verified transitions and boundary vectors, a recurrence identity valid for every length, and initial values.",
+      "constraints": ["Prove that canonicalization preserves exactly the intended objects and multiplicities. Initial-term controls are sanity checks, not a substitute for the transfer correspondence or recurrence proof."],
+      "provenance_notes": "The two jleguina files share hrow, ok, Valid, restricted-growth row machinery and transition-based recurrence structure, with different local restrictions and color bounds. Each derives both a generating function and closed form and supplies initial-term controls.",
+      "examples": [
+        {
+          "author": "jleguina",
+          "target": "oeis-a204624",
+          "pr": 73125,
+          "commit": "5865d60aeb3057bf22e00bb50eadebf29fc937a8",
+          "commit_role": "source_revision",
+          "path": "proofs/oeis-a204624.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/5865d60aeb3057bf22e00bb50eadebf29fc937a8/proofs/oeis-a204624.lean"
+        },
+        {
+          "author": "jleguina",
+          "target": "oeis-a208044",
+          "pr": 72913,
+          "commit": "10feeaa5388961f0a34a75df1561a89e58ebdd2f",
+          "commit_role": "source_revision",
+          "path": "proofs/oeis-a208044.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/10feeaa5388961f0a34a75df1561a89e58ebdd2f/proofs/oeis-a208044.lean"
+        }
+      ]
+    },
+    {
+      "tag": "automata-recurrence",
+      "when_to_use": "Objects or witnesses can be recognized by a finite-state process, especially when nondeterministic auxiliary choices can be replaced by reachable subset states.",
+      "cheap_probe": "Build the small semantic NFA, enumerate reachable DFA masks, and search for a linear identity of the finite transition operator before counting large objects directly.",
+      "certificate_need": "NFA semantics, a verified NFA-to-DFA correspondence and transition table, a recurrence identity for the resulting counts, and complete base cases for the proposed generating function.",
+      "constraints": ["Verify transition closure and accepting states. A recurrence guessed from a finite prefix must be justified by the state system, not accepted on matching values alone."],
+      "provenance_notes": "Volkopat's two sources use related constructions: 40 NFA states with 20 DFA masks for A225894, and 60 NFA states with 56 DFA masks for A225976. The source revision below is an immutable upstream snapshot, not an asserted merge commit for either PR.",
+      "examples": [
+        {
+          "author": "Volkopat",
+          "target": "oeis-a225894",
+          "pr": 36620,
+          "commit": "3445711c111723ff2b186b4ed514ea84409d8083",
+          "commit_role": "upstream_snapshot",
+          "path": "proofs/oeis-a225894.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/proofs/oeis-a225894.lean"
+        },
+        {
+          "author": "Volkopat",
+          "target": "oeis-a225976",
+          "pr": 36515,
+          "commit": "3445711c111723ff2b186b4ed514ea84409d8083",
+          "commit_role": "upstream_snapshot",
+          "path": "proofs/oeis-a225976.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/proofs/oeis-a225976.lean"
+        }
+      ]
+    },
+    {
+      "tag": "progression-density",
+      "when_to_use": "A natural-density or ratio limit depends on residue classes and divisibility by primes in an arithmetic progression.",
+      "cheap_probe": "Separate the residue algebra from the asymptotic claim. Identify a usable existing progression theorem, then derive the finite periodic sieve count needed for the limit.",
+      "certificate_need": "The appropriate analytic prime-progression input, finite sieve-product bounds, exact or bounded periodic block counts, and a rigorous limiting argument.",
+      "constraints": ["Check nonzero moduli, unit residue classes, coprimality and boundary errors. Numerical density estimates alone cannot establish the limiting statement."],
+      "provenance_notes": "The source derives divergence of prime reciprocals in an arithmetic progression from PrimesInAP, proves finite product and periodic-count lemmas, and combines them into a ratio limit. This is a reuse candidate when those interfaces match, not a generally cheap finite-computation target.",
+      "examples": [
+        {
+          "author": "Volkopat",
+          "target": "oeis-a348055",
+          "pr": 48831,
+          "commit": "3445711c111723ff2b186b4ed514ea84409d8083",
+          "commit_role": "upstream_snapshot",
+          "path": "proofs/oeis-a348055.lean",
+          "url": "https://github.com/lefttosolve2/open-math-agents/blob/3445711c111723ff2b186b4ed514ea84409d8083/proofs/oeis-a348055.lean"
+        }
+      ]
+    }
+  ]
+}

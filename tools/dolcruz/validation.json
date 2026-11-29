@@ -1,0 +1,311 @@
+{
+  "queue_integration": {
+    "source": "tools/dolcruz/queue.py",
+    "sha256": "ac6ab5bc1078ef5769470cff7fe9eea14b7f4097cb0b1cae4c31d3169db31c2c",
+    "checked_at": "2026-11-29T13:33:09.643710+00:00",
+    "checks": [
+      {
+        "name": "concurrent_claims",
+        "passed": true,
+        "details": {
+          "winners": 1,
+          "blocked": 7
+        }
+      },
+      {
+        "name": "submitted_survives_expiry",
+        "passed": true
+      },
+      {
+        "name": "proof_ready_survives_expiry",
+        "passed": true
+      },
+      {
+        "name": "waiting_dependency_survives_expiry",
+        "passed": true
+      },
+      {
+        "name": "invalid_submitted_downgrade",
+        "passed": true,
+        "details": {
+          "downgrade_code": 2,
+          "claim_code": 2
+        }
+      },
+      {
+        "name": "explicit_rejection_reopens",
+        "passed": true
+      },
+      {
+        "name": "preflight_empty",
+        "passed": true,
+        "details": {
+          "exit_code": 0,
+          "issues": []
+        }
+      },
+      {
+        "name": "preflight_latest_rejected",
+        "passed": true,
+        "details": {
+          "exit_code": 0,
+          "issues": []
+        }
+      },
+      {
+        "name": "preflight_old_rejection",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 is pending/accepted/unknown at its current head"
+          ]
+        }
+      },
+      {
+        "name": "preflight_unknown",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 is pending/accepted/unknown at its current head"
+          ]
+        }
+      },
+      {
+        "name": "preflight_closed_merged_unknown",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 is pending/accepted/unknown at its current head"
+          ]
+        }
+      },
+      {
+        "name": "preflight_closed_explicit_unmerged",
+        "passed": true,
+        "details": {
+          "exit_code": 0,
+          "issues": []
+        }
+      },
+      {
+        "name": "preflight_unknown_state_rejected",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 is pending/accepted/unknown at its current head"
+          ]
+        }
+      },
+      {
+        "name": "preflight_placeholder_head_rejected",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 is pending/accepted/unknown at its current head"
+          ]
+        }
+      },
+      {
+        "name": "preflight_merged",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "PR 123 already merged for this exact target"
+          ]
+        }
+      },
+      {
+        "name": "preflight_malformed_record",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "malformed PR evidence record"
+          ]
+        }
+      },
+      {
+        "name": "preflight_missing_dependency",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "required reduction has not merged"
+          ]
+        }
+      },
+      {
+        "name": "preflight_existing_dependency",
+        "passed": true,
+        "details": {
+          "exit_code": 0,
+          "issues": []
+        }
+      },
+      {
+        "name": "preflight_phantom_H4_in_comment",
+        "passed": true,
+        "details": {
+          "exit_code": 2,
+          "issues": [
+            "requested hypothesis is not declared by the merged reduction"
+          ]
+        }
+      },
+      {
+        "name": "ordinary_lock_serialization",
+        "passed": true
+      },
+      {
+        "name": "timeout_kills_grandchild",
+        "passed": true,
+        "details": {
+          "timeout_exit": 124,
+          "second_exit": 0,
+          "grandchild_started": true,
+          "grandchild_completed": false
+        }
+      }
+    ],
+    "passed": true
+  },
+  "scope": "Local workflow tests only. No new mathematical theorem or end-to-end solve-rate improvement is claimed by these tests.",
+  "family_scan": {
+    "schema_version": 1,
+    "script": "tools/dolcruz/family_scan.py",
+    "script_sha256": "f629b047b78da23cdc03eadade7c3349651224cee51062254fc14e90777baca0",
+    "source_commit": "3445711c111723ff2b186b4ed514ea84409d8083",
+    "full_scan": {
+      "script_sha256_at_run": "100dac361721fb44ad3895ba5a69fd0996db0fade3f174bfe64f2f0d178a0676",
+      "statistics": {
+        "proof_files_indexed": 22911,
+        "reduction_files_read": 9259,
+        "reduction_bytes_read": 211363936,
+        "hypotheses_declared_in_read_files": 21767,
+        "reduction_hypothesis_count_distribution": {
+          "2": 6784,
+          "3": 1701,
+          "4": 774
+        },
+        "exact_proof_targets_excluded": 8381,
+        "unproved_targets_in_snapshot": 13386,
+        "targets_with_related_proofs": 7115,
+        "results_returned": 5,
+        "proof_evidence_objects_read": 6,
+        "proof_evidence_bytes_read": 139337,
+        "proof_evidence_sources_skipped": 15
+      },
+      "timing_seconds": {
+        "resolve_ref": 0.0026,
+        "tree_index": 0.1241,
+        "reduction_scan": 3.7921,
+        "rank": 0.0163,
+        "proof_evidence": 0.0309,
+        "total": 3.966
+      },
+      "warnings": []
+    },
+    "final_adjustment": {
+      "description": "After the full scan, bounded canonical H and R identifiers to H1..H4 and R1..R99; targeted bounds checks passed. No additional full scan was run.",
+      "checks": [
+        "H1 and H4 included; H5 and H10 omitted",
+        "R99.H4 accepted; R100.H4 and R1.H5 rejected"
+      ]
+    },
+    "parser_and_behavior_checks": {
+      "result": "passed",
+      "cases": [
+        "Nested comments and strings cannot add fake H definitions",
+        "Two- and three-hypothesis reductions emit exactly five actual targets before exclusion",
+        "Exact proof files excluded",
+        "Ancestor, same-reduction sibling and alternative-reduction sibling relations correct",
+        "Malformed comments and duplicate public H declarations raise ValueError",
+        "Private H helper definitions ignored; real A146126 public H1/H2 found at source lines3364/3368",
+        "Old commit scan unchanged after new proof committed in temporary test repository",
+        "Per-proof and total proof-body read budgets respected; zero budget disables proof-body reads",
+        "Proof/disproof polarity and attribution mentions do not confuse Lean @identifiers with credits"
+      ]
+    },
+    "ivillar_family": {
+      "family": "oeis-a004432",
+      "reduction_files_read": 4,
+      "reduction_bytes_read": 31616,
+      "actual_hypotheses": 14,
+      "exact_proof_targets_excluded": 13,
+      "remaining_lead": "oeis-a004432.R1.H1",
+      "nearest_proved_ancestor": "oeis-a004432",
+      "total_seconds": 0.1465,
+      "proof_evidence_bytes_read": 0
+    },
+    "eligibility_checked": false,
+    "top5_structural_leads": [
+      {
+        "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H2",
+        "nearest_proved_ancestor": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3",
+        "ancestor_blob_sha": "345036459b9b2b52ce54a5b3f37f07e7b794038e",
+        "related_proof_ids": [
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H4",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H1",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R3.H2"
+        ],
+        "proved_sibling_count": 8
+      },
+      {
+        "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2",
+        "nearest_proved_ancestor": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2",
+        "ancestor_blob_sha": "d00b0c42d34ac71eca79f04cbcac4e2f8c4bbd15",
+        "related_proof_ids": [
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1"
+        ],
+        "proved_sibling_count": 3
+      },
+      {
+        "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H4",
+        "nearest_proved_ancestor": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4",
+        "ancestor_blob_sha": "0bba31ea8d4b964c5926adedb019807ce937b280",
+        "related_proof_ids": [
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H1",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H3",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2"
+        ],
+        "proved_sibling_count": 3
+      },
+      {
+        "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3.R1.H4",
+        "nearest_proved_ancestor": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3",
+        "ancestor_blob_sha": "e66637c98023f24e5c1b639817fe098cbb83c4d0",
+        "related_proof_ids": [
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3.R1.H2",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3.R1.H1",
+          "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3.R1.H3"
+        ],
+        "proved_sibling_count": 3
+      },
+      {
+        "target": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+        "nearest_proved_ancestor": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+        "ancestor_blob_sha": "a7a3a5bbd7944af312e491e7fd4e859390a113cc",
+        "related_proof_ids": [
+          "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+          "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
+          "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+          "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4"
+        ],
+        "proved_sibling_count": 3
+      }
+    ]
+  }
+}
