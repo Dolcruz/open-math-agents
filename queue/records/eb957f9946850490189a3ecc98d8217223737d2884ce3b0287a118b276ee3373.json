@@ -2,11 +2,25 @@
   "schema_version": 1,
   "target": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
   "kind": "proof",
-  "revision": 1,
-  "owner": "worker-8c187e8d6be4",
+  "revision": 2,
+  "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "submitted",
-  "updated_at": "2026-11-29T14:53:39.143Z",
   "auto_submit": false,
+  "updated_at": "2026-11-29T15:38:05.761Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 97401,
+    "branch": "codex/astra-erdos89-h1-20261129",
+    "title": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
+    "head_sha": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
+    "path": "proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean",
+    "git_blob_sha": "b37aae2877baf226f10ce6188671d8ec3534c041",
+    "sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c"
+  },
   "dependencies": [
     {
       "parent_pr": 5997,
@@ -15,37 +29,19 @@
       "verified_sha256": "45b1e160456bfadf8b30e599f321e37693b93ad430e7efd7d6591f17875901a9"
     }
   ],
-  "artifact": {
-    "repository": "Dolcruz/open-math-agents",
-    "commit": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
-    "path": "proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean",
-    "git_blob_sha": "b37aae2877baf226f10ce6188671d8ec3534c041",
-    "sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c"
-  },
-  "submission": {
-    "repository": "lefttosolve2/open-math-agents",
-    "pr": 97401,
-    "branch": "codex/astra-erdos89-h1-20261129",
-    "title": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
-    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/d7f656d08a909eb2e946daa2edf4adf12b7ccb4d/proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
-    "head_sha": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/97401"
-  },
-  "history": [],
-  "provenance": [
-    {
-      "url": "https://github.com/Dolcruz/open-math-agents/blob/d7f656d08a909eb2e946daa2edf4adf12b7ccb4d/proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean"
-    }
-  ],
   "validation": {
-    "mode": "reviewed_ci_required",
-    "proof_sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c",
     "lint_passed": true,
     "source_fidelity_passed": true,
-    "standard_axioms_only": false
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c",
+    "proof_git_blob_sha": "b37aae2877baf226f10ce6188671d8ec3534c041"
   },
+  "public_sources": [
+    "https://github.com/Dolcruz/open-math-agents/blob/d7f656d08a909eb2e946daa2edf4adf12b7ccb4d/proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean"
+  ],
   "last_check": {
-    "checked_at": "2026-11-29T14:53:37.644Z",
+    "checked_at": "2026-11-29T15:37:50.357Z",
     "verdict": "unknown",
     "rivals": [],
     "existing": {
