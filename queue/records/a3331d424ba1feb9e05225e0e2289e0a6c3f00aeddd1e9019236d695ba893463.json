@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R4.H2.R1",
+  "kind": "reduction",
+  "revision": 1,
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:10:18.172Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 101861,
+    "branch": "gemini/w6-1052-r2h1-r1",
+    "title": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R4.H2.R1",
+    "head_sha": "ab7d07688c960b04f88a617d7c7a3d2aea818c2f"
+  },
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T16:10:18.172Z",
+    "pr": 101861,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "ab7d07688c960b04f88a617d7c7a3d2aea818c2f",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/101861"
+  }
+}
