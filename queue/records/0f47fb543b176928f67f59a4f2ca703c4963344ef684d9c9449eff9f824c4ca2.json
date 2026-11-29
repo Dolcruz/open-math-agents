@@ -2,17 +2,17 @@
   "schema_version": 1,
   "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:d2b51d919e6673593227f635f719b9ef11d11ff7e85b2b3d18a732221de0bcce",
   "state": "waiting_dependency",
   "auto_submit": true,
-  "updated_at": "2026-11-29T15:37:51.964Z",
+  "updated_at": "2026-11-29T16:11:03.232Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
     "branch": "gemini/staged/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.H1-4d8687fe64",
     "title": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.H1",
-    "head_sha": null
+    "head_sha": "cd659df70edd893458cdd0c997127aa4a279c426"
   },
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
@@ -37,5 +37,29 @@
     "proof_sha256": "5913058148da38696c775ba326e006cda2a99b9b02de24321bac5f7ea359c2a9",
     "proof_git_blob_sha": "4d8687fe64bf5725f6ce6fd0746f104ec3315693"
   },
-  "public_sources": []
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T16:10:58.271Z",
+    "main_sha": "79a3106aed4bdff3c050c00891323acf38d60154",
+    "parent_issue": "Parent 102143 must be merged and reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.lean must retain checked blob bc01329b2fa768ec3df2ce3f7fdae344c444149b",
+    "dependencies": [
+      {
+        "pr": 102143,
+        "path": "reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.lean",
+        "merged": false,
+        "blob": null,
+        "merge_commit": "ff62bf7ccf148e8b46aadb5d83676cff34b3ecb4"
+      }
+    ],
+    "release_after_prs": [],
+    "release_ready": true,
+    "rivals": [],
+    "existing": null
+  },
+  "last_decision": {
+    "action": "waiting_dependency",
+    "reason": "Parent 102143 must be merged and reductions/Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H2.R2.lean must retain checked blob bc01329b2fa768ec3df2ce3f7fdae344c444149b"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }
