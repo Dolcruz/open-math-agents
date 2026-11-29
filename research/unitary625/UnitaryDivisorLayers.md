@@ -79,6 +79,30 @@ Therefore \(\tau(b)\le2(h+1)+(h/k)^{k/(k-1)}\). All of these estimates are indep
 
 Suppose \(m_{j+1}=m_j u_j\) for \(0\le j<N\), where each \(u_j\) is odd, and \(m_N\mid a\) with odd quotient. The number of indices with \(m_j\ge3\), \(m_j+1\) composite and \(u_j\ge2\) is at most \(h\). The quotients \((2^{m_{j+1}}+1)/(2^{m_j}+1)\) telescope, and their product divides \(2^a+1\). Assign these integer factors to separate groups in the source partition. Each indicated factor has positive odd remainder, while the product of all the odd remainders divides \(c\). This argument also applies to arbitrary geometric quotients whose **product** divides \(2^a+1\). Individual divisibility alone would not provide simultaneous charges. Both statements are formalized in [UnitaryLayerBudget.lean](UnitaryLayerBudget.lean).
 
+## The power of three in the binary exponent
+
+For every unitary perfect number \(n\),
+\[
+       n\ne87360\quad\Longrightarrow\quad v_3(v_2(n))\le h.
+\]
+At \(87360=2^6\cdot3\cdot5\cdot7\cdot13\), the left side of the inequality is 1 and \(h=0\). The unitary divisor sum is \(65\cdot4\cdot6\cdot8\cdot14=2\cdot87360\).
+
+To prove the bound, let \(m\ge3\), \(x=2^m\) and \(C=(x^3+1)/(x+1)=x^2-x+1\). Every source of this form consumes at least one odd prime factor of the repeated core. Otherwise its group would have Euler product \(x^2/C=(1+1/x)/(1+1/x^3)<1+1/x\), so all primes in the group would exceed \(x\). Every prime dividing \(C\) belongs to the group. Since \(1<C<x^2\), its least prime factor exceeds \(x\), forcing \(C\) itself to be prime.
+
+Put \(R_t=1+2^t(x-1)\). We have \(R_m=C\) and \(R_{t+1}+1=2R_t\). For \(1\le t<m\), the integer \(R_t\) is odd, lies strictly between 1 and \(x^2\), and every prime factor belongs to the group once \(R_{t+1}\) does. Descending induction forces every \(R_1,\ldots,R_m\) to be prime.
+
+This is impossible for every \(m\ge3\). For \(3\le m\le9\), respective composite witnesses are \(R_1,R_3,R_1,R_2,R_1,R_1,R_1\), with values \(15,121,63,253,255,511,1023\). For \(m\ge10\) with \(10\nmid m\), the order of 2 modulo 11 is ten. Since \(x-1\not\equiv0\pmod{11}\), some \(1\le t\le10\) gives \(11\mid R_t\), and \(R_t>11\). For \(10\mid m\), write \(m=5k\), \(k\ge2\), and take \(t=2k-1\). Modulo \(2^k+1\) we have \(x\equiv-1\) and \(2^{t+1}\equiv1\). Thus \(2^k+1\) is a proper divisor of \(R_t\).
+
+Now write \(a=B3^e\). If \(B\ge3\), the \(e\) successive cubic quotients beginning at \(B\) each consume one unit. If \(B=1\) and \(e\ge1\), the initial factor \(2^3+1=9\) itself consumes a unit because a product of distinct simple odd primes is squarefree. The remaining \(e-1\) cubic quotients begin at 3.
+
+For \(B=2\), \(e\ge2\), the initial binary factor \(2^{18}+1=5\cdot13\cdot37\cdot109\) consumes at least two units. One comes from \(109\). Without an odd remainder, its successors force 5 and 11 into its group, and both supply 3. A second comes from \(5\cdot37\). Without an odd remainder, the path \(37\to19\to5\) would supply another 5 in addition to the one in the original source. These contradictions use disjoint sources. The remaining \(e-2\) cubic quotients begin at 18.
+
+The only possible exception has \(a=6\) and \(h=0\). Its binary factor \(65\) forces 5 and 13 and then 3 and 7, all simple. Their Euler factors already give \(128/65\), exactly the full product allowed by the unitary divisor identity. Any additional odd prime would increase that product. Hence \(n=87360\). The complete argument, including this classification, is in [UnitaryCubicLayers.lean](UnitaryCubicLayers.lean).
+
+## Missing predecessors in longer geometric quotients
+
+For an even \(m\ge4\), suppose \(m+3\) and \(2^{m+2}-3\) are composite. Then every integral geometric quotient \((2^{mu}+1)/(2^m+1)\) with odd \(u\ge3\) consumes a unit. For the first possible Mersenne endpoint \(M=2^{m+1}-1\), a parent \(p\) would have \(p+1\) an even multiple of \(M\). Since \(2M-1\) is composite, \(p+1\ge4M\). This improves the path bound at \(M\) to \(2(M+1)/(2M-1)\). With \(x=2^m\), this is \(4x/(4x-3)\). All other possible Mersenne exponents exceed \(m+3\); their combined path bound is at most \(32x/(32x-3)\). The product of these bounds is strictly below \((1+1/x)/(1+1/x^u)\) for \(x\ge16\). This excludes a zero odd remainder. In particular, every \(m\equiv6\pmod{30}\) works: \(3\mid m+3\) and \(11\mid 2^{m+2}-3\), both properly. The [Lean source](UnitaryPredecessorGap.lean) proves the forest inequality and its progression consequence for every multiplier.
+
 ## A bound independent of the prime
 
 Suppose \(s\ge1\). For the divisor \(d=q^{j+1}\), the sign is negative and \(m=Bq^j\). Whenever \(m+1\) is composite, its Mersenne number is composite too, so this divisor costs one unit. For any odd prime \(q\) take \(L=Bq+1\). For \(j=1+t\varphi(L)\), \(t\ge1\), Euler's theorem gives \(L\mid Bq^j+1\), and the latter is strictly larger than \(L\). The \(h+1\) indices with \(1\le t\le h+1\) give
