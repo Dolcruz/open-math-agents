@@ -51,3 +51,13 @@ The patch has 23 focused passing tests, including real-source declarations and t
 The existing shared queue on `Dolcruz/open-math-agents:codex/lts-queue` remains canonical. The new three-proof intake uses immutable artifacts, exact source heads and parent hashes. Reconciliation must preserve newer records and active reservations, use Git-ref compare-and-swap, and register only missing exact targets. Existing verified records must not be overwritten with an older intake.
 
 Pending children remain subject to actual parent merge, exact prerequisite content, fresh target closure and competing-PR checks. Existing release gates protecting earlier own direct proofs must remain in force. The existing automation and sole canonical-queue reconciler are reused; this work does not create a competing watcher.
+
+## Verified execution result
+
+The three exact E470 records were admitted through the normal compare-and-swap writer in [queue commit 905eea6c](https://github.com/Dolcruz/open-math-agents/commit/905eea6c2d5e70ec796add6581f9b3f5da483776). A second agent fetched the index and all three immutable records and verified their PRs, heads, full proof hashes, dependency hashes, validation scope and disabled duplicate-publication flags. The index then contained 118 targets.
+
+The existing hourly tracker was updated with both immutable intake pointers and read back exactly, preserving its code pin, previous intakes, publication-order gates and schedule. This is scheduled polling; no GitHub event subscription is claimed. The source-polarity scanner patch is tested and archived on this branch for integration, and the active shared scanner was not overwritten.
+
+PR48520's state correction is now saved and independently read back from [queue commit 69ccb336](https://github.com/Dolcruz/open-math-agents/commit/69ccb3362a294823e2a8a905b65f3638644231db). Both its index entry and detailed record say `superseded`. An interrupted status write was checked before one bounded retry; no proof was republished or retried. The original source remains preserved through the immutable collision intake.
+
+All three E470 PRs remained open with no canonical workflow run yet at the final check. Acceptance, merge and earned points are still unverified. The machine-readable `evidence/20261129-d37/final-status.json` records this distinction.

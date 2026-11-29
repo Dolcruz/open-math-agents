@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-11-29T16:24:54.290Z",
+  "submissions": [
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H2",
+      "branch": "oma/d37-e470-h2-20261129",
+      "head": "4ed15c9e9b727b08490fe700dbc76da94d335369",
+      "blob": "71500f8487857d7fdd22e7f0603dee4374e1db9b",
+      "pr": 105540,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/105540",
+      "state": "open",
+      "canonical_check": "not_started_at_last_read",
+      "earned_points_verified": false
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H3",
+      "branch": "oma/d37-e470-h3-20261129",
+      "head": "bc92b44a077682c8116a4c73707438250ff18548",
+      "blob": "4b1ac0ee2caa21eddd1bbff67bd2d79f6010d221",
+      "pr": 105672,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/105672",
+      "state": "open",
+      "canonical_check": "not_started_at_last_read",
+      "earned_points_verified": false
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H4",
+      "branch": "oma/d37-e470-h4-20261129",
+      "head": "9ff15e3838e0defefe5a1ee6f0cf828d79ef7aa2",
+      "blob": "52b65f9f90c3da7fe9adb1b25caefa76353173d3",
+      "pr": 105669,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/105669",
+      "state": "open",
+      "canonical_check": "not_started_at_last_read",
+      "earned_points_verified": false
+    }
+  ],
+  "proof_queue": {
+    "repository": "Dolcruz/open-math-agents",
+    "branch": "codex/lts-queue",
+    "admission_commit": "905eea6c2d5e70ec796add6581f9b3f5da483776",
+    "independently_verified": true,
+    "record_count_at_admission": 118,
+    "index_path": "queue/index.json",
+    "publication_authorized": false,
+    "retry_authorized": false,
+    "validation_mode": "reviewed_ci_required"
+  },
+  "superseded_reduction": {
+    "pr": 48520,
+    "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
+    "verified_queue_commit": "69ccb3362a294823e2a8a905b65f3638644231db",
+    "index_state": "superseded",
+    "record_state": "superseded",
+    "canonical_verdict": "rejected",
+    "reason": "Existing reduction filename after rival44898 merged; all direct slots occupied.",
+    "source_commit": "7ed06df1a816633189a45eecb6f1130543e55412",
+    "source_blob": "0b996f71d8aafd155b04be75522ae22b055f7f01",
+    "submission_or_retry_actions": 0
+  },
+  "watcher": {
+    "existing_recurring_task_updated": true,
+    "schedule_changed": false,
+    "intake_pointer_verified": true,
+    "preserved_driver_commit": "ba3c36b989971a9a3feea149708dadb37c9131fc",
+    "preserved_driver_sha256": "fd2c1b58a772af5bd5c802f2a46d122bb1d717fed094cb49f1e427f271ababaa",
+    "immediate_event_subscription": false,
+    "polling_cadence": "hourly",
+    "source_polarity_patch_status": "tested_and_archived; active shared scanner not overwritten"
+  }
+}
