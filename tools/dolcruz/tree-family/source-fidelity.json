@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-29",
+  "target": "oeis-a179831",
+  "status": "Complete proof candidate preserved; generic T2 and full production Lean compilation unconfirmed when workspace became unavailable.",
+  "borrowed_core": {
+    "author": "DanielZagaynov",
+    "pr": 86804,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/86804",
+    "head": "d7e44733b7b79bf8870dd5ebf72f10fe1b0f98fc",
+    "blob": "6b30e93314c5e339eb282a1b9a97b587796de289",
+    "status_at_review": "open, unmerged",
+    "license": "Apache-2.0 inherited from open-math-agents",
+    "scope": "Word representation, tree transforms and bridges, T1 baseline. Seed56 T2 shape, bit lemma, and A179831 adaptation are original."
+  },
+  "source_fidelity": {
+    "urls": [
+      "https://oeis.org/A179831",
+      "https://oeis.org/A179830",
+      "https://oeis.org/A179763",
+      "https://oeis.org/A179757",
+      "https://oeis.org/A179756",
+      "https://oeis.org/A122237"
+    ],
+    "row_seed": 56,
+    "row_offset": 1,
+    "row_width": "2*r+4",
+    "flattened_position": "(r+2)^2-8",
+    "prior_row_total": "r^2+3*r-4",
+    "position_within_row": "r (one-based from left)",
+    "bit_index": "r+4 (zero-based from least significant end)",
+    "entry": "testBit(rowStep^[4*n] 56)(4*n+5), n>=1",
+    "conjecture": "entry164=false; exactly119 zero values among entry1..entry164; every n>164 has entry n=true.",
+    "title_discrepancy": "A179831's title says fourth central column of A122242, but its explicit formula and data use A179830/A179757. Follow the explicit formula, cross references and all published values.",
+    "A179756_formula_typo": "Displayed %F nests A179756 in A122237, but definition and Scheme specify iterating A122237 on the preceding term from initial value8.",
+    "original_attachment": "A080069 attachment could not be retrieved (HTTP403). Stack semantics are inherited from the published formal sibling, independently replayed and checked against all available listed values."
+  },
+  "numerical_validation": {
+    "runtime": "Pure JavaScript V8 functions after workspace outage; no filesystem or compiler required",
+    "checks": [
+      {
+        "target": "A179771",
+        "stack_tree_rows": 724,
+        "published_bits": 102,
+        "all_passed": true,
+        "prefix_length": 166,
+        "zeros": 107,
+        "last_zero": 166,
+        "base": {
+          "iterate_from_anchor": 670,
+          "absolute_step": 671,
+          "index": 168,
+          "x_sum": 329,
+          "p_sum": 327
+        }
+      },
+      {
+        "target": "A179831",
+        "stack_tree_rows": 725,
+        "published_bits": 102,
+        "all_passed": true,
+        "prefix_length": 164,
+        "zeros": 119,
+        "last_zero": 164,
+        "base": {
+          "iterate_from_anchor": 660,
+          "absolute_step": 660,
+          "index": 165,
+          "x_sum": 323,
+          "p_sum": 322
+        }
+      }
+    ],
+    "additional_checks": [
+      {
+        "sequence": "A179757",
+        "published_rows": 21,
+        "passed": true
+      },
+      {
+        "sequence": "A179830",
+        "published_bits": 102,
+        "passed": true
+      }
+    ],
+    "prefix164": "00001001100010110001100010001000100000011000000110000011000010000000000100000010011100000101100000001100010010001001110001100100000011000001111000000100001000000000",
+    "scope": "All finite checks passed. They do not prove the infinite tail."
+  },
+  "lean_validation": {
+    "universal_core": "Root reported pinned Lean check passed for rowStep_rv/chk_spec with only propext, Classical.choice, Quot.sound.",
+    "T2_step": "Unconfirmed: tiny independent attempt did not acquire shared lock; root combined T2 attempt was interrupted by workspace unavailability.",
+    "T2_base": "Unconfirmed: Python and JavaScript exact replay pass, kernel decide equality still requires a completed check.",
+    "production": "Not yet confirmed."
+  },
+  "source_git_blobs": {
+    "A179757.seq": "97372c85cf1a5f66a6bd4e6c2774751fc2037bbd",
+    "A179756.seq": "c706644825aa6553a96a8982a7d7b4276ed5d13f",
+    "A179830.seq": "b9f4d35d2c8366c5b63fb5e022674b71ab7306cc",
+    "A179831.seq": "c621afefa872acea8f99f55ab5a8b456e08512b9",
+    "A179771.seq": "e716fc489bdface57d76a48b1c55cb8de40f5e06"
+  }
+}
