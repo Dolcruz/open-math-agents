@@ -2,11 +2,25 @@
   "schema_version": 1,
   "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
   "kind": "proof",
-  "revision": 2,
-  "owner": "worker-8c187e8d6be4",
+  "revision": 3,
+  "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "submitted",
-  "updated_at": "2026-11-29T14:56:13.945Z",
   "auto_submit": false,
+  "updated_at": "2026-11-29T15:39:37.133Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 99043,
+    "branch": "codex/astra-kaplansky-h2-20261129-main-eda58a7d",
+    "title": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
+    "head_sha": "6b08ae692f88bca2a0d7ae22cf9850dace66f339"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+    "path": "proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean",
+    "git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34",
+    "sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde"
+  },
   "dependencies": [
     {
       "parent_pr": 9836,
@@ -15,34 +29,35 @@
       "verified_sha256": "8a36a8661748922805e4e92548f53e6420eba1e2bb7209612a075270213f738d"
     }
   ],
-  "artifact": {
-    "repository": "Dolcruz/open-math-agents",
-    "commit": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
-    "path": "proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean",
-    "git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34",
-    "sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde"
-  },
-  "submission": {
-    "repository": "lefttosolve2/open-math-agents",
-    "pr": 99043,
-    "branch": "codex/astra-kaplansky-h2-20261129-main-eda58a7d",
-    "title": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
-    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
-    "head_sha": "6b08ae692f88bca2a0d7ae22cf9850dace66f339"
-  },
-  "history": [],
-  "provenance": [
-    {
-      "url": "https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean"
-    }
-  ],
   "validation": {
-    "mode": "reviewed_ci_required",
-    "proof_sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde",
     "lint_passed": true,
     "source_fidelity_passed": true,
-    "standard_axioms_only": false
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde",
+    "proof_git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34"
   },
+  "public_sources": [
+    "https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean"
+  ],
+  "last_check": {
+    "checked_at": "2026-11-29T15:39:33.791Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 99043,
+      "state": "open",
+      "merged": false,
+      "head": "77aec41f09296a2764353f68db7a427244c6400b",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/99043"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub PR and exact changed-file metadata",
     "at": "2026-11-29T14:56:13.945Z",
@@ -52,7 +67,5 @@
     "merged": false,
     "head": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/99043"
-  },
-  "retry_authorized": false,
-  "attempts": []
+  }
 }
