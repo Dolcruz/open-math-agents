@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "opg-partitioning-planar-digraphs.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:bdf879c4f21be3147a291fe4bb9d0e997aeb7f645e93b18bccf210b858751dba",
-  "state": "submitted",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:28:11.087Z",
+  "updated_at": "2026-11-29T15:45:47.835Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 98812,
@@ -16,6 +16,22 @@
   },
   "dependencies": [],
   "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:45:44.789Z",
+    "main_sha": "b329d033c7926978c4f7667435a60e553fa12022",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 98812,
+      "state": "open",
+      "merged": false,
+      "head": "384cf626a92fb94ca002030c3d3fa952e58ea0e2",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/98812"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
