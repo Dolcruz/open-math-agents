@@ -1,0 +1,26 @@
+{
+ "id": "wp-gillies-conjecture-on-the-distribution-of-prime-divisors-of-mersenne-numbers",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:02:42Z",
+ "history": [
+  [
+   "2026-11-29T19:02:42Z",
+   "held, waiting for parent PR #93259"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 93259,
+  "path": "statements/wp-gillies-conjecture-on-the-distribution-of-prime-divisors-of-mersenne-numbers.lean",
+  "blob": "0635bc3a06cfa7f50ba00fcf3979e66ea70bb41d"
+ },
+ "proof": {
+  "path": "proofs/wp-gillies-conjecture-on-the-distribution-of-prime-divisors-of-mersenne-numbers.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-gillies-conjecture-on-the-distribution-of-prime-divisors-of-mersenne-numbers.lean",
+  "sha256": "5ed7a84f2201e711c4e5685e4f1f7321c882797ab78531d6722ff3b5eeed5021",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:02:42Z"
+}
