@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,register}=require('./dependency_watcher.cjs');
+const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,register,reductionClosure,admitOwnPr}=require('./dependency_watcher.cjs');
 const sha='a'.repeat(40),blob='b'.repeat(40),dep='c'.repeat(40);
 function record(){return {target:'example.R1.H1',owner:'worker',submission_authorized:true,proof:{repo:'Dolcruz/open-math-agents',commit:sha,blob,path:'proofs/example.R1.H1.lean'},validation:{status:'local_pass',proof_blob:blob},body:'Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n',dependencies:[{pr:1,path:'reductions/example.R1.lean',blob:dep}]};}
-function evidence(){return {parents_ready:true,source_ready:true,search_complete:true,rivals:[],fingerprint:'fingerprint'};}
+function evidence(){return {parents_ready:true,source_ready:true,search_complete:true,rivals:[],fingerprint:'fingerprint',closure:{state:'open'}};}
 test('UTF8 base64 survives durable storage',()=>assert.equal(base64text(Buffer.from('Falk, H₁ → H₂').toString('base64')),'Falk, H₁ → H₂'));
 test('portable SHA256 matches crypto for empty, Unicode and large proofs',()=>{const crypto=require('node:crypto');for(const s of ['', 'abc', 'H₁ → H₂', 'lemma x := by simp\n'.repeat(40000)])assert.equal(sha256(s),crypto.createHash('sha256').update(s).digest('hex'));});
 test('canonical record adapter preserves source and submission fields',()=>{const r=record();r.proof.sha256='d'.repeat(64);const raw=internalToCanonical(r),back=canonicalToInternal(raw,'test');assert.equal(back.target,r.target);assert.equal(back.proof.blob,r.proof.blob);assert.equal(back.submission_authorized,true);assert.equal(raw.schema_version,1);});
@@ -17,6 +17,7 @@ test('only own fork artifacts may publish',()=>{const r=record();r.proof.repo='s
 test('unmerged parent blocks',()=>assert.equal(decide(record(),{...evidence(),parents_ready:false}).action,'waiting_dependency'));
 test('changed dependency blob blocks',()=>assert.equal(decide(record(),{...evidence(),parents_ready:false,parent_issue:'changed'}).action,'waiting_dependency'));
 test('unknown rival search blocks',()=>assert.equal(decide(record(),{...evidence(),search_complete:false}).action,'blocked'));
+test('tracking a coordinator-held proof preserves its waiting state',()=>{const r={...record(),submission_authorized:false,state:'waiting_competitor'};assert.equal(decide(r,evidence()).state,'waiting_competitor');});
 test('pending competitor blocks',()=>assert.equal(decide(record(),{...evidence(),rivals:[{number:2}]}).action,'waiting_competitor'));
 test('missing or changed artifact blocks',()=>assert.equal(decide(record(),{...evidence(),source_ready:false}).action,'blocked'));
 test('exact existing main proof supersedes',()=>assert.equal(decide(record(),{...evidence(),proof_on_main:true}).action,'superseded'));
@@ -79,6 +80,8 @@ function publicationFixture({steal=false,ambiguous=false}={}) {
     if(path.startsWith('reductions/'))return {sha:dep,content:Buffer.from('def H1 : Prop := True').toString('base64')};
     return {sha:blob,content:Buffer.from('theorem OMA.solution := by trivial').toString('base64')};
   },async get(url){
+    if(url.endsWith('/git/trees/'+sha))return {truncated:false,tree:[{type:'tree',path:'reductions',sha:dep}]};
+    if(url.endsWith('/git/trees/'+dep))return {truncated:false,tree:[]};
     if(url.includes('/pulls/1'))return {merged:true,merge_commit_sha:sha};
     if(url.includes('/search/issues'))return {items:[],total_count:0,incomplete_results:false};
     if(url.includes('/pulls?'))return [];
@@ -111,4 +114,22 @@ test('replace and explicit handoff cannot erase an ambiguous publication',async(
     return {structuredContent:{content:JSON.stringify(data)}};
   },async mcp__codex_apps__github_fetch_file({path:p}){const value=p==='queue/index.json'?{records:[{target:r.target,path}]}:raw;return {structuredContent:{sha,encoding:'base64',content:Buffer.from(JSON.stringify(value)).toString('base64')}};}};
   await assert.rejects(register(tools,[{...r,owner:'replacement',handoff_from:'worker'}],{replace:true}),/reconciliation/);
+});
+test('absence of an exact proof does not make a completed R4 eligible',async()=>{
+  const api={async commit(){return {tree:{sha}};},async get(url){if(url.endsWith(sha))return {truncated:false,tree:[{type:'tree',path:'reductions',sha:dep}]};return {truncated:false,tree:[{type:'blob',path:'target.R4.lean',sha:blob}]};},async file(repo,path){if(path.startsWith('reductions'))return {sha:blob,content:Buffer.from('def H1 : Prop := True\ndef H2 : Prop := True').toString('base64')};return {sha};}};
+  const closure=await reductionClosure(api,'target',sha);assert.equal(closure.state,'solved');assert.equal(closure.reduction,'reductions/target.R4.lean');
+  assert.equal(decide(record(),{...evidence(),closure}).action,'superseded');
+});
+test('truncated reduction index cannot establish availability',async()=>{
+  const api={async commit(){return {tree:{sha}};},async get(){return {truncated:true,tree:[]};}};
+  await assert.rejects(reductionClosure(api,'target',sha),/unknown/);
+});
+test('new own PR event registers exact target without enabling publication',async()=>{
+  const data={records:{}},store={async update(fn){fn(data);return {data};}};
+  const api={async get(url){return url.includes('/files')?[{filename:'proofs/example.R1.H1.lean'}]:{number:42,user:{login:'Dolcruz'},state:'open',merged:false,head:{sha,ref:'proof-branch'},html_url:'https://github.com/lefttosolve2/open-math-agents/pull/42'};}};
+  const result=await admitOwnPr(api,store,42);assert.equal(result.action,'registered');assert.equal(data.records['example.R1.H1'].existing_pr,42);assert.equal(data.records['example.R1.H1'].submission_authorized,false);
+});
+test('foreign parent event never registers a foreign PR as ours',async()=>{
+  const api={async get(){return {user:{login:'other'}};}},store={async update(){throw new Error('Must not write');}};
+  assert.equal((await admitOwnPr(api,store,42)).action,'external_parent_only');
 });
