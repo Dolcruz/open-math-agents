@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "core_module": "OMAAlgebraA179831Core",
+  "core_source_sha256": "6bd3074421040d5e2c4314ddacaca875fed8ed77e00967e06434e7bb1627708f",
+  "imported_full_check_sha256": "461bfceb0823f37a21262d0802e54cf296c7323e4095d0a550bd28279694d58f",
+  "reassembled_body_sha256": "486fd7281190c98bf01131d07510224651334603d94d9118c81337c1f55b221a",
+  "assembly_exact": true,
+  "modules": [
+    {
+      "module": "A179831CheckpointData",
+      "imports": [
+        "OMAAlgebraA179831Core"
+      ],
+      "source_sha256": "d0d83d7b7b9687ee4be922447275cf66922c9553562dd0065c0d7faa4e4d75ba",
+      "body_sha256": "79543dceaa45efec4b4105723562c7a0521f953d1358b52e6ec66cd8a6d956ac",
+      "body_bytes": 77872
+    },
+    {
+      "module": "A179831Transitions0",
+      "imports": [
+        "A179831CheckpointData"
+      ],
+      "source_sha256": "b08141d83e67e1f819a363c7ab8dbc885875217dc473d479842ee9a34ebc1331",
+      "body_sha256": "eae098b979c86524f092be0be9e97c89f91cf1d4ffc8d1fa5c88cdf32182afac",
+      "body_bytes": 2024
+    },
+    {
+      "module": "A179831Transitions1",
+      "imports": [
+        "A179831Transitions0"
+      ],
+      "source_sha256": "a1642ea4ac3ba0505e7b3036c32eba705f381858b0aa01c08cf1cc083e1a13cf",
+      "body_sha256": "e9103c1c2369808ecd5cf7da738de9c85b7f04a57039f76036ab9e56db52b557",
+      "body_bytes": 2016
+    },
+    {
+      "module": "A179831Transitions2",
+      "imports": [
+        "A179831Transitions1"
+      ],
+      "source_sha256": "6ce9ad588c2b95f0a60968962c56ac5dcff5ea77f8d1edbc526c7d280e734a2f",
+      "body_sha256": "c45472912f64798045b1f34030db4f80adc12b47f66fbe691da564f2ccb00945",
+      "body_bytes": 2016
+    },
+    {
+      "module": "A179831Transitions3",
+      "imports": [
+        "A179831Transitions2"
+      ],
+      "source_sha256": "b8d61ae4df2b34028a51c7c56b36da98076a475663a98debcc43118fda3ebfb8",
+      "body_sha256": "6d2c247d1d7c9f8186e2bb9125194c46eef6ee3f5dcb388fea639af7039f5a3a",
+      "body_bytes": 1552
+    },
+    {
+      "module": "A179831Prefix0",
+      "imports": [
+        "A179831Transitions3"
+      ],
+      "source_sha256": "ca0b01775037552cc7df461803c6fc561b1087e78b27401780bda989a6b03b67",
+      "body_sha256": "6d7be8421f4b0563b8df55931b99cbce4fc3ae6f995478913470d3a02fbb8740",
+      "body_bytes": 987
+    },
+    {
+      "module": "A179831Prefix1",
+      "imports": [
+        "A179831Prefix0"
+      ],
+      "source_sha256": "efd96b02b39e5548647e20b7dcb780ea3bc0fd3d33662851811a88916b8a558d",
+      "body_sha256": "385e7012d418c346218b2fff3901bf286b35a57266cc7c14042f3356a05edd20",
+      "body_bytes": 997
+    },
+    {
+      "module": "A179831Prefix2",
+      "imports": [
+        "A179831Prefix1"
+      ],
+      "source_sha256": "85c45ff0ff04b047beb55ece584b5be481e6e9cf9baaca190b7e140501f11191",
+      "body_sha256": "4470b7d2e6493f793d6d2b51af6894fc5d4b5033df2817b51b5524862b4433f2",
+      "body_bytes": 1008
+    },
+    {
+      "module": "A179831Prefix3",
+      "imports": [
+        "A179831Prefix2"
+      ],
+      "source_sha256": "fb32de86312e3b73054087712958446d87cbaf97336399ade515c71c1f4a3771",
+      "body_sha256": "87a1cc278f31ec9dbd490b64340a5e43f6f9ddd0a60cf0599f66b3d501c07762",
+      "body_bytes": 1014
+    },
+    {
+      "module": "A179831Prefix4",
+      "imports": [
+        "A179831Prefix3"
+      ],
+      "source_sha256": "fafa962613708ae2de344a35327f608206b256a1a8215a9ddf83517a0bd86e4d",
+      "body_sha256": "804d6eb5cc823e2b80d7e43ed331462eb91a5832012055f575c1452ac89466e4",
+      "body_bytes": 177
+    },
+    {
+      "module": "A179831Final",
+      "imports": [
+        "A179831Prefix4"
+      ],
+      "source_sha256": "2731f19b7474d03f36a3ea598145e7837744bcda8d8683946f7a8dd374cab28e",
+      "body_sha256": "9a94fda6e0182533409e68c82028ba67f692fe4ab01713738b3c64422da397c5",
+      "body_bytes": 9636
+    }
+  ],
+  "validation": "All11 modules passed; final solution has only permitted3axioms. See module-check-results.json and production-validation.json.",
+  "production_note": "Local module imports are only for bounded-memory verification. Standalone source uses the same bodies in this order; canonical CI checks the exact submitted file."
+}

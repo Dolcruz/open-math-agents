@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "target": "oeis-a179831",
+  "proof_path": "staging/proofs/oeis-a179831.lean",
+  "production_sha256": "04955b1c0810b6728dba50395f382eaac178d546c7b106447b8b9d4672e77c01",
+  "production_bytes": 134627,
+  "statement_sha256": "2fe1d722e492f9f30da2dfb4614ca0f77c6bebe2c198cb6d43d506e859f30e38",
+  "checked_statement_snapshot_sha256": "e8693fdc684f8443350bf2e73808f365dd31da3f89d48d76ab2f8c41a3872fcf",
+  "public_statement_sha256": "2fe1d722e492f9f30da2dfb4614ca0f77c6bebe2c198cb6d43d506e859f30e38",
+  "statement_noncomment_tokens_identical": true,
+  "statement_noncomment_tokens_sha256": "d9655cc136a7548e74ad20267450dd6b263354fb110ea199ae537a12bba136b5",
+  "all_modules_exit_zero": true,
+  "checked_module_count": 11,
+  "maximum_module_rss_kib": 2469340,
+  "exact_reassembly_body_sha256": "486fd7281190c98bf01131d07510224651334603d94d9118c81337c1f55b221a",
+  "proof_body_unchanged_after_scope_normalization": true,
+  "local_test_only_commands_removed": [
+    "imports of local modules",
+    "#print axioms"
+  ],
+  "scope_policy": "Resource limits are scoped per declaration. Production raises limits for53 core declarations originally checked under defaults; later declarations retain the checked32000/2000000 limits. Mathematical declaration and proof bodies are unchanged.",
+  "axioms": {
+    "OMA.base_T2": [
+      "propext"
+    ],
+    "OMA.tbl56_ok": [
+      "propext",
+      "Quot.sound"
+    ],
+    "OMA.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lint": {
+    "file": "proofs/oeis-a179831.lean",
+    "type": "proof",
+    "problem": "oeis-a179831",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a179831",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a179831.main",
+    "decl": "OMA.S_oeis_a179831.main",
+    "prerequisite": "statements/oeis-a179831.lean"
+  },
+  "eligibility": "Held until actual statement PR merge and a fresh exact eligibility check; root coordinates queue/publication.",
+  "canonical_ci": "Exact single-file production execution remains for canonical CI; local verification used exact declaration bodies split into bounded-memory modules.",
+  "scoped_final_check": {
+    "passed": true,
+    "source_sha256": "69324aef1355063180f398f0af506cbea6570e6d4dff2648093a19fc9c50c9db",
+    "purpose": "Syntax/option normalization check only, unchanged proof bodies."
+  }
+}
