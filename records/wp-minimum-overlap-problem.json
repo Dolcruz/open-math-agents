@@ -1,0 +1,26 @@
+{
+ "id": "wp-minimum-overlap-problem",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:19:26Z",
+ "history": [
+  [
+   "2026-11-29T19:19:26Z",
+   "held, waiting for parent PR #90563"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 90563,
+  "path": "statements/wp-minimum-overlap-problem.lean",
+  "blob": "e7afaa9889cb7282ce68613e7a44bcbd40ef4d9a"
+ },
+ "proof": {
+  "path": "proofs/wp-minimum-overlap-problem.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-minimum-overlap-problem.lean",
+  "sha256": "4095a76be9b8ecbbf7fe9d5c1aff9922fb41ed92073d2d97c97d550c90eeb857",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:19:26Z"
+}
