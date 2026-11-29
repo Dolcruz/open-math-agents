@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f9867390e8e996d5edaabdbe4f30e01be8010606817d37e41775c89f02c2c5b2",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T16:07:07.883Z",
+  "updated_at": "2026-11-29T16:11:42.097Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 104274,
@@ -42,6 +42,22 @@
     "https://github.com/Dolcruz/open-math-agents/blob/3858272a1a65862ccd4cd18aa85b140c6e1bf4e8/proofs/Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1.lean"
   ],
   "potential_points": 4,
+  "last_check": {
+    "checked_at": "2026-11-29T16:11:38.133Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 104274,
+      "state": "open",
+      "merged": false,
+      "head": "3858272a1a65862ccd4cd18aa85b140c6e1bf4e8",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/104274"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
