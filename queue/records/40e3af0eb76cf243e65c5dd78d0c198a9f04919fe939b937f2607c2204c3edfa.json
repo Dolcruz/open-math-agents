@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R2.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:eebfdea40445ecb77d12a940f79fc34a5cf16043e27468b38a7d949e2665798e",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:36:40.061Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 107544,
+    "branch": "codex/2b816-arxiv0805-r2h1-20261129",
+    "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R2.H1",
+    "head_sha": "7c5a3208f658ac0b01ba2509039933bba60c0cf5"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "7c5a3208f658ac0b01ba2509039933bba60c0cf5",
+    "path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R2.H1.lean",
+    "git_blob_sha": "0bbc17bf005e2c654b8103f880fe3ce9b4cbcdc3",
+    "sha256": "f41fabed7c634875c74d74a6e956f03d238f1371857c912d385855b6bcca5b5a"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 22377,
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R2.lean",
+      "verified_blob_sha": "d1731088fe0fb126365932057e8456a7947d9b85"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "f41fabed7c634875c74d74a6e956f03d238f1371857c912d385855b6bcca5b5a",
+    "proof_git_blob_sha": "0bbc17bf005e2c654b8103f880fe3ce9b4cbcdc3"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/22605",
+    "https://github.com/lefttosolve2/open-math-agents/pull/22377",
+    "https://github.com/Dolcruz/open-math-agents/blob/7c5a3208f658ac0b01ba2509039933bba60c0cf5/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R2.H1.lean"
+  ],
+  "potential_points": 1,
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "verified public GitHub PR metadata",
+    "at": "2026-11-29T16:36:37.272Z",
+    "pr": 107544,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "7c5a3208f658ac0b01ba2509039933bba60c0cf5",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/107544"
+  }
+}

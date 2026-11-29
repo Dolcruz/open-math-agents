@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "target": "Erdos1186.erdos_1186.variants.prs_conjecture.R1.H1.R1.H2.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:bf3ef2fdba2b9dae1fabfd96ac675cdaf7a65acb4318bc77790cfe77e2575b6e",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:36:40.061Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 107637,
+    "branch": "codex/2b816-e1186-grid-h1-20261129",
+    "title": "Erdos1186.erdos_1186.variants.prs_conjecture.R1.H1.R1.H2.R1.H1",
+    "head_sha": "f672fa2a2710e42ea4a9165e7c775eaf18cc73c5"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "f672fa2a2710e42ea4a9165e7c775eaf18cc73c5",
+    "path": "proofs/Erdos1186.erdos_1186.variants.prs_conjecture.R1.H1.R1.H2.R1.H1.lean",
+    "git_blob_sha": "a32e84d8f0cf8b4bca8d08767329697542f7ebc3",
+    "sha256": "c01cec4c735bc7384403f8b9b535ba68173c006b511d42d46261370e43743ded"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 30265,
+      "path": "reductions/Erdos1186.erdos_1186.variants.prs_conjecture.R1.H1.R1.H2.R1.lean",
+      "verified_blob_sha": "116273d017f36dba79827adb60d8adef32e153d3"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "c01cec4c735bc7384403f8b9b535ba68173c006b511d42d46261370e43743ded",
+    "proof_git_blob_sha": "a32e84d8f0cf8b4bca8d08767329697542f7ebc3"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/35030",
+    "https://github.com/lefttosolve2/open-math-agents/pull/30265",
+    "https://github.com/Dolcruz/open-math-agents/blob/f672fa2a2710e42ea4a9165e7c775eaf18cc73c5/proofs/Erdos1186.erdos_1186.variants.prs_conjecture.R1.H1.R1.H2.R1.H1.lean"
+  ],
+  "potential_points": 1,
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "verified public GitHub PR metadata",
+    "at": "2026-11-29T16:36:37.272Z",
+    "pr": 107637,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "f672fa2a2710e42ea4a9165e7c775eaf18cc73c5",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/107637"
+  }
+}
