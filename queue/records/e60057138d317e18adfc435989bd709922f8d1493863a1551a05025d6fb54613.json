@@ -2,12 +2,18 @@
   "schema_version": 1,
   "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1",
   "kind": "proof",
+  "revision": 3,
   "owner": "sha256:e35f95d4310b699438ac139b56778e81b5c9da0cff34775018c5148ce590ead9",
   "state": "waiting_dependency",
   "auto_submit": false,
-  "release_after_prs": [
-    98574
-  ],
+  "updated_at": "2026-11-29T15:46:02.317Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/astra-erdos494-coprime-h1-20261129",
+    "title": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1",
+    "head_sha": "1b602687a1f707fdf45b10a93c83b5386896bacf"
+  },
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
     "commit": "1b602687a1f707fdf45b10a93c83b5386896bacf",
@@ -22,25 +28,31 @@
       "verified_blob_sha": "c7ad606ab67172bb7de7c5f81d19aa37bd811e59"
     }
   ],
+  "release_after_prs": [
+    98574
+  ],
   "validation": {
-    "mode": "reviewed_ci_required",
     "lint_passed": true,
     "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
     "proof_sha256": "556483dc64d1c1bbe521decabaeab354848eb746be3dff3d6bb71fd50a3cf70a",
     "proof_git_blob_sha": "d798cd40cc6d7b6e5e2976cc914d5ccc8dc73888"
-  },
-  "submission": {
-    "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
-    "branch": "codex/astra-erdos494-coprime-h1-20261129",
-    "title": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1",
-    "head_sha": "1b602687a1f707fdf45b10a93c83b5386896bacf"
   },
   "public_sources": [
     "https://github.com/lefttosolve2/open-math-agents/pull/4267",
     "https://github.com/Dolcruz/open-math-agents/blob/1b602687a1f707fdf45b10a93c83b5386896bacf/proofs/Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1.lean"
   ],
-  "revision": 2,
-  "updated_at": "2026-11-29T15:24:54.762Z",
-  "auto_submit_after_release": true
+  "last_check": {
+    "checked_at": "2026-11-29T15:46:00.290Z",
+    "rivals": [],
+    "existing": null
+  },
+  "last_decision": {
+    "action": "tracked",
+    "state": "waiting_dependency",
+    "reason": "Proof publication has not been authorized in this record"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }
