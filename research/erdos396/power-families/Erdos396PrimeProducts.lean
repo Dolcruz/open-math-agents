@@ -75,6 +75,70 @@ theorem entire_row {n c d b : ℕ} (bases : Finset ℕ) (slots : ℕ → Finset 
   exact ((cop.pow_left b).pow_right (d*b)).mul_dvd_of_dvd_of_dvd fixed
     (product_pays bases pr (fun p hp => cuts_pay (pr p hp) (slots p) (cuts p hp) (many p hp)))
 
+/-- The initial e cuts are unavailable at a prime power in a downward shift. -/
+theorem necessary_size {p n i e a v : ℕ} (hp : p.Prime) (small : 2*i<p)
+    (row : n=p^e*v+i) (ha : 0<a) (paid : p^a ∣ n.centralBinom) :
+    p^(e+a) ≤ 2*n := by
+  have count := (hp.pow_dvd_iff_le_factorization n.centralBinom_ne_zero).mp paid
+  rw [Nat.centralBinom_eq_two_mul_choose,two_mul,
+      Nat.factorization_choose hp (show n≤n+n by omega) (Nat.lt_succ_self _)] at count
+  have sub : (Ico 1 (Nat.log p (n+n)+1)).filter
+       (fun j => p^j ≤ n%p^j+(n+n-n)%p^j) ⊆ Ico (e+1) (Nat.log p (n+n)+1) := by
+    intro j hj
+    obtain ⟨hj,hc⟩ := mem_filter.mp hj
+    obtain ⟨hlo,hhi⟩ := mem_Ico.mp hj
+    apply mem_Ico.mpr
+    refine ⟨?_,hhi⟩
+    by_contra! h
+    have hjp : p ≤ p^j := by
+      simpa using Nat.pow_le_pow_right hp.pos hlo
+    have hd : p^j ∣ p^e*v := dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega)) _
+    have hm : n%p^j=i := by
+      rw [row,Nat.add_mod,Nat.mod_eq_zero_of_dvd hd,zero_add,Nat.mod_mod,
+        Nat.mod_eq_of_lt (by omega)]
+    simp only [Nat.add_sub_cancel_left,hm] at hc
+    omega
+  have hb := count.trans (card_le_card sub)
+  simp only [Nat.card_Ico] at hb
+  have hlog : e+a ≤ Nat.log p (n+n) := by omega
+  have hn : n+n ≠ 0 := by
+    intro hz
+    simp [hz] at hlog
+    omega
+  simpa only [two_mul] using (Nat.pow_le_of_le_log hn hlog)
+
+theorem support_bound {n i b c : ℕ} (bases : Finset ℕ) (exp : ℕ → ℕ) (hb : 0<b)
+    (hp : ∀ p ∈ bases, p.Prime ∧ 2*i<p ∧ 0<exp p)
+    (row : n=c*(∏ p ∈ bases, p^exp p)+i)
+    (paid : (n-i)^b ∣ n.centralBinom) :
+    (n-i)^(b+1) ≤ c^(b+1)*(2*n)^bases.card := by
+  have split : n-i=c*(∏ p ∈ bases, p^exp p) := by omega
+  have bound (p : ℕ) (h : p ∈ bases) : (p^exp p)^(b+1) ≤ 2*n := by
+    obtain ⟨pr,small,pos⟩ := hp p h
+    have dv : p^exp p ∣ n-i := by
+      rw [split]
+      exact dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem (fun q => q^exp q) h) c
+    have cut : p^(exp p*b) ∣ n.centralBinom := by
+      rw [pow_mul]
+      exact (pow_dvd_pow_of_dvd dv b).trans paid
+    obtain ⟨w,hw⟩ := dv
+    have hn : n=p^exp p*w+i := by omega
+    have hbound := necessary_size pr small hn (Nat.mul_pos pos hb) cut
+    simpa only [← pow_mul,Nat.mul_add,Nat.mul_one,Nat.add_comm (exp p*b)] using hbound
+  rw [split,mul_pow,← Finset.prod_pow]
+  apply Nat.mul_le_mul_left
+  simpa using Finset.prod_le_prod (s := bases) (g := fun _ => 2*n)
+    (fun p _ => Nat.zero_le ((p^exp p)^(b+1))) bound
+
+theorem minimal_three_prime_example :
+    let N := ((349*443*467 : ℕ)^2)
+    N^2 ∣ N.centralBinom := by
+  let N := ((349*443*467 : ℕ)^2)
+  let fs : List (ℕ × ℕ) := [(349,4),(443,4),(467,4)]
+  change N^2 ∣ N.centralBinom
+  rw [show N^2=value fs by decide +kernel]
+  exact dvd_of_checked N fs (by norm_num [fs,primes]) (by decide +kernel)
+
 def x : ℕ := 51435 * 37 * 53 * 67 * 71
 def n : ℕ := x^2
 
@@ -141,4 +205,7 @@ theorem four_large_bases :
 #print axioms four_large_bases
 #print axioms second_cuts
 #print axioms near_pair_values
+#print axioms necessary_size
+#print axioms support_bound
+#print axioms minimal_three_prime_example
 end Erdos396PrimeProducts
