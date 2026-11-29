@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H2.R2",
   "kind": "reduction",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T16:10:05.267Z",
+  "updated_at": "2026-11-29T16:12:39.691Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 102007,
@@ -16,6 +16,22 @@
   },
   "dependencies": [],
   "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T16:12:35.748Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 102007,
+      "state": "open",
+      "merged": false,
+      "head": "fdc2d65c71a88e66eb4ee0b0df761829ace325a4",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/102007"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
