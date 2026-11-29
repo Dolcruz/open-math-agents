@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "target": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:01:19.344Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 103435,
+    "branch": "codex/bb0459-e946-squarefree-20261129",
+    "title": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
+    "head_sha": "086bee0a98b8230895c5a228b50929c369e9163a"
+  },
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T16:01:19.343Z",
+    "pr": 103435,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "086bee0a98b8230895c5a228b50929c369e9163a",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/103435"
+  }
+}
