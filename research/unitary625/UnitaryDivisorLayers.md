@@ -82,7 +82,7 @@ For \(k=5\), the five primes \(3,5,17,257,65537\) have multiplicative groups of 
 \[
    32\mid s,\qquad q\equiv1\pmod{4294967295},\qquad q\ge94489280491 .
 \]
-The possibility that \(q\) equals one of the five is excluded by another of the five: use 5 for \(q=3\) and 3 for the others. To check the last bound, the integers \(1+t(2^{32}-1)\) for \(1\le t\le21\) have proper factors in \(\{2,7,11,13,31,37,43,83,5113,62549\}\).
+The possibility that \(q\) equals one of the five is excluded by another of the five: use 5 for \(q=3\) and 3 for the others. To check the last bound, the integers \(1+t(2^{32}-1)\) for \(1\le t\le21\) have proper factors in \(\{2,7,11,13,31,37,43,83,5113,62549\}\). The single allowed residue class accounts for a proportion \(2^{-31}\) of all primes, by the prime number theorem in arithmetic progressions.
 
 There is also a density consequence. For fixed \(h\), let \(S_E\) consist of primes that can occur in a binary exponent to multiplicity greater than \(E\) for some unitary perfect number with \(\Omega(c)\le h\). Then
 \[
@@ -91,4 +91,8 @@ There is also a density consequence. For fixed \(h\), let \(S_E\) consist of pri
 \]
 Choose one prime divisor \(p_i\) of each \(F_i\), \(0\le i<k\). The Fermat numbers are pairwise coprime. In the cyclic unit group modulo \(p_i\), the proportion of elements of odd order is \(2^{-v_2(p_i-1)}\le2^{-(i+1)}\). The exceptional \(q=p_i\) contribute finitely many primes for fixed \(k\). For \(E=(h+1)D_k\), the Chinese remainder theorem and the prime number theorem in fixed arithmetic progressions bound the upper relative density by \(2^{-k(k+1)/2}\). Taking \(k\) arbitrarily large gives the claim. This conclusion concerns the proportion of possible prime bases; finiteness of the unitary perfect numbers remains open.
 
-The [rational inequalities](UnitaryDivisorLayers.lean) and the [progression counting and numerical lower bound](UnitaryFermatSieve.lean) have separate Lean proofs. The group construction, application to unitary perfect numbers, and density argument are given on paper above.
+In fact the possible prime bases have **convergent reciprocal sum** if the multiplicity grows with the base. Fix \(h\) and \(\varepsilon>0\). Consider primes \(q\) for which some unitary perfect number with \(\Omega(c)\le h\) has \(v_q(a)>(\log q)^\varepsilon\). Their sum of \(1/q\) is finite.
+
+For \(x\le q<2x\), choose the largest \(k\) with \((h+1)D_k<(\log x)^\varepsilon\); it exists for sufficiently large \(x\). The preceding proof restricts the primes to at most \(\varphi(M)2^{-k(k+1)/2}\) reduced classes modulo \(M=\prod_{i<k}p_i\). Here \(M\le\prod_{i<k}F_i=2^{2^k}-1\le(\log x)^{2\varepsilon}<x\), so the exceptional primes \(p_i\) lie below \(x\). The Brun–Titchmarsh inequality bounds the count in all these classes together by \(O_\varepsilon(x\,2^{-k(k+1)/2}/\log x)\). For fixed \(h,\varepsilon\) we have \(k=\log\log\log x/\log 2+O_{h,\varepsilon}(1)\). At \(x=2^t\), the contribution to the reciprocal sum is therefore \(O_{h,\varepsilon}(t^{-1}\exp(-c_0(\log\log t)^2))\) for an absolute \(c_0>0\). Summability follows by substituting \(y=\log t\) in the integral test. [Montgomery and Vaughan, *The large sieve*](https://doi.org/10.1112/S0025579300004708)
+
+The [rational inequalities](UnitaryDivisorLayers.lean) and the [progression count, subgroup restriction, and numerical lower bound](UnitaryFermatSieve.lean) have separate Lean proofs. The group construction, application to unitary perfect numbers, and density and summability arguments are given on paper above.
