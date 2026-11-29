@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
   "kind": "proof",
-  "revision": 0,
+  "revision": 1,
   "owner": "worker-8c187e8d6be4",
   "state": "proof_ready",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "updated_at": "2026-11-29T14:45:49.084Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -17,7 +17,7 @@
   ],
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
-    "commit": "835b972cf723b7a3a928de915bf36629020e8d4c",
+    "commit": "c3c1e44e66f74eec3c7765ddcdc8841459fff457",
     "path": "proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean",
     "git_blob_sha": "66aed742aff12ef8db60fcbd14ab5f837f51b7f5",
     "sha256": "718025d8885bfbd778cfaa62f876969f0cba6766a4d6142da58b5f565127caf1"
@@ -25,15 +25,15 @@
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
-    "branch": "codex/astra-erdos100-h1-20261129",
+    "branch": "codex/astra-erdos100-h1-20261129-main-eda58a7d",
     "title": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
-    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos100.erdos_100.variants.guth_katz.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/835b972cf723b7a3a928de915bf36629020e8d4c/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
-    "head_sha": "835b972cf723b7a3a928de915bf36629020e8d4c"
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos100.erdos_100.variants.guth_katz.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/c3c1e44e66f74eec3c7765ddcdc8841459fff457/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "c3c1e44e66f74eec3c7765ddcdc8841459fff457"
   },
   "history": [],
   "provenance": [
     {
-      "url": "https://github.com/Dolcruz/open-math-agents/blob/835b972cf723b7a3a928de915bf36629020e8d4c/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean"
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/c3c1e44e66f74eec3c7765ddcdc8841459fff457/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean"
     }
   ],
   "validation": {
