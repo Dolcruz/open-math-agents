@@ -2,11 +2,18 @@
   "schema_version": 1,
   "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:023270914f11b6841a28d609e4084cd22dc8282279f2fc839223e3e746d7a75b",
-  "state": "submitted",
-  "updated_at": "2026-11-29T15:08:27.886Z",
+  "state": "kernel_accepted",
   "auto_submit": false,
+  "updated_at": "2026-11-29T15:18:32.256Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 98574,
+    "branch": "codex/astra-erdos494-h2-20261129",
+    "title": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
+    "head_sha": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335"
+  },
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
     "commit": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335",
@@ -22,21 +29,35 @@
     }
   ],
   "validation": {
-    "mode": "reviewed_ci_required",
     "lint_passed": true,
     "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "canonical_kernel",
     "proof_sha256": "1315d03977d8b447092fe10d6efaa2cbcb076896ea24dc1248fc86f252d3f439",
     "proof_git_blob_sha": "dd4b271e40c855e290187863c128a269ac1c459c"
-  },
-  "submission": {
-    "repository": "lefttosolve2/open-math-agents",
-    "pr": 98574,
-    "branch": "codex/astra-erdos494-h2-20261129",
-    "title": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
-    "head_sha": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335"
   },
   "public_sources": [
     "https://github.com/lefttosolve2/open-math-agents/pull/4267",
     "https://github.com/lefttosolve2/open-math-agents/pull/98574"
-  ]
+  ],
+  "last_check": {
+    "checked_at": "2026-11-29T15:18:32.256Z",
+    "verdict": "accepted",
+    "workflow_run": 46275247547,
+    "job": 141384914450,
+    "checked_head": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335",
+    "existing": {
+      "number": 98574,
+      "state": "open",
+      "merged": false,
+      "head": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/98574"
+    }
+  },
+  "last_decision": {
+    "action": "accepted",
+    "reason": "Current-head canonical compile, axiom audit and final acceptance gate passed; merge and credit pending"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }
