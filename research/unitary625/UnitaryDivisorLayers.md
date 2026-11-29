@@ -87,6 +87,8 @@ For every unitary perfect number \(n\),
 \]
 At \(87360=2^6\cdot3\cdot5\cdot7\cdot13\), the left side of the inequality is 1 and \(h=0\). The unitary divisor sum is \(65\cdot4\cdot6\cdot8\cdot14=2\cdot87360\).
 
+An earlier competition proof by drdedge derives the same forced prime chain and excludes it for \(m\ge28\), giving \(v_3(a)\le h+4\). The argument below handles every \(m\ge3\) and accounts for the small initial sources, identifying the unique exceptional number. [drdedge, formal proof of the earlier ternary bound](https://github.com/lefttosolve2/open-math-agents/blob/3b18bad765339008102c06f8a7a18ac6f8b0dcf2/reductions/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.lean)
+
 To prove the bound, let \(m\ge3\), \(x=2^m\) and \(C=(x^3+1)/(x+1)=x^2-x+1\). Every source of this form consumes at least one odd prime factor of the repeated core. Otherwise its group would have Euler product \(x^2/C=(1+1/x)/(1+1/x^3)<1+1/x\), so all primes in the group would exceed \(x\). Every prime dividing \(C\) belongs to the group. Since \(1<C<x^2\), its least prime factor exceeds \(x\), forcing \(C\) itself to be prime.
 
 Put \(R_t=1+2^t(x-1)\). We have \(R_m=C\) and \(R_{t+1}+1=2R_t\). For \(1\le t<m\), the integer \(R_t\) is odd, lies strictly between 1 and \(x^2\), and every prime factor belongs to the group once \(R_{t+1}\) does. Descending induction forces every \(R_1,\ldots,R_m\) to be prime.

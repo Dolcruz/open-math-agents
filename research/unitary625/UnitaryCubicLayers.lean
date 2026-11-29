@@ -1,6 +1,9 @@
 import UnitaryLayerBudget
 
-/-! An uncharged cubic block would force an entire chain of explicit primes. -/
+/-! An uncharged cubic block would force an entire chain of explicit primes.
+The earlier competition proof by drdedge (commit 3b18bad76533, LeafArithmetic)
+derives this chain and excludes it for m ≥ 28. Here all m ≥ 3 are excluded
+and the remaining initial factors identify the sole exceptional unitary perfect number. -/
 
 namespace UnitaryCubicLayers
 
