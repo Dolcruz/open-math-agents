@@ -1,0 +1,12 @@
+{
+  "exponent": 5,
+  "n": 6,
+  "witness": 118,
+  "prediction_degree": 3,
+  "quotient": 2941697,
+  "denominator": 7777,
+  "numerator": 22877577569,
+  "predicted_minimum": 216,
+  "lean_sha256": "5753154142b7275d9f1302504d7a64fb874bf9c4a36e0a794568e8c3537cedf4",
+  "validation": "generated; requires Lean kernel check"
+}
