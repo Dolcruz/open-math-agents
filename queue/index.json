@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:28:11.086Z",
+  "generated_at": "2026-11-29T15:28:26.229Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -541,9 +541,10 @@
     {
       "target": "TuzaConjecture.tuza_conjecture.R2.H1",
       "path": "queue/records/b2098e47b801532bb27612415b1c23ac312f5cc68904b45094b6d5c9211306a1.json",
-      "state": "claimed",
-      "pr": null,
-      "parent_prs": []
+      "state": "submitted",
+      "pr": 98733,
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture.R2.H1",
