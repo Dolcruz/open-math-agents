@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a260481",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "closed",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T17:20:57.575Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/lts-watcher-v121-bb7-20261129",
+    "title": "oeis-a260481",
+    "head_sha": null
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "b29f43ff501a38ce7541984718763c48627b5c7e",
+    "path": "tools/dolcruz/archives/bb7-20261129/proofs/oeis-a260481.lean",
+    "git_blob_sha": "867569a3ace34f2d301a75fe69ab339d5a646f24",
+    "sha256": "c70ae6d65764f7f3395dd78c279b4e572a00f81474a6e014829efcfbe717344c"
+  },
+  "dependencies": [],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "c70ae6d65764f7f3395dd78c279b4e572a00f81474a6e014829efcfbe717344c",
+    "proof_git_blob_sha": "867569a3ace34f2d301a75fe69ab339d5a646f24"
+  },
+  "public_sources": [
+    "https://github.com/Dolcruz/open-math-agents/blob/b29f43ff501a38ce7541984718763c48627b5c7e/tools/dolcruz/archives/bb7-20261129/README.md",
+    "https://github.com/lefttosolve2/open-math-agents/pull/36544",
+    "https://github.com/lefttosolve2/open-math-agents/pull/52738"
+  ],
+  "last_action": {
+    "at": "2026-11-29T17:20:45.581Z",
+    "action": "archived",
+    "reason": "Open-conjecture draft withdrawn after external prior-art review. Smyth (1980) Lemma4 gives the degree theorem; the discriminant assertion follows as a corollary. Draft, attribution, validation limits and reporting blocker retained in archive. No upstream proof PR or solved-elsewhere report submitted."
+  },
+  "last_decision": {
+    "action": "closed",
+    "reason": "Automatic publication disabled; preserve draft and prior-art rationale"
+  }
+}
