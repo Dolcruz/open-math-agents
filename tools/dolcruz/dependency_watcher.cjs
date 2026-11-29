@@ -449,7 +449,9 @@ async function evidence(api,r,{trackingOnly=false}={}) {
     const file=pr.merged?await api.file(UPSTREAM,d.path,e.main_sha,true):null;
     const content=file?.content?base64text(file.content):null;
     const h=r.target.match(/\.H([1-4])$/)?.[1];
-    const declares=content!==null && (!h || new RegExp('\\bdef\\s+H'+h+'\\s*:\\s*Prop\\s*:=').test(content));
+    // Proof dependencies can enforce publication order without declaring Hn.
+    const needsDeclaration=h && d.path===`reductions/${r.target.replace(/\.H[1-4]$/,'')}.lean`;
+    const declares=content!==null && (!needsDeclaration || new RegExp('\\bdef\\s+H'+h+'\\s*:\\s*Prop\\s*:=').test(content));
     const ok=pr.merged===true && file?.sha===d.blob && (!d.sha256||sha256(content)===d.sha256) && declares;
     e.dependencies.push({pr:d.pr,path:d.path,merged:pr.merged,blob:file?.sha||null,merge_commit:pr.merge_commit_sha});
     if(!ok){e.parents_ready=false;e.parent_issue=`Parent ${d.pr} must be merged and ${d.path} must retain checked blob ${d.blob}`;}
