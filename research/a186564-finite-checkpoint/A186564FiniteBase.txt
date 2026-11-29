@@ -1,0 +1,37 @@
+import Mathlib.Data.List.Range
+import Mathlib.Data.Fin.Basic
+import Mathlib.Tactic.NormNum
+
+namespace A186564Finite
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+def digit (c i : ℕ) : ℕ := c / 3 ^ i % 3
+
+def qok (s d : ℕ) : Bool :=
+  let a := s / 729
+  let b := s / 27 % 27
+  let c := s % 27
+  let a0 := digit a 0
+  let a1 := digit a 1
+  let a2 := digit a 2
+  let b0 := digit b 0
+  let b1 := digit b 1
+  let b2 := digit b 2
+  let c0 := digit c 0
+  let c1 := digit c 1
+  let c2 := digit c 2
+  let d0 := digit d 0
+  let d1 := digit d 1
+  let d2 := digit d 2
+  (a0*b0+b0*b1+c0*b2 == b0*a0+c0*a1+d0*a2) &&
+  (a0*c0+b0*c1+c0*c2 == b0*b0+c0*b1+d0*b2) &&
+  (a0*d0+b0*d1+c0*d2 == b0*c0+c0*c1+d0*c2) &&
+  (a1*b0+b1*b1+c1*b2 == b1*a0+c1*a1+d1*a2) &&
+  (a1*c0+b1*c1+c1*c2 == b1*b0+c1*b1+d1*b2) &&
+  (a1*d0+b1*d1+c1*d2 == b1*c0+c1*c1+d1*c2) &&
+  (a2*b0+b2*b1+c2*b2 == b2*a0+c2*a1+d2*a2) &&
+  (a2*c0+b2*c1+c2*c2 == b2*b0+c2*b1+d2*b2) &&
+  (a2*d0+b2*d1+c2*d2 == b2*c0+c2*c1+d2*c2)
+

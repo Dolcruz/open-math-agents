@@ -1,0 +1,14 @@
+
+def enum : ℕ → List ℕ
+  | 0 => List.range 19683
+  | k+1 => (enum k).flatMap fun s => (nextCols (s % 19683)).map fun d => 27*s+d
+
+def ValidCode : ℕ → ℕ → Prop
+  | 0, c => c < 19683
+  | k+1, c => ValidCode k (c / 27) ∧ qok ((c/27)%19683) (c%27)
+
+instance (k c : ℕ) : Decidable (ValidCode k c) := by
+  induction k generalizing c with
+  | zero => unfold ValidCode; infer_instance
+  | succ k ih => unfold ValidCode; infer_instance
+

@@ -1,0 +1,44 @@
+{
+  "status": "incomplete_not_submitted",
+  "target": "oeis-a186564",
+  "statementPR": 80521,
+  "eligibilityAsOf": "2026-11-29T16:55:00Z",
+  "claim": {
+    "owner": "/root/oeis_family_scout",
+    "expires": "2026-11-29T19:54:57.714287Z"
+  },
+  "computationalChecks": {
+    "independentLanguages": [
+      "C++",
+      "JavaScript"
+    ],
+    "quads": 721,
+    "horizontalStrips": 12122,
+    "verticalEdges": 2617,
+    "classes": 32,
+    "weightedEdges": 60,
+    "classRefinementRounds": 9,
+    "vectorRecurrenceFirstIndex": 13,
+    "verticalFrontierCounts": [
+      173,
+      401,
+      1411,
+      2617
+    ]
+  },
+  "leanChecks": {
+    "pureChunksAccepted": [
+      0,
+      1
+    ],
+    "fullPure616": "not_run_after_refactor",
+    "genericEnumTailAfterRefactor": "unverified",
+    "verticalFiniteDefs": "interrupted_write_reconstructed_unverified",
+    "subtypeLookupFullRun": "OOM_exit137",
+    "naiveEnumeration": "OOM_exit137",
+    "subtypeLookupSmoke": "interrupted_exit130",
+    "normNumRemovedSmoke": "outcome_unknown_environment_unavailable"
+  },
+  "sourceCodeNote": "C++ output path made portable at recovery; mathematical enumeration unchanged. Node regeneration reran all data independently after host loss.",
+  "nextAction": "Finish full local finite certificates and semantic row/class cardinality connection; preserve exact eligibility gate before any PR."
+}

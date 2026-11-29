@@ -1,0 +1,37 @@
+
+theorem nextCols_good (s : ℕ) : (nextCols s).Nodup ∧ ∀ d ∈ nextCols s, d < 27 := by
+  constructor
+  · exact List.Nodup.filter _ (List.nodup_dedup _)
+  · intro d hd
+    simpa [nextCols] using (List.mem_filter.mp hd).2
+
+theorem nextCols_mem (s d : ℕ) (hs : s < 19683) :
+    d ∈ nextCols s ↔ d < 27 ∧ qok s d := by
+  constructor
+  · intro hm
+    have hdata : d ∈ rawNext s ∧ d < 27 := by simpa [nextCols] using hm
+    refine ⟨hdata.2,?_⟩
+    rw [qok_next s d hs hdata.2]
+    simpa using hdata.1
+  · rintro ⟨hd,hq⟩
+    rw [qok_next s d hs hd] at hq
+    have hm : d ∈ rawNext s := by simpa using hq
+    simpa [nextCols] using And.intro hm hd
+
+theorem enum_mem (k c : ℕ) : c ∈ enum k ↔ ValidCode k c := by
+  induction k generalizing c with
+  | zero => simp [enum, ValidCode]
+  | succ k ih =>
+    simp only [enum, List.mem_flatMap, List.mem_map]
+    constructor
+    · rintro ⟨s, hs, d, hd, rfl⟩
+      obtain ⟨hdlt,hq⟩ := (nextCols_mem _ _ (Nat.mod_lt _ (by decide))).mp hd
+      have hdiv : (27*s+d)/27 = s := by omega
+      have hmod : (27*s+d)%27 = d := by omega
+      simp only [ValidCode,hdiv,hmod]
+      exact ⟨(ih _).mp hs,hq⟩
+    · rintro ⟨hs,hq⟩
+      refine ⟨c/27,(ih _).mpr hs,c%27,?_,?_⟩
+      · exact (nextCols_mem _ _ (Nat.mod_lt _ (by decide))).mpr ⟨Nat.mod_lt _ (by decide),hq⟩
+      · omega
+
