@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "oeis-a245615.R1.H2",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "worker-67afbc42308b",
   "state": "waiting_competitor",
-  "updated_at": "2026-11-29T14:47:31.910Z",
-  "auto_submit": false,
+  "updated_at": "2026-11-29T14:59:45.753Z",
+  "auto_submit": true,
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
     "commit": "287a5119288c5fa9734139531ceee789bebe8256",
@@ -18,7 +18,8 @@
     {
       "parent_pr": 45807,
       "path": "reductions/oeis-a245615.R1.lean",
-      "verified_blob_sha": "e055b35f93e90db26d183eb53b74014a14862f89"
+      "verified_blob_sha": "e055b35f93e90db26d183eb53b74014a14862f89",
+      "verified_sha256": "f8db443e3b1a0e8b6895f0da2e52c0c7c07375baea10753cce6b151015bbd667"
     }
   ],
   "submission": {
@@ -37,8 +38,13 @@
     "canonical_ci_required": true,
     "detail": "Official lint and source fidelity review passed; canonical CI required; no local kernel acceptance."
   },
-  "reserved_for": "coordinating-agent-review",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-11-29T14:59:45.753Z",
+      "action": "released_for_conditional_submission",
+      "reason": "Current exact rival 98529 must block until fresh eligibility and canonical rejection evidence permit submission."
+    }
+  ],
   "provenance": [
     {
       "source": "https://github.com/lefttosolve2/open-math-agents/pull/76682",
