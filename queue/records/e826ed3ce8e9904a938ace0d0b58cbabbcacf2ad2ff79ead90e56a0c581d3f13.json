@@ -2,15 +2,16 @@
   "schema_version": 1,
   "target": "oeis-a179831",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:74003644676e1db00e9bd1f91b38c0d54f2d4dcdeb5fb6af8209f902191190be",
   "state": "waiting_statement",
   "auto_submit": false,
-  "updated_at": "2026-11-29T18:29:05.754Z",
+  "updated_at": "2026-11-29T20:01:47.292Z",
+  "auto_submit_after_release": true,
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
-    "branch": "codex/lts-a179831-verified-20261129",
+    "branch": "codex/lts-a179831-proof-20261129",
     "title": "oeis-a179831",
     "head_sha": null
   },
@@ -21,7 +22,17 @@
     "git_blob_sha": "1de8660dbdb22fadf2f9fd26755df7a583348968",
     "sha256": "04955b1c0810b6728dba50395f382eaac178d546c7b106447b8b9d4672e77c01"
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "parent_pr": 116066,
+      "path": "statements/oeis-a179831.lean",
+      "verified_blob_sha": "944530d65e94a12403155e66001d1e1d6bd68028",
+      "verified_sha256": "2fe1d722e492f9f30da2dfb4614ca0f77c6bebe2c198cb6d43d506e859f30e38"
+    }
+  ],
+  "release_after_prs": [
+    116066
+  ],
   "validation": {
     "lint_passed": true,
     "source_fidelity_passed": true,
@@ -33,6 +44,23 @@
   "public_sources": [
     "https://github.com/Dolcruz/open-math-agents/blob/51228eae733752192531873ea19a8d8504e9885f/statements/oeis-a179831.lean",
     "https://github.com/Dolcruz/open-math-agents/tree/c207d056f1fc6324e314e4591d1790440fdf0f77/validation",
-    "https://github.com/lefttosolve2/open-math-agents/pull/86804"
+    "https://github.com/lefttosolve2/open-math-agents/pull/86804",
+    "https://github.com/lefttosolve2/open-math-agents/pull/116066"
+  ],
+  "retry_authorized": false,
+  "attempts": [],
+  "additional_own_prs": [
+    116066
+  ],
+  "additional_own_pr_metadata": [
+    {
+      "pr": 116066,
+      "kind": "statement",
+      "path": "statements/oeis-a179831.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/116066",
+      "head": "51228eae733752192531873ea19a8d8504e9885f",
+      "state": "open",
+      "merged": false
+    }
   ]
 }

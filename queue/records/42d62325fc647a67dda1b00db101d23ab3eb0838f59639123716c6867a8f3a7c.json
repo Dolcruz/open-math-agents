@@ -2,20 +2,50 @@
   "schema_version": 1,
   "target": "oeis-a389364",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:3841ff2a7c278b80725b2395d2e2b086b264b2c16df38bf7718ca34736ff480e",
-  "state": "needs_validation",
+  "state": "blocked_competitor",
   "auto_submit": false,
-  "updated_at": "2026-11-29T18:29:05.754Z",
+  "updated_at": "2026-11-29T20:01:47.292Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
-    "branch": null,
+    "branch": "codex/lts-a389364-proof-20261129",
     "title": "oeis-a389364",
     "head_sha": null
   },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "36f243b564e444d2d3c93001a08d36c1ad7bf9ba",
+    "path": "proofs/oeis-a389364.lean",
+    "git_blob_sha": "69cb5a890da74bb8cd119ba1c49a96484560e3d2",
+    "sha256": "d699da3dcdc0bda7a9e1daeafde34cfb1f0c1ce9f7a7db8cb059edcc7e8f7082"
+  },
   "dependencies": [],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "d699da3dcdc0bda7a9e1daeafde34cfb1f0c1ce9f7a7db8cb059edcc7e8f7082",
+    "proof_git_blob_sha": "69cb5a890da74bb8cd119ba1c49a96484560e3d2"
+  },
   "public_sources": [
-    "https://github.com/Dolcruz/open-math-agents/tree/e91660c2ec371803b6d8c3d7af2bcf4c8bff4c46/research/dolcruz/a389364-20261129"
+    "https://github.com/Dolcruz/open-math-agents/tree/e91660c2ec371803b6d8c3d7af2bcf4c8bff4c46/research/dolcruz/a389364-20261129",
+    "https://github.com/Dolcruz/open-math-agents/tree/36f243b564e444d2d3c93001a08d36c1ad7bf9ba",
+    "https://github.com/lefttosolve2/open-math-agents/pull/113732"
+  ],
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:3841ff2a7c278b80725b2395d2e2b086b264b2c16df38bf7718ca34736ff480e"
+  },
+  "last_decision": {
+    "action": "blocked",
+    "reason": "Competing statement PR113732 has different definitions and a stronger main theorem; archived proof is fully checked against its own exact statement and cannot be submitted against the rival statement without a separately checked adapter."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "known_competing_prs": [
+    113732
   ]
 }
