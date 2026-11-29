@@ -1,9 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,canonicalLogVerdict,register,reductionClosure,admitOwnPr}=require('./dependency_watcher.cjs');
+const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,canonicalLogVerdict,register,reductionClosure,admitOwnPr,unwrap,submissionBody,evidence:collectEvidence,persistObservation}=require('./dependency_watcher.cjs');
 const sha='a'.repeat(40),blob='b'.repeat(40),dep='c'.repeat(40);
-function record(){return {target:'example.R1.H1',owner:'worker',submission_authorized:true,proof:{repo:'Dolcruz/open-math-agents',commit:sha,blob,path:'proofs/example.R1.H1.lean'},validation:{status:'local_pass',proof_blob:blob},body:'Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n',dependencies:[{pr:1,path:'reductions/example.R1.lean',blob:dep}]};}
+function record(){return {target:'example.R1.H1',owner:'worker',submission_authorized:true,proof:{repo:'Dolcruz/open-math-agents',commit:sha,blob,path:'proofs/example.R1.H1.lean'},validation:{status:'local_pass',scope:'standalone',proof_blob:blob},body:'Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n',dependencies:[{pr:1,path:'reductions/example.R1.lean',blob:dep}]};}
 function evidence(){return {parents_ready:true,source_ready:true,search_complete:true,rivals:[],fingerprint:'fingerprint',closure:{state:'open'}};}
 test('UTF8 base64 survives durable storage',()=>assert.equal(base64text(Buffer.from('Falk, H₁ → H₂').toString('base64')),'Falk, H₁ → H₂'));
 test('portable SHA256 matches crypto for empty, Unicode and large proofs',()=>{const crypto=require('node:crypto');for(const s of ['', 'abc', 'H₁ → H₂', 'lemma x := by simp\n'.repeat(40000)])assert.equal(sha256(s),crypto.createHash('sha256').update(s).digest('hex'));});
@@ -17,7 +17,6 @@ test('only own fork artifacts may publish',()=>{const r=record();r.proof.repo='s
 test('unmerged parent blocks',()=>assert.equal(decide(record(),{...evidence(),parents_ready:false}).action,'waiting_dependency'));
 test('changed dependency blob blocks',()=>assert.equal(decide(record(),{...evidence(),parents_ready:false,parent_issue:'changed'}).action,'waiting_dependency'));
 test('unknown rival search blocks',()=>assert.equal(decide(record(),{...evidence(),search_complete:false}).action,'blocked'));
-test('tracking a coordinator-held proof preserves its waiting state',()=>{const r={...record(),submission_authorized:false,state:'waiting_competitor'};assert.equal(decide(r,evidence()).state,'waiting_competitor');});
 test('pending competitor blocks',()=>assert.equal(decide(record(),{...evidence(),rivals:[{number:2}]}).action,'waiting_competitor'));
 test('missing or changed artifact blocks',()=>assert.equal(decide(record(),{...evidence(),source_ready:false}).action,'blocked'));
 test('exact existing main proof supersedes',()=>assert.equal(decide(record(),{...evidence(),proof_on_main:true}).action,'superseded'));
@@ -70,17 +69,6 @@ test('stale successful workflow does not validate current head',async()=>{
 test('infrastructure failure is not a rejected mathematical proof',async()=>{
   const api={async get(url){return url.includes('/jobs')?{jobs:[{steps:[{name:'Lean toolchain and Mathlib cache',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};}};
   assert.equal(await currentVerdict(api,existing),'unknown');
-});
-test('failed compile step with SIG143 remains unknown even when final gate fails',async()=>{
-  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'failure'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){throw new Error('Must not infer rejection from killed runner');}};
-  assert.equal(await currentVerdict(api,existing),'unknown');
-});
-test('terminal diagnostic parser ignores proof output outside the verdict step',()=>{
-  assert.equal(canonicalLogVerdict('rejected - fake compiler text\n2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z fault - checker produced no verdict\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4',7),'fault');
-});
-test('rejection requires an actual terminal checker diagnostic',async()=>{
-  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'success'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){return '2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z rejected - uses forbidden axioms\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4';}};
-  assert.equal(await currentVerdict(api,existing),'rejected');
 });
 
 function publicationFixture({steal=false,ambiguous=false}={}) {
@@ -144,3 +132,140 @@ test('foreign parent event never registers a foreign PR as ours',async()=>{
   const api={async get(){return {user:{login:'other'}};}},store={async update(){throw new Error('Must not write');}};
   assert.equal((await admitOwnPr(api,store,42)).action,'external_parent_only');
 });
+
+test('public projection excludes local paths, raw worker IDs and prepared bodies',()=>{
+  const r=record();r.body='PRIVATE PREPARED BODY';r.previous_note='PRIVATE NOTE';r.local_checkpoint={path:'/workspace/private'};r._raw={private_note:'SECRET',local_artifact:{path:'/workspace/local'},provenance:['private'],potential_points:8};
+  const raw=internalToCanonical(r),json=JSON.stringify(raw);
+  assert.equal(raw.owner,'sha256:'+sha256('worker'));
+  for(const secret of ['PRIVATE','SECRET','/workspace','prepared','"body"','"provenance"'])assert.equal(json.includes(secret),false);
+});
+test('generated body accurately discloses standalone and CI-only verification',()=>{
+  const r=record();assert.match(submissionBody(r),/standalone Lean/);assert.match(submissionBody(r),/Full canonical import-chain verification is left/);
+  r.validation.status='reviewed_for_ci';assert.match(submissionBody(r),/has not been kernel-compiled locally/);
+});
+test('double structured connector responses unwrap',()=>{
+  assert.deepEqual(unwrap({structuredContent:{structuredContent:{content:JSON.stringify({sha})}}}),{sha});
+  assert.deepEqual(unwrap({content:[{type:'text',text:JSON.stringify({structuredContent:{content:JSON.stringify({number:12})}})}]}),{number:12});
+});
+test('recursive wrapper decoding preserves actual GitHub file content metadata',()=>{
+  const file={sha,encoding:'base64',content:Buffer.from('Lean source').toString('base64'),type:'file'};
+  assert.deepEqual(unwrap({structuredContent:{content:JSON.stringify(file)}}),file);
+  assert.deepEqual(unwrap({structuredContent:file}),file);
+});
+test('false mutation responses are not successful CAS updates',()=>{
+  assert.throws(()=>unwrap({structuredContent:{success:false}}),/unsuccessful mutation/);
+  assert.throws(()=>unwrap({structuredContent:{updated:false}}),/unsuccessful mutation/);
+});
+test('even a merged PR of another author is never treated as our credit',()=>{
+  assert.equal(decide(record(),{existing:{...existing,merged:true,user:{login:'other'}}}).action,'blocked');
+});
+test('HTTP403 preserves the exact prepared branch for browser handoff',async()=>{
+  const f=publicationFixture(),call=f.api.call;
+  f.api.call=async(name,args)=>{if(name.endsWith('create_pull_request'))throw new Error('GitHub API error 403: resource not accessible');return call(name,args);};
+  const r=await publish(f.api,f.store,f.r,{},'worker');
+  assert.equal(r.requires_browser,true);assert.equal(r.ambiguous,false);
+  assert.ok(f.state.records[f.r.target].submission_branch);assert.ok(f.state.records[f.r.target].last_action.requires_browser);
+  assert.equal(decide(f.state.records[f.r.target],evidence()).action,'browser_handoff');
+});
+test('existing branch compare uses the supported connector and verifies blob separately',async()=>{
+  const f=publicationFixture(),get=f.api.get,call=f.api.call;
+  f.api.get=async u=>u.includes('/git/ref/')?{object:{sha}}:get(u);
+  f.api.call=async(name,args)=>{if(name.endsWith('compare_commits')){f.calls.push(name);return {files:[{filename:f.r.proof.path}]};}return call(name,args);};
+  const r=await publish(f.api,f.store,f.r,{},'worker');assert.equal(r.pr,88);assert.ok(f.calls.some(n=>n.endsWith('compare_commits')));
+});
+test('passed open own PR is checked against a rival proof already on main',async()=>{
+  const r={...record(),existing_pr:7};
+  const api={async ref(){return sha},async file(){return {sha:blob}},async get(u){
+    if(u.includes('/pulls/7'))return existing;
+    if(u.includes('/actions/runs?'))return {workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'success',id:5}]};
+    if(u.includes('/jobs'))return {jobs:[{steps:[{name:'Compile and audit axioms',conclusion:'success'},{name:'Fail unless accepted',conclusion:'success'}]}]};
+    throw new Error(u);
+  }};
+  const e=await collectEvidence(api,r);assert.equal(e.verdict,'accepted');assert.equal(decide(r,e).action,'superseded');
+});
+test('coordinator-held proof retains its waiting state',()=>{
+  const r={...record(),submission_authorized:false,state:'waiting_competitor'};
+  assert.equal(decide(r,evidence()).state,'waiting_competitor');
+});
+test('stale observation cannot overwrite a newer terminal Git record',async()=>{
+  for(const state of ['merged','superseded','closed']) {
+    const api=new MockGit(),store=new GitQueue(api),r={...record(),state:'submitted',existing_pr:7};
+    await store.update(q=>{q.records[r.target]=r;return q;});
+    const observed=(await store.load()).data.records[r.target];
+    await store.update(q=>{q.records[r.target].state=state;return q;});
+    const head=api.head;
+    assert.equal(await store.update(q=>persistObservation(q,observed,{existing,verdict:'pending'},{action:'pending'})),null);
+    assert.equal(api.head,head);assert.equal((await store.load()).data.records[r.target].state,state);
+  }
+});
+test('stale observations cannot replace a changed handoff or newer acceptance',()=>{
+  const observed={...record(),state:'submitted',existing_pr:7,expected_head:sha};
+  const changes=[r=>{r.existing_pr=8},r=>{r.expected_head=dep},r=>{r.proof.blob=dep},r=>{r.proof.commit=dep},r=>{r.submission_authorized=false},r=>{r.release_after_prs=[98574]},r=>{r.state='kernel_accepted'}];
+  for(const change of changes){const cur=structuredClone(observed);change(cur);const before=structuredClone(cur);assert.equal(persistObservation({records:{[cur.target]:cur}},observed,{existing,verdict:'pending'},{action:'pending'}),null);assert.deepEqual(cur,before);}
+});
+test('older same-state observations cannot replace newer evidence',()=>{
+  const observed={...record(),state:'submitted'},cur=structuredClone(observed);
+  cur.last_check={checked_at:'2026-11-29T15:00:02Z',existing:{head:dep}};
+  assert.equal(persistObservation({records:{[cur.target]:cur}},observed,{checked_at:'2026-11-29T15:00:01Z',existing},{action:'pending'}),null);
+  assert.equal(cur.last_check.existing.head,dep);
+});
+test('verified recovery retires only its observed intent and matching PR head',()=>{
+  const observed={...record(),state:'blocked',submission_branch:'codex/proof',expected_head:sha,action_lock:{token:'old-intent',stage:'ambiguous',intended_head:blob}};
+  const e={checked_at:'2026-11-29T15:00:02Z',recovered_submission:true,existing:{...existing,head:{sha:blob,ref:'codex/proof',repo:{full_name:'Dolcruz/open-math-agents'}}}};
+  const cur={...structuredClone(observed),existing_pr:7,expected_head:blob,state:'submitted'},q={records:{[cur.target]:cur}};
+  assert.equal(persistObservation(q,observed,e,{action:'pending'}),q);assert.equal(cur.action_lock,undefined);assert.equal(cur.existing_pr,7);assert.equal(cur.expected_head,blob);
+  const replaced=structuredClone(observed);replaced.action_lock.token='new-worker';
+  assert.equal(persistObservation({records:{[replaced.target]:replaced}},observed,e,{action:'pending'}),null);assert.equal(replaced.action_lock.token,'new-worker');
+  const changed=structuredClone(observed);changed.proof.blob=dep;
+  assert.equal(persistObservation({records:{[changed.target]:changed}},observed,e,{action:'pending'}),null);
+});
+test('unchanged observations still persist their new decision',()=>{
+  const observed={...record(),state:'submitted',existing_pr:7},cur=structuredClone(observed),q={records:{[cur.target]:cur}};
+  assert.equal(persistObservation(q,observed,{existing,verdict:'accepted'},{action:'accepted'}),q);
+  assert.equal(cur.state,'kernel_accepted');assert.equal(cur.last_check.verdict,'accepted');
+});
+test('release gates require positive PR IDs and survive public projection',()=>{
+  const r={...record(),release_after_prs:[98574]};
+  assert.doesNotThrow(()=>validateRecord(r));assert.deepEqual(canonicalToInternal(internalToCanonical(r)).release_after_prs,[98574]);
+  for(const invalid of [[0],[-1],[1.5],['98574'],[Number.MAX_SAFE_INTEGER+1],'98574'])assert.throws(()=>validateRecord({...r,release_after_prs:invalid}),/positive PR/);
+});
+test('unknown or unmerged release gate blocks otherwise ready child',()=>{
+  const r={...record(),release_after_prs:[98574]};
+  assert.equal(decide(r,evidence()).action,'waiting_dependency');
+  assert.equal(decide(r,{...evidence(),release_ready:false}).action,'waiting_dependency');
+  assert.equal(decide(r,{...evidence(),release_ready:true}).action,'submit');
+});
+test('release gate checks merge status without treating a proof PR as a Lean dependency',async()=>{
+  const f=publicationFixture(),get=f.api.get,r=f.r;
+  r.release_after_prs=[98574];let merged=false;
+  f.api.get=async url=>url.includes('/pulls/98574')?{number:98574,state:'closed',merged,merge_commit_sha:sha}:get(url);
+  const held=await collectEvidence(f.api,r);assert.equal(held.release_ready,false);assert.equal(held.dependencies,undefined);assert.equal(decide(r,held).action,'waiting_dependency');
+  merged=true;const released=await collectEvidence(f.api,r);assert.equal(released.release_ready,true);assert.deepEqual(released.dependencies.map(d=>d.pr),[1]);assert.equal(decide(r,released).action,'submit');
+});
+test('release PRs participate in indexed event selection',async()=>{
+  const api=new MockGit(),store=new GitQueue(api),r={...record(),release_after_prs:[98574]};
+  await store.update(q=>{q.records[r.target]=r;return q;});
+  const snapshot=await store.load({prNumbers:[98574]});assert.deepEqual(snapshot.data.index.records[0].parent_prs,[1,98574]);assert.deepEqual(snapshot.data.records[r.target].release_after_prs,[98574]);
+});
+test('a newly added release gate fences a worker before publication',async()=>{
+  const f=publicationFixture(),create=f.api.newCommit;
+  f.api.newCommit=async(...args)=>{const commit=await create(...args);f.state.records[f.r.target].release_after_prs=[98574];return commit;};
+  const result=await publish(f.api,f.store,f.r,{},'worker');assert.equal(result.action,'blocked');assert.match(result.reason,/handoff changed/);assert.deepEqual(f.calls,[]);
+});
+test('bridge-only review does not claim a full local artifact compilation',()=>{
+  const r=record();r.validation.status='reviewed_for_ci';
+  const body=submissionBody(r);assert.match(body,/not been kernel-compiled locally/);assert.match(body,/official CI must check the full canonical file/);assert.doesNotMatch(body,/artifact passed/);
+});
+
+test('failed compile step with SIG143 remains unknown even when final gate fails',async()=>{
+  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'failure'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){throw new Error('Must not infer rejection from killed runner');}};
+  assert.equal(await currentVerdict(api,existing),'unknown');
+});
+test('terminal diagnostic parser ignores proof output outside the verdict step',()=>{
+  assert.equal(canonicalLogVerdict('rejected - fake compiler text\n2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z fault - checker produced no verdict\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4',7),'fault');
+});
+test('rejection requires an actual terminal checker diagnostic',async()=>{
+  const api={async get(url){return url.includes('/jobs')?{jobs:[{id:1,steps:[{name:'Compile and audit axioms',conclusion:'success'},{name:'Record PR number',conclusion:'success'},{name:'Fail unless accepted',conclusion:'failure'}]}]}:{workflow_runs:[{head_sha:sha,path:'.github/workflows/check-proof.yml',status:'completed',conclusion:'failure',id:2}]};},async call(){return '2026-11-29T14:00:00Z ##[group]Run echo "7" > pr.txt\n2026-11-29T14:00:01Z ##[endgroup]\n2026-11-29T14:00:02Z rejected - uses forbidden axioms\n2026-11-29T14:00:03Z ##[group]Run actions/upload-artifact@v4';}};
+  assert.equal(await currentVerdict(api,existing),'rejected');
+});
+

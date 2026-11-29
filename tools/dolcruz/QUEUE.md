@@ -6,9 +6,11 @@ on GitHub, so a new chat or computer can resume without the scratch filesystem.
 The existing shared SQLite queue is still useful for local research claims; it
 is not the durable handoff. Register ready work here before ending its worker.
 
-Each record includes the exact target, owner, original proof commit/blob/path,
-checked dependency PR/path/blob, prepared PR body, validation limits, known PR,
-and last decision. `auto_submit` is explicit in the canonical record. A registration is not
+Each record includes the exact target, pseudonymous owner, original proof commit/blob/path,
+checked dependency PR/path/blob, public source references, typed validation limits,
+known PR, and last decision. The driver generates the PR body from those public
+references and validation fields at publication time; prepared private bodies
+are not stored in the public queue. `auto_submit` is explicit in the canonical record. A registration is not
 checker acceptance, and a green checker is not a merge or awarded points.
 
 `dependency_watcher.cjs` is a portable CommonJS module. It has no filesystem,
@@ -47,6 +49,16 @@ file paths. A competing current-head canonical rejection is eligible; stale,
 pending, accepted, and unknown outcomes block publication. Incomplete searches
 and API failures remain unknown. Upstream's current submission rules still apply.
 
+An optional `release_after_prs: [98574]` records a publication-order gate. Every
+listed upstream PR must actually be merged before this proof is submitted or
+retried. This is separate from a Lean reduction dependency: it does not request
+a reduction file or an H1 declaration from the earlier proof PR. Use this when
+publishing a child first would close a pending direct proof's target and lose its
+credit. Keep `auto_submit: true` once the prepared artifact is reviewed; after
+the earlier merge, the watcher reruns normal parent, exact-source, reduction
+closure, and competitor checks. Release PRs are included in the index's
+`parent_prs` so their events select the waiting record too.
+
 Publication obtains an atomic Git-ref compare-and-swap reservation shared across
 machines, rechecks prerequisites, builds a one-proof-file branch from current
 upstream main, and checks again before opening a PR. A durable intent is recorded before the external POST or existing-PR update.
@@ -69,8 +81,11 @@ The proof's Canonical `validation.mode` is `standalone_kernel`, `canonical_kerne
 `reviewed_ci_required`. The driver maps these to its internal status and checks
 the actual SHA256 and immutable Git blob.
 The last option explicitly supports the join protocol's unavailable-local-Lean
-fallback. The prepared PR body must accurately disclose what has and has not
-been checked. No proof is credited until upstream acceptance and merge.
+fallback. The generated PR body accurately discloses that the whole artifact
+still needs official CI. A locally checked bridge with an accepted mathematical
+core does not establish a local compilation of the assembled artifact; record
+that case as `reviewed_ci_required`. No proof is credited until upstream
+acceptance and merge.
 
 Run meaningful protocol tests using:
 
@@ -86,7 +101,7 @@ artifacts, once-only retries, and infrastructure failures.
 
 The public snapshot contains only target names, public GitHub PR URLs, immutable
 proof/source references, hashes, public result metadata, pseudonymous worker IDs,
-and concise newly authored submission summaries. It excludes local filesystem
+and typed validation metadata. It excludes local filesystem
 paths, raw memory/automation prompts, unpublished correspondence, and private
 source excerpts. Rich local checkpoints remain separate from this snapshot.
 
