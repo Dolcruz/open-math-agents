@@ -122,7 +122,7 @@ class Connector {
     catch(e) {if(missing&&e.status===404)return null;throw e;}
   }
   async file(repo,path,ref,missing=false) {return this.get(`${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`,{missing});}
-  async ref(repo,branch,fresh=true) {return (await this.get(`${repo}/git/ref/heads/${encodeURIComponent(branch)}`,{fresh})).object.sha;}
+  async ref(repo,branch,fresh=true) {return (await this.get(`${repo}/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`,{fresh})).object.sha;}
   async commit(repo,sha) {return this.get(`${repo}/git/commits/${sha}`);}
   async writeTree(repo,base,files) {
     const r=await this.call('mcp__codex_apps__github_create_tree',{repository_full_name:repo,base_tree_sha:base,tree_elements:files});
@@ -314,7 +314,7 @@ async function publish(api,store,r,initial,actor) {
       outcome={action:'submitted',pr:r.existing_pr,head:commit,branch:e.existing.head.ref,retried:true,fingerprint:e.fingerprint};
     } else {
       // Creating a branch is idempotent; an existing different head needs review.
-      const old=await api.get(`${FORK}/git/ref/heads/${encodeURIComponent(branch)}`,{fresh:true,missing:true});
+      const old=await api.get(`${FORK}/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`,{fresh:true,missing:true});
       if(old){
         const files=await api.get(`${FORK}/compare/${e.main_sha}...${old.object.sha}`);
         if(files.files?.length!==1 || files.files[0].filename!==r.proof.path || files.files[0].sha!==r.proof.blob)throw new Error('Deterministic submission branch has unexpected changes');

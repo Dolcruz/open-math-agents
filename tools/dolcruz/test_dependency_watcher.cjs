@@ -1,13 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,GitQueue,publish,currentVerdict,register}=require('./dependency_watcher.cjs');
+const {validateRecord,decide,base64text,sha256,canonicalToInternal,internalToCanonical,Connector,GitQueue,publish,currentVerdict,register}=require('./dependency_watcher.cjs');
 const sha='a'.repeat(40),blob='b'.repeat(40),dep='c'.repeat(40);
 function record(){return {target:'example.R1.H1',owner:'worker',submission_authorized:true,proof:{repo:'Dolcruz/open-math-agents',commit:sha,blob,path:'proofs/example.R1.H1.lean'},validation:{status:'local_pass',proof_blob:blob},body:'Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n',dependencies:[{pr:1,path:'reductions/example.R1.lean',blob:dep}]};}
 function evidence(){return {parents_ready:true,source_ready:true,search_complete:true,rivals:[],fingerprint:'fingerprint'};}
 test('UTF8 base64 survives durable storage',()=>assert.equal(base64text(Buffer.from('Falk, H₁ → H₂').toString('base64')),'Falk, H₁ → H₂'));
 test('portable SHA256 matches crypto for empty, Unicode and large proofs',()=>{const crypto=require('node:crypto');for(const s of ['', 'abc', 'H₁ → H₂', 'lemma x := by simp\n'.repeat(40000)])assert.equal(sha256(s),crypto.createHash('sha256').update(s).digest('hex'));});
 test('canonical record adapter preserves source and submission fields',()=>{const r=record();r.proof.sha256='d'.repeat(64);const raw=internalToCanonical(r),back=canonicalToInternal(raw,'test');assert.equal(back.target,r.target);assert.equal(back.proof.blob,r.proof.blob);assert.equal(back.submission_authorized,true);assert.equal(raw.schema_version,1);});
+test('connector branch paths preserve slash separators',async()=>{let url;const api=new Connector({async mcp__codex_apps__github_fetch(a){url=a.url;return {structuredContent:{content:JSON.stringify({object:{sha}})}};}});assert.equal(await api.ref('Dolcruz/open-math-agents','codex/lts-queue'),sha);assert.match(url,/heads\/codex\/lts-queue$/);});
 test('valid prepared child',()=>assert.doesNotThrow(()=>validateRecord(record())));
 test('a child without its direct parent is not publishable',()=>{const r=record();r.dependencies=[];assert.throws(()=>validateRecord(r),/direct parent/);});
 test('validation must cover exact proof bytes',()=>{const r=record();r.validation.proof_blob=sha;assert.throws(()=>validateRecord(r),/proof bytes/);});
