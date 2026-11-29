@@ -2,20 +2,41 @@
   "schema_version": 1,
   "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-e87428d3570c",
-  "state": "claimed",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:023270914f11b6841a28d609e4084cd22dc8282279f2fc839223e3e746d7a75b",
+  "state": "submitted",
+  "updated_at": "2026-11-29T15:08:27.886Z",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335",
+    "path": "proofs/Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.lean",
+    "git_blob_sha": "dd4b271e40c855e290187863c128a269ac1c459c",
+    "sha256": "1315d03977d8b447092fe10d6efaa2cbcb076896ea24dc1248fc86f252d3f439"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 10768,
+      "path": "reductions/Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.lean",
+      "verified_blob_sha": "24a6a513c8be4fd764336e01adda0cc11b006edc"
+    }
+  ],
+  "validation": {
+    "mode": "reviewed_ci_required",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "proof_sha256": "1315d03977d8b447092fe10d6efaa2cbcb076896ea24dc1248fc86f252d3f439",
+    "proof_git_blob_sha": "dd4b271e40c855e290187863c128a269ac1c459c"
+  },
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
-    "branch": null,
+    "pr": 98574,
+    "branch": "codex/astra-erdos494-h2-20261129",
     "title": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
-    "body": null
+    "head_sha": "f95e5e765ed3a0e4e966d6589a9ee2d468ccc335"
   },
-  "history": [],
-  "provenance": []
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/4267",
+    "https://github.com/lefttosolve2/open-math-agents/pull/98574"
+  ]
 }

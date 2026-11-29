@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:07:06.988Z",
+  "generated_at": "2026-11-29T15:10:52.457Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -322,9 +322,11 @@
     {
       "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
       "path": "queue/records/8b43dd8a33af88510470d4f4be9b5b237eaabf52c12054c9e4d69aa8a2e9b0be.json",
-      "state": "claimed",
-      "pr": null,
-      "parent_prs": []
+      "state": "submitted",
+      "pr": 98574,
+      "parent_prs": [
+        10768
+      ]
     },
     {
       "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
@@ -677,6 +679,16 @@
       "state": "proof_ready",
       "pr": null,
       "parent_prs": []
+    },
+    {
+      "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1",
+      "path": "queue/records/e60057138d317e18adfc435989bd709922f8d1493863a1551a05025d6fb54613.json",
+      "state": "waiting_dependency",
+      "pr": null,
+      "parent_prs": [
+        14932,
+        98574
+      ]
     }
   ]
 }
