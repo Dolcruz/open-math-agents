@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "proof_ready",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:13:30.418Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/bb7-ramsey39-min-degree-h1-20261129",
+    "title": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1",
+    "head_sha": "37ec6a2926f20c7eaec4ee2db0eff163fd11442e"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "37ec6a2926f20c7eaec4ee2db0eff163fd11442e",
+    "path": "proofs/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1.lean",
+    "git_blob_sha": "8cda3974a12d557d08e7b6ac0836eb964bd1d52e",
+    "sha256": "c17c2aaefeb7865532304707eec2574365321d01069b8aec73b6b74543a4127e"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 18326,
+      "path": "reductions/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.lean",
+      "verified_blob_sha": "599496e823e62e76206d24b9cd83ce7046cbc2ac"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "c17c2aaefeb7865532304707eec2574365321d01069b8aec73b6b74543a4127e",
+    "proof_git_blob_sha": "8cda3974a12d557d08e7b6ac0836eb964bd1d52e"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/20982",
+    "https://github.com/lefttosolve2/open-math-agents/pull/18326",
+    "https://github.com/Dolcruz/open-math-agents/blob/37ec6a2926f20c7eaec4ee2db0eff163fd11442e/proofs/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1.lean"
+  ],
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  },
+  "last_decision": {
+    "action": "prepared_for_browser",
+    "reason": "Known-result positive step. Exact immutable artifact, official lint and independent mathematical/source review pass. Full canonical Lean and axiom CI required. Publication held pending final current eligibility checks."
+  },
+  "retry_authorized": false,
+  "attempts": []
+}

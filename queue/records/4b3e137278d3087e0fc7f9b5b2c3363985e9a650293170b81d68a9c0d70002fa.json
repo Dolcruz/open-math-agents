@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "target": "Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "proof_ready",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:13:30.418Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/bb7-e651-geometry-h1-20261129",
+    "title": "Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.H1",
+    "head_sha": "703cbfb7af2a4b1bcf28b2b9c5667fc918eab4d9"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "703cbfb7af2a4b1bcf28b2b9c5667fc918eab4d9",
+    "path": "proofs/Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.H1.lean",
+    "git_blob_sha": "e3b9751a3d4181f56ab2546020e5dea45c3f650c",
+    "sha256": "e0881beb14ca14a22ee228cbc6da5addb0018dc6799a4a3515933efffb27aec9"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 24864,
+      "path": "reductions/Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.lean",
+      "verified_blob_sha": "980aebc34f1686eac2478e629b171e38ad98c323"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "e0881beb14ca14a22ee228cbc6da5addb0018dc6799a4a3515933efffb27aec9",
+    "proof_git_blob_sha": "e3b9751a3d4181f56ab2546020e5dea45c3f650c"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/24526",
+    "https://github.com/lefttosolve2/open-math-agents/pull/24864",
+    "https://github.com/Dolcruz/open-math-agents/blob/703cbfb7af2a4b1bcf28b2b9c5667fc918eab4d9/proofs/Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.H1.lean"
+  ],
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  },
+  "last_decision": {
+    "action": "prepared_for_browser",
+    "reason": "Known-result positive step. Exact immutable artifact, official lint and independent mathematical/source review pass. Full canonical Lean and axiom CI required. Publication held pending final current eligibility checks."
+  },
+  "retry_authorized": false,
+  "attempts": []
+}
