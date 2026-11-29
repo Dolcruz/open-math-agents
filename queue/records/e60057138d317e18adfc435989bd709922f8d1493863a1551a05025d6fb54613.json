@@ -4,7 +4,7 @@
   "kind": "proof",
   "owner": "sha256:e35f95d4310b699438ac139b56778e81b5c9da0cff34775018c5148ce590ead9",
   "state": "waiting_dependency",
-  "auto_submit": true,
+  "auto_submit": false,
   "release_after_prs": [
     98574
   ],
@@ -40,6 +40,7 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/4267",
     "https://github.com/Dolcruz/open-math-agents/blob/1b602687a1f707fdf45b10a93c83b5386896bacf/proofs/Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1.lean"
   ],
-  "revision": 1,
-  "updated_at": "2026-11-29T15:08:27.886Z"
+  "revision": 2,
+  "updated_at": "2026-11-29T15:24:54.762Z",
+  "auto_submit_after_release": true
 }
