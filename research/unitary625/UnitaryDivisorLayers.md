@@ -52,6 +52,33 @@ For even \(a\), the same estimates give
 \]
 Indeed there is at most one uncharged even-\(k\) divisor and at most one uncharged odd-\(k\) divisor at each \(m\). Restricting to the squarefree divisors, all at \(m=B\), gives \(2^{\omega(b)}\le h+2\). If \(q^e r\mid b\) for distinct primes \(q,r\), use the \(e\) positive-correction divisors \(q^i r\), \(1\le i\le e\): at most one is uncharged. This proves \(e\le h+1\).
 
+### The total multiplicity when two or more primes occur
+
+For even \(a\), write \(b=\prod_{i=1}^k q_i^{e_i}\), with distinct prime bases and positive exponents. The number \(E\) of divisors supported on an even number of primes satisfies
+\[
+  1+\sum_{i<j} e_i e_j\le E\le h+1 .
+\]
+The upper bound counts the positive-correction groups, of which at most one is uncharged. If \(k\ge2\), then \(e_1+e_2\le1+e_1e_2\), and the terms \(e_1e_i\) for \(i>2\) pay for all remaining exponents. Consequently
+\[
+                      \Omega(b)\le h+1\qquad(k\ge2).
+\]
+For odd \(a\), the earlier divisor bound already gives \(\Omega(a)\le h\). In particular, for any unitary perfect number with \(s\ge1\), the fixed-level bound below for the multiplicity of a *single* prime also bounds the *total* multiplicity of the odd part, with the same constant.
+
+The divisor count has a sharper parity dependence. Expanding the two products gives
+\[
+  2E=\prod_i(1+e_i)+\prod_i(1-e_i).
+\]
+For positive even \(k\) this proves \(\tau(b)\le2(h+1)\). For odd \(k\ge3\), each of the \(k\) supports of size \(k-1\) contributes to \(E-1\). The arithmetic-geometric mean inequality gives
+\[
+  k\bigl(\textstyle\prod_i e_i\bigr)^{(k-1)/k}
+     \le\sum_i\prod_{j\ne i}e_j\le h .
+\]
+Therefore \(\tau(b)\le2(h+1)+(h/k)^{k/(k-1)}\). All of these estimates are independent of the dyadic level \(s\).
+
+### Chains with different multipliers
+
+Suppose \(m_{j+1}=m_j u_j\) for \(0\le j<N\), where each \(u_j\) is odd, and \(m_N\mid a\) with odd quotient. The number of indices with \(m_j\ge3\), \(m_j+1\) composite and \(u_j\ge2\) is at most \(h\). The quotients \((2^{m_{j+1}}+1)/(2^{m_j}+1)\) telescope, and their product divides \(2^a+1\). Assign these integer factors to separate groups in the source partition. Each indicated factor has positive odd remainder, while the product of all the odd remainders divides \(c\). This argument also applies to arbitrary geometric quotients whose **product** divides \(2^a+1\). Individual divisibility alone would not provide simultaneous charges. Both statements are formalized in [UnitaryLayerBudget.lean](UnitaryLayerBudget.lean).
+
 ## A bound independent of the prime
 
 Suppose \(s\ge1\). For the divisor \(d=q^{j+1}\), the sign is negative and \(m=Bq^j\). Whenever \(m+1\) is composite, its Mersenne number is composite too, so this divisor costs one unit. For any odd prime \(q\) take \(L=Bq+1\). For \(j=1+t\varphi(L)\), \(t\ge1\), Euler's theorem gives \(L\mid Bq^j+1\), and the latter is strictly larger than \(L\). The \(h+1\) indices with \(1\le t\le h+1\) give

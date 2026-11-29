@@ -76,27 +76,19 @@ private theorem telescope (B : ℕ) {q : ℕ} (odd : Odd q) (e : ℕ) :
   | succ e ih =>
     rw [prod_range_succ,←mul_assoc,ih,pow_succ,←mul_assoc,←block_eq _ odd]
 
-/-- The repeated odd core limits the number of composite exponents among
-all quasi-geometric stages between B and B q^e. -/
-theorem budget_from_balance {a B q e v H c : ℕ} {P : Finset ℕ}
+/-- Any collection of disjoint geometric quotients whose starting
+exponents have composite successors consumes one unit of the odd core per quotient. -/
+theorem geometric_factors {I : Type*} [Fintype I] {a H c : ℕ} {P : Finset ℕ}
     (pe : ∀ p ∈ P,p.Prime ∧ p ≠ 2) (oddCore : Odd c) (coreLe : c ≤ H)
     (E : ((2^a+1)*H)*(∏ p ∈ P,(p+1))=2^(a+1)*c*(∏ p ∈ P,p))
-    (av : a=(B*q^e)*v) (vo : Odd v) (qo : Odd q) (qp : 2≤q)
-    (bp : 1≤B) : UnitaryFermatSieve.Budget B q e (Ω c) := by
+    (C : I → ℕ) (source : (∏i,C i)=(2^a+1)*H)
+    (J : Finset I) (stages : ∀ i ∈ J, ∃ m u : ℕ, 3 ≤ m ∧ ¬(m+1).Prime ∧
+      2 ≤ u ∧ 2^(m*u)+1=(2^m+1)*C i) : J.card ≤ Ω c := by
   classical
-  obtain ⟨R,hR⟩ := GeometricQuotient.extract_step (B*q^e) vo
-  rw [←av] at hR
-  let C : Fin (e+1) → ℕ := Fin.cons (H*R*(2^B+1)) (fun j : Fin e => block (B*q^j.val) q)
-  have source : (∏i,C i)=(2^a+1)*H := by
-    rw [Fin.prod_univ_succ]
-    simp only [C,Fin.cons_zero,Fin.cons_succ]
-    rw [Fin.prod_univ_eq_prod_range (fun j => block (B*q^j) q),mul_assoc,
-      telescope B qo e,hR]
-    ring
   obtain ⟨T,Z,sub,_,eq,total⟩ := partition P C pe (source ▸ E)
   have cap := (odd_budget oddCore total).2
   have cp : 0<c := by obtain ⟨k,hk⟩ := oddCore; omega
-  have nz (i : Fin (e+1)) : Z i ≠ 0 := by
+  have nz (i : I) : Z i ≠ 0 := by
     intro zero
     have := Finset.prod_eq_zero (mem_univ i) zero
     rw [total] at this
@@ -114,12 +106,41 @@ theorem budget_from_balance {a B q e v H c : ℕ} {P : Finset ℕ}
     have hr := Nat.mul_le_mul_left ((2^a+1)*H) h
     rw [E] at hr
     nlinarith only [hl,hr]
-  let cost (i : Fin (e+1)) := Ω (ordCompl[2] (Z i))
+  let cost (i : I) := Ω (ordCompl[2] (Z i))
+  have positive (i : I) (hi : i ∈ J) : 1 ≤ cost i := by
+    obtain ⟨m,u,large,composite,hu,quotient⟩ := stages i hi
+    apply charged (C:=C i) (m:=m) (u:=u) (fun p hp => pe p (sub _ hp)) (eq i) _ quotient
+      large composite hu (nz i)
+    exact (prod_le_prod_of_subset_of_one_le (f:=fun p : ℕ => 1+1/(p:ℚ)) (sub i)
+      (fun p _ => by positivity) (fun p _ _ => le_add_of_nonneg_right (by positivity))).trans_lt allab
+  calc J.card = ∑ _ ∈ J,(1:ℕ) := by simp
+       _ ≤ ∑ i ∈ J,cost i := sum_le_sum positive
+       _ ≤ ∑ i,cost i := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => Nat.zero_le _)
+       _ = Ω c := cap
+
+/-- The repeated odd core limits the number of composite exponents among
+all quasi-geometric stages between B and B q^e. -/
+theorem budget_from_balance {a B q e v H c : ℕ} {P : Finset ℕ}
+    (pe : ∀ p ∈ P,p.Prime ∧ p ≠ 2) (oddCore : Odd c) (coreLe : c ≤ H)
+    (E : ((2^a+1)*H)*(∏ p ∈ P,(p+1))=2^(a+1)*c*(∏ p ∈ P,p))
+    (av : a=(B*q^e)*v) (vo : Odd v) (qo : Odd q) (qp : 2≤q)
+    (bp : 1≤B) : UnitaryFermatSieve.Budget B q e (Ω c) := by
+  classical
+  obtain ⟨R,hR⟩ := GeometricQuotient.extract_step (B*q^e) vo
+  rw [←av] at hR
+  let C : Fin (e+1) → ℕ := Fin.cons (H*R*(2^B+1)) (fun j : Fin e => block (B*q^j.val) q)
+  have source : (∏i,C i)=(2^a+1)*H := by
+    rw [Fin.prod_univ_succ]
+    simp only [C,Fin.cons_zero,Fin.cons_succ]
+    rw [Fin.prod_univ_eq_prod_range (fun j => block (B*q^j) q),mul_assoc,
+      telescope B qo e,hR]
+    ring
   intro J hJ
   let f : (↑J : Type) ↪ Fin (e+1) :=
     ⟨fun j => (⟨j.val,(hJ j.val j.property).1⟩ : Fin e).succ,
       fun j k eq => Subtype.ext (Nat.succ.inj (congrArg Fin.val eq))⟩
-  have positive (i : Fin (e+1)) (hi : i ∈ univ.map f) : 1 ≤ cost i := by
+  have cost := geometric_factors pe oddCore coreLe E C source (univ.map f) (by
+    intro i hi
     obtain ⟨j,_,rfl⟩ := mem_map.mp hi
     let m := B*q^j.val
     have bound := hJ j.val j.property
@@ -131,21 +152,11 @@ theorem budget_from_balance {a B q e v H c : ℕ} {P : Finset ℕ}
       have comp : ¬(m+1).Prime := bound.2
       have cases : m=1 ∨ m=2 := by omega
       rcases cases with h | h <;> rw [h] at comp <;> norm_num at comp
-    apply charged (C:=C (f j)) (m:=m) (u:=q) (fun p hp => pe p (sub _ hp)) (eq _)
-    · exact (prod_le_prod_of_subset_of_one_le (f:=fun p : ℕ => 1+1/(p:ℚ)) (sub _)
-        (fun p _ => by positivity) (fun p _ _ => le_add_of_nonneg_right (by positivity))).trans_lt allab
-    · have cc (k : Fin e) : C k.succ = block (B*q^k.val) q := Fin.cons_succ ..
-      rw [show C (f j)=block m q from cc ⟨j.val,bound.1⟩]
-      exact block_eq m qo
-    · exact big
-    · exact bound.2
-    · exact qp
-    · exact nz _
-  have count : (univ.map f).card≤∑ i,cost i := calc
-    (univ.map f).card = ∑ _ ∈ univ.map f,(1:ℕ) := by simp
-    _ ≤ ∑ i ∈ univ.map f,cost i := sum_le_sum positive
-    _ ≤ ∑ i,cost i := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => Nat.zero_le _)
-  simpa [cost,cap] using count
+    refine ⟨m,q,big,bound.2,qp,?_⟩
+    have cc (k : Fin e) : C k.succ = block (B*q^k.val) q := Fin.cons_succ ..
+    rw [show C (f j)=block m q from cc ⟨j.val,bound.1⟩]
+    exact block_eq m qo)
+  simpa using cost
 
 open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (kernel_balance two_dvd_of_isUnitaryPerfect)
 
@@ -153,11 +164,10 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1 (kernel_balance two_dvd_of_isUnit
 def oddCore (n : ℕ) : ℕ :=
   ∏ p ∈ (n.primeFactors.erase 2).filter (fun r => 1<n.factorization r),p^n.factorization p
 
-/-- The composite-exponent budget holds for every unitary perfect number,
-at every positive base B for which a = B q^e v with odd v. -/
-theorem budget_of_unitary {n B q e v : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
-    (av : n.factorization 2=B*q^e*v) (vo : Odd v) (qo : Odd q) (qp : 2≤q)
-    (bp : 1≤B) : UnitaryFermatSieve.Budget B q e (Ω (oddCore n)) := by
+private theorem balance_of_unitary {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    ∃ (P : Finset ℕ) (H : ℕ), (∀ p ∈ P,p.Prime ∧ p ≠ 2) ∧ Odd (oddCore n) ∧
+      oddCore n ≤ H ∧ ((2^n.factorization 2+1)*H)*(∏ p ∈ P,(p+1))=
+        2^(n.factorization 2+1)*oddCore n*(∏ p ∈ P,p) := by
   classical
   let S := n.primeFactors.erase 2
   let N := S.filter (fun r => 1<n.factorization r)
@@ -184,7 +194,60 @@ theorem budget_of_unitary {n B q e v : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
     intro p hp
     obtain ⟨pr,h2⟩ := entries p (mem_filter.mp hp).1
     exact (pr.odd_of_ne_two h2).pow
-  exact budget_from_balance (fun p hp => entries p (mem_filter.mp hp).1) odd
-    (Finset.prod_le_prod' (fun p (_ : p∈N) => Nat.le_add_left _ 1)) bal av vo qo qp bp
+  exact ⟨P,_,(fun p hp => entries p (mem_filter.mp hp).1),odd,
+    Finset.prod_le_prod' (fun p (_ : p∈N) => Nat.le_add_left _ 1),bal⟩
+
+/-- The composite-exponent budget holds for every unitary perfect number,
+at every positive base B for which a = B q^e v with odd v. -/
+theorem budget_of_unitary {n B q e v : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (av : n.factorization 2=B*q^e*v) (vo : Odd v) (qo : Odd q) (qp : 2≤q)
+    (bp : 1≤B) : UnitaryFermatSieve.Budget B q e (Ω (oddCore n)) := by
+  obtain ⟨_,_,pe,odd,le,bal⟩ := balance_of_unitary hn
+  exact budget_from_balance pe odd le bal av vo qo qp bp
+
+/-- Given a product dividing the binary successor, each geometric factor at a
+composite successor costs at least one prime factor of the repeated odd core. -/
+theorem geometric_divisors_of_unitary {n N : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (C : Fin N → ℕ) (hC : (∏ i,C i) ∣ 2^n.factorization 2+1)
+    (J : Finset (Fin N)) (stages : ∀ i ∈ J, ∃ m u : ℕ, 3 ≤ m ∧ ¬(m+1).Prime ∧
+      2 ≤ u ∧ 2^(m*u)+1=(2^m+1)*C i) : J.card ≤ Ω (oddCore n) := by
+  classical
+  obtain ⟨P,H,pe,odd,le,bal⟩ := balance_of_unitary hn
+  obtain ⟨v,hv⟩ := hC
+  let D : Fin (N+1) → ℕ := Fin.cons (v*H) C
+  have source : (∏ i,D i)=(2^n.factorization 2+1)*H := by
+    rw [Fin.prod_univ_succ]
+    simp only [D,Fin.cons_zero,Fin.cons_succ]
+    rw [hv]
+    ring
+  let f : Fin N ↪ Fin (N+1) := ⟨Fin.succ,Fin.succ_injective _⟩
+  have cost := geometric_factors pe odd le bal D source (J.map f) (by
+    intro i hi
+    obtain ⟨j,hj,rfl⟩ := mem_map.mp hi
+    exact stages j hj)
+  simpa using cost
+
+/-- A chain can use different odd multipliers at each stage. Composite starting
+successors across the whole chain draw on the same odd-core budget. -/
+theorem mixed_chain_of_unitary {n N v : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (m u : ℕ → ℕ) (step : ∀ j < N, Odd (u j) ∧ m (j+1)=m j*u j)
+    (top : n.factorization 2=m N*v) (vo : Odd v) (J : Finset (Fin N))
+    (good : ∀ j ∈ J, 3 ≤ m j ∧ ¬(m j+1).Prime ∧ 2 ≤ u j) :
+    J.card ≤ Ω (oddCore n) := by
+  have tel (k : ℕ) (hk : k ≤ N) :
+      (2^m 0+1)*(∏ j ∈ range k,block (m j) (u j))=2^m k+1 := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      have h := step k (by omega)
+      rw [prod_range_succ,←mul_assoc,ih (by omega),h.2,←block_eq _ h.1]
+  obtain ⟨v',hv'⟩ := GeometricQuotient.extract_step (m N) vo
+  have dvd : (∏ j : Fin N, block (m j) (u j)) ∣ 2^n.factorization 2+1 := by
+    rw [Fin.prod_univ_eq_prod_range (fun j => block (m j) (u j)),top,hv',←tel N le_rfl]
+    exact ⟨(2^m 0+1)*v',by ring⟩
+  apply geometric_divisors_of_unitary hn _ dvd J
+  intro j hj
+  have g := good j hj
+  exact ⟨m j,u j,g.1,g.2.1,g.2.2,block_eq _ (step j j.isLt).1⟩
 
 end UnitaryLayerBudget
