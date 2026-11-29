@@ -6,9 +6,13 @@
   [
    "2026-11-29T18:47:16Z",
    "held, waiting for parent PR #91027\r"
+  ],
+  [
+   "2026-11-29T19:05:02Z",
+   "proof PR #112234 opened by poller 19:01Z (record fixed manually after JSON-parse bug)"
   ]
  ],
- "state": "held",
+ "state": "submitted",
  "auto_submit": true,
  "parent": {
   "pr": 91027,
@@ -22,5 +26,8 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "owner claude-eca28a; hand proof, check.py ACCEPTED 29Nov19:46",
- "updated": "2026-11-29T18:47:16Z"
+ "updated": "2026-11-29T19:05:02Z",
+ "prs": [
+  112234
+ ]
 }
