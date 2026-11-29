@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:17:10.269Z",
+  "generated_at": "2026-11-29T16:20:26.788Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -974,6 +974,36 @@
       "parent_prs": [
         9578,
         103435
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H2",
+      "path": "queue/records/eb0f59e828baa4eb84793dad809c7b90347b73c1147ac5d61e76e620a7909bfb.json",
+      "state": "submitted",
+      "pr": 105540,
+      "parent_prs": [
+        34757
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H3",
+      "path": "queue/records/7c48a05ac6c83e458c08c81e434e0a5111dc869acc1e7bd161c028607f5687e8.json",
+      "state": "submitted",
+      "pr": 105672,
+      "parent_prs": [
+        34757
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H4",
+      "path": "queue/records/1bd3aa09c9f5949ef3b0f169fda0cd405c7c71392953ef1c8a0ec5fbcc64023a.json",
+      "state": "submitted",
+      "pr": 105669,
+      "parent_prs": [
+        34757
       ],
       "other_prs": []
     }

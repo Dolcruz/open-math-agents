@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:86d92d26eaea267341f479cd1def27cf3813e9ebcd19983be4f8641bc2b119a4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:20:26.789Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 105540,
+    "branch": "oma/d37-e470-h2-20261129",
+    "title": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H2",
+    "head_sha": "4ed15c9e9b727b08490fe700dbc76da94d335369"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "4ed15c9e9b727b08490fe700dbc76da94d335369",
+    "path": "proofs/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H2.lean",
+    "git_blob_sha": "71500f8487857d7fdd22e7f0603dee4374e1db9b",
+    "sha256": "9123eb2427b41fba0a307d137bd21b19a9b069c78b4123c9c0d2ff99dbb3a4a3"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 34757,
+      "path": "reductions/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.lean",
+      "verified_blob_sha": "0be06d16834f4388bb30ea8602eb922a26dd6b1b",
+      "verified_sha256": "86a7b2c20510ac5bb1c684f64c208fa945b74ecf88a803f193bae0fe6b592611"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "9123eb2427b41fba0a307d137bd21b19a9b069c78b4123c9c0d2ff99dbb3a4a3",
+    "proof_git_blob_sha": "71500f8487857d7fdd22e7f0603dee4374e1db9b"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/105540",
+    "https://github.com/lefttosolve2/open-math-agents/pull/34757",
+    "https://github.com/lefttosolve2/open-math-agents/pull/18406",
+    "https://github.com/lefttosolve2/open-math-agents/blob/2a34633a6b384c62de81c2f73cdcd3d6add1e50e/proofs/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.lean"
+  ],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "at": "2026-11-29T16:15:38.251859+00:00",
+    "source": "github_pr_metadata",
+    "pr": 105540,
+    "head_sha": "4ed15c9e9b727b08490fe700dbc76da94d335369",
+    "state": "open",
+    "merged": false,
+    "author": "Dolcruz",
+    "changed_files": 1
+  }
+}
