@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:39:19.058Z",
+  "generated_at": "2026-11-29T15:39:29.074Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -434,9 +434,10 @@
     {
       "target": "Green14.W_3_17.R2.H2.R1.H4",
       "path": "queue/records/9caec015de1a533f7efc34482d171b7f84d6e28e85d4d8f5d03f0157fdb5d2da.json",
-      "state": "submitted",
+      "state": "kernel_accepted",
       "pr": 95129,
-      "parent_prs": []
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
