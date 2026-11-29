@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H2",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:09:34.078Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 103843,
+    "branch": "codex/7a790a-e131-pz-h2-20261129",
+    "title": "Erdos131.erdos_131.variants.pham_zakharov.R1.H2",
+    "head_sha": "44742261bf69ab800f7a41c7c5e8e9d1252500a5"
+  },
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T16:09:34.078Z",
+    "pr": 103843,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "44742261bf69ab800f7a41c7c5e8e9d1252500a5",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/103843"
+  }
+}
