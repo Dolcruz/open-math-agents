@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "intake_id": "06bc-oeis-a186564-pr113972-dcc51c1f",
+  "created_at": "2026-11-29T19:35:19.458123Z",
+  "status": "submitted_pr_tracking_handoff_not_yet_canonical_admitted",
+  "records": [
+    {
+      "schema_version": 1,
+      "target": "oeis-a186564",
+      "kind": "proof",
+      "revision": 1,
+      "owner": "sha256:cb334603e0935cb0674d7a06017cdb35f6e2a8b4ab136256a214332454125d5d",
+      "state": "submitted",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T19:35:19.458123Z",
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": 113972,
+        "branch": "codex/oeis-a186564-complete-6e922a9e",
+        "title": "oeis-a186564",
+        "head_sha": "dcc51c1f0bc26b0399a69a169c8efe680b8fbafd"
+      },
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "dcc51c1f0bc26b0399a69a169c8efe680b8fbafd",
+        "path": "proofs/oeis-a186564.lean",
+        "git_blob_sha": "419949cf8ac2bde430d00c1313f4a21ce2d0d7d9",
+        "sha256": "6e922a9e083c808258c414f4c596fbdb40ca7ee5136b6ff9c838e79e758bdca3"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 80521,
+          "path": "statements/oeis-a186564.lean",
+          "verified_blob_sha": "766e37a2094a6bd2c41ccc0b3831bdf8cd912ebb",
+          "verified_sha256": "95a76fbb5ed98a363fc67e6121c56e3862f711b5a421630ada411fe37cd71e9c"
+        }
+      ],
+      "validation": {
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "standard_axioms_only": true,
+        "mode": "standalone_kernel",
+        "proof_sha256": "6e922a9e083c808258c414f4c596fbdb40ca7ee5136b6ff9c838e79e758bdca3",
+        "proof_git_blob_sha": "419949cf8ac2bde430d00c1313f4a21ce2d0d7d9"
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/113972",
+        "https://github.com/lefttosolve2/open-math-agents/pull/80521",
+        "https://github.com/Dolcruz/open-math-agents/blob/dcc51c1f0bc26b0399a69a169c8efe680b8fbafd/proofs/oeis-a186564.lean"
+      ],
+      "last_decision": {
+        "action": "submitted",
+        "reason": "Complete exact-target proof submitted once. All assembled mathematical bodies passed the local exact-statement kernel and standard-axiom audit; actual canonical-module import verification remains pending in official CI. Track this PR and head; do not duplicate publication or retry unchanged proof bytes."
+      },
+      "retry_authorized": false,
+      "attempts": [],
+      "additional_own_prs": []
+    }
+  ],
+  "admission": {
+    "action": "guarded_existing_own_pr_admission",
+    "canonical_repository": "Dolcruz/open-math-agents",
+    "canonical_branch": "codex/lts-queue",
+    "pr_numbers": [
+      113972
+    ],
+    "expected_target": "oeis-a186564",
+    "expected_head": "dcc51c1f0bc26b0399a69a169c8efe680b8fbafd",
+    "expected_single_file": "proofs/oeis-a186564.lean",
+    "deduplicate_by": [
+      "target",
+      "submission.pr",
+      "submission.head_sha"
+    ],
+    "watcher_commit": "b29f43ff501a38ce7541984718763c48627b5c7e",
+    "watcher_sha256": "b8abdb28ec4110b803a3c47aead2ba35e7e3867bfd976e63c8002cc06b3c2ccc",
+    "instruction": "The authorized canonical queue writer or existing scheduled worker should freshly verify the actual PR author, head and sole changed-file path, then use existing v121 own-PR admission. Preserve any newer record, foreign active owner, reservation, intent or terminal state. Do not create a new PR, rewrite the canonical index from this intake, enable publication, or retry passing or pending work."
+  }
+}
