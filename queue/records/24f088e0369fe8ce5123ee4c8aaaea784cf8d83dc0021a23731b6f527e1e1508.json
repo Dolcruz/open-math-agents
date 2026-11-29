@@ -2,23 +2,39 @@
   "schema_version": 1,
   "target": "mo-400902",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "superseded",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:43:15.513Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 28875,
     "branch": null,
     "title": "mo-400902",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/28875"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:43:13.281Z",
+    "main_sha": "505a7cce8c76331a780f460658ebf0bec544277e",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 28875,
+      "state": "open",
+      "merged": false,
+      "head": "ce9ba834645338a8122fa3f88a00af8bc3507d1a",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/28875"
+    }
+  },
+  "last_decision": {
+    "action": "superseded",
+    "reason": "Exact proof is already on upstream main"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
