@@ -2,23 +2,38 @@
   "schema_version": 1,
   "target": "Erdos272.erdos_272.variants.szabo.R1.H3",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:36:08.198Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 95921,
     "branch": null,
-    "title": "Prove Erdos272.erdos_272.variants.szabo.R1.H3",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/95921"
+    "title": "Erdos272.erdos_272.variants.szabo.R1.H3",
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:36:03.831Z",
+    "main_sha": "3bbde1529cc0ba119fff130811d040a19ecaf205",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 95921,
+      "state": "open",
+      "merged": false,
+      "head": "929d60f5dfc45965bf4b5a61026ca90928309787",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/95921"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
