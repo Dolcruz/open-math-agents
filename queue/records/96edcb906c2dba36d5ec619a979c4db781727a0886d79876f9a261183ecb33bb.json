@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "worker-8c187e8d6be4",
-  "state": "proof_ready",
-  "updated_at": "2026-11-29T14:45:49.084Z",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:59:33.846Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -24,11 +24,12 @@
   },
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 98934,
     "branch": "codex/astra-erdos100-h1-20261129-main-eda58a7d",
     "title": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
     "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos100.erdos_100.variants.guth_katz.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/c3c1e44e66f74eec3c7765ddcdc8841459fff457/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
-    "head_sha": "c3c1e44e66f74eec3c7765ddcdc8841459fff457"
+    "head_sha": "c3c1e44e66f74eec3c7765ddcdc8841459fff457",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/98934"
   },
   "history": [],
   "provenance": [
@@ -42,5 +43,15 @@
     "lint_passed": true,
     "source_fidelity_passed": true,
     "standard_axioms_only": false
+  },
+  "last_observation": {
+    "source": "public GitHub PR metadata",
+    "at": "2026-11-29T14:59:33.846Z",
+    "pr": 98934,
+    "author": "Dolcruz",
+    "head": "c3c1e44e66f74eec3c7765ddcdc8841459fff457",
+    "merged": false,
+    "state": "open",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/98934"
   }
 }
