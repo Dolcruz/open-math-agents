@@ -98,7 +98,7 @@ function decide(r, e) {
   if(e.existing && e.verdict==='accepted') return {action:'accepted'};
   if(e.existing && e.verdict!=='rejected') return {action:'pending',reason:'Current head has no terminal rejection'};
   if(r.action_lock && ['publishing','updating','ambiguous'].includes(r.action_lock.stage) && !e.recovered_submission) return {action:'reconcile_submission',reason:'A previous publication may have succeeded; reconcile its exact branch before retrying'};
-  if(!r.submission_authorized) return {action:e.existing?'needs_repair':'tracked',reason:'Proof publication has not been authorized in this record'};
+  if(!r.submission_authorized) return {action:e.existing?'needs_repair':'tracked',state:e.existing?'needs_repair':r.state,reason:'Proof publication has not been authorized in this record'};
   validateRecord(r);
   if(!e.parents_ready) return {action:'waiting_dependency',reason:e.parent_issue || 'Parent has not merged or checked dependency blob is absent'};
   if(e.closure?.state==='solved') return {action:'superseded',reason:'Target is already closed through a fully proved reduction',closure:e.closure};
@@ -314,7 +314,7 @@ async function evidence(api,r,{trackingOnly=false}={}) {
   return e;
 }
 function actionState(d) {
-  return {accepted:'kernel_accepted',pending:'submitted',submit:'proof_ready',retry:'rejected',tracked:'tracked',blocked:'blocked'}[d.action]||d.action;
+  return d.state || {accepted:'kernel_accepted',pending:'submitted',submit:'proof_ready',retry:'rejected',tracked:'tracked',blocked:'blocked'}[d.action]||d.action;
 }
 function compactEvidence(e) {
   return {checked_at:e.checked_at,main_sha:e.main_sha,verdict:e.verdict,parent_issue:e.parent_issue,dependencies:e.dependencies,closure:e.closure,rivals:e.rivals,
