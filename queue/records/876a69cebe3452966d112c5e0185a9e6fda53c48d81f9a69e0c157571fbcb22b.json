@@ -2,23 +2,39 @@
   "schema_version": 1,
   "target": "Erdos101.erdos_101.R3.H2.R2.H2.R2.H1",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "superseded",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:32:18.480Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 50188,
     "branch": null,
     "title": "Erdos101.erdos_101.R3.H2.R2.H2.R2.H1",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/50188"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:32:12.792Z",
+    "main_sha": "d301dec82be3fa8b06163be1ec41c58d4cebb64d",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 50188,
+      "state": "open",
+      "merged": false,
+      "head": "f4414e7b6967b70b9fb9408c6a5dac6b33b6cc3d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/50188"
+    }
+  },
+  "last_decision": {
+    "action": "superseded",
+    "reason": "Exact proof is already on upstream main"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
