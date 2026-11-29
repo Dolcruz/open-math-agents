@@ -64,6 +64,8 @@ function internalToCanonical(r) {
   if(r.action_lock)raw.connector_lock=r.action_lock;else delete raw.connector_lock;
   if(r.submission_intent)raw.submission_intent=r.submission_intent;
   if(r._raw?.additional_own_prs)raw.additional_own_prs=r._raw.additional_own_prs.filter(Number.isInteger);
+  if(r._raw?.additional_own_pr_metadata)raw.additional_own_pr_metadata=r._raw.additional_own_pr_metadata
+    .map(x=>publicOwnPrMetadata(x,r.target)).filter(x=>x&&raw.additional_own_prs?.includes(x.pr));
   if(r._raw?.last_observation)raw.last_observation=r._raw.last_observation;
   if(r._raw?.known_competing_prs)raw.known_competing_prs=r._raw.known_competing_prs.filter(Number.isInteger);
   return raw;
@@ -606,6 +608,21 @@ async function register(tools,records,{actor='agent',replace=false}={}) {
     return data;
   },`Register ${records.length} proof handoff(s)`,records.map(r=>r.target));
 }
+function publicOwnPrMetadata(x,target) {
+  const dir={proof:'proofs',reduction:'reductions',statement:'statements'}[x?.kind];
+  if(typeof dir!=='string'||!Number.isSafeInteger(x.pr)||x.pr<=0)return null;
+  const result={pr:x.pr,kind:x.kind,path:`${dir}/${target}.lean`,url:`https://github.com/${UPSTREAM}/pull/${x.pr}`};
+  if(SHA.test(x.head||''))result.head=x.head;
+  if(x.state==='open'||x.state==='closed')result.state=x.state;
+  if(typeof x.merged==='boolean')result.merged=x.merged;
+  return result;
+}
+function associateOwnPr(r,info) {
+  const metadata=publicOwnPrMetadata(info,r.target);if(!metadata)return;
+  r._raw ||= {};
+  r._raw.additional_own_prs=[...new Set([...(r._raw.additional_own_prs||[]),metadata.pr])];
+  r._raw.additional_own_pr_metadata=[...(r._raw.additional_own_pr_metadata||[]).filter(x=>x?.pr!==metadata.pr),metadata];
+}
 async function admitOwnPr(api,store,number) {
   if(!Number.isInteger(number)||number<=0)throw new Error('Invalid triggering PR number');
   const pr=await api.get(`${UPSTREAM}/pulls/${number}`,{fresh:true});
@@ -614,11 +631,30 @@ async function admitOwnPr(api,store,number) {
   if(files.length!==1) return {pr:number,action:'review_required',reason:'Own PR is not exactly one registered Lean file'};
   const match=files[0].filename.match(/^(proofs|reductions|statements)\/(.+)\.lean$/);
   if(!match||!TARGET.test(match[2]))return {pr:number,action:'review_required',reason:'Cannot identify exact canonical target'};
-  const target=match[2];let result;
+  const target=match[2],kind={proofs:'proof',reductions:'reduction',statements:'statement'}[match[1]];
+  const observed={pr:number,kind,head:pr.head.sha,state:pr.state,merged:pr.merged};let result;
   await store.update(data=>{
     let r=data.records[target];
+    const recordedKind=r?._raw?.kind||'proof';
+    if(r&&recordedKind!==kind) {
+      if(kind!=='proof') {
+        // A statement/reduction event must not adopt or retire a proof handoff.
+        associateOwnPr(r,observed);
+        result={pr:number,target,action:'associated_kind',recorded_kind:recordedKind,incoming_kind:kind};return data;
+      }
+      if(r.proof||r.action_lock||r.submission_authorized||r.submission_intent||r._raw?.manual_publication_hold) {
+        // Keep this proof out of the known-PR set so discovery retries it after
+        // the explicit handoff/reservation is resolved.
+        result={pr:number,target,action:'review_required',reason:'A different-kind prepared handoff or publication reservation must be resolved first'};return null;
+      }
+      // A discovery-only statement may arrive first, even already merged. The
+      // actual proof becomes primary; retain its statement as an associated PR.
+      if(r.existing_pr)associateOwnPr(r,{pr:r.existing_pr,kind:recordedKind,head:r.expected_head,
+        state:['merged','closed'].includes(r.state)?'closed':'open',merged:r.state==='merged'});
+      r._raw.kind=kind;delete r.existing_pr;
+    }
     if(r?.existing_pr&&r.existing_pr!==number) {
-      r._raw.additional_own_prs=[...new Set([...(r._raw.additional_own_prs||[]),number])];
+      associateOwnPr(r,observed);
       result={pr:number,target,action:'review_duplicate',recorded_pr:r.existing_pr};return data;
     }
     if(r?.action_lock) {
@@ -628,7 +664,7 @@ async function admitOwnPr(api,store,number) {
       delete r.action_lock;
     }
     if(!r){
-      const raw={schema_version:1,target,kind:{proofs:'proof',reductions:'reduction',statements:'statement'}[match[1]],revision:0,owner:'worker-public-pr-discovery',state:'submitted',auto_submit:false,dependencies:[],artifact:null,submission:{repository:UPSTREAM,pr:null,branch:null,title:target,body:null},history:[],provenance:[]};
+      const raw={schema_version:1,target,kind,revision:0,owner:'worker-public-pr-discovery',state:'submitted',auto_submit:false,dependencies:[],artifact:null,submission:{repository:UPSTREAM,pr:null,branch:null,title:target,body:null},history:[],provenance:[]};
       r=canonicalToInternal(raw,`queue/records/${sha256(target)}.json`);data.records[target]=r;
     }
     r.existing_pr=number;r.expected_head=pr.head.sha;r.submission_branch=pr.head.ref;r.submission_authorized=false;r.auto_submit_after_release=false;
@@ -652,7 +688,7 @@ async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=n
     for(const number of candidates.filter(p=>!known.has(p))) {
       try {admissions.push(await admitOwnPr(api,store,number));}catch(e){admissions.push({pr:number,action:'blocked',reason:e.message});}
     }
-    if(admissions.some(x=>x.action==='registered'||x.action==='review_duplicate'))snapshot=await store.load({targets,prNumbers});
+    if(admissions.some(x=>['registered','review_duplicate','associated_kind'].includes(x.action)))snapshot=await store.load({targets,prNumbers});
   }
   const selected=Object.values(snapshot.data.records).filter(r=>!TERMINAL.has(r.state) && (!targets||targets.includes(r.target)) && (!prNumbers||prNumbers.includes(r.existing_pr)||(r.dependencies||[]).some(d=>prNumbers.includes(d.pr))||(r.release_after_prs||[]).some(p=>prNumbers.includes(p))||(r._raw.additional_own_prs||[]).some(p=>prNumbers.includes(p))));
   const results=[],observations=[];let actions=0;

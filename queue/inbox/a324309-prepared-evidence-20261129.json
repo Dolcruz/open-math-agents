@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a324309.R1.H2",
+  "record": {
+    "schema_version": 1,
+    "target": "oeis-a324309.R1.H2",
+    "kind": "proof",
+    "revision": 1,
+    "owner": "sha256:bf3ef2fdba2b9dae1fabfd96ac675cdaf7a65acb4318bc77790cfe77e2575b6e",
+    "state": "waiting_dependency",
+    "auto_submit": false,
+    "updated_at": "2026-11-29T16:23:12.530Z",
+    "auto_submit_after_release": true,
+    "submission": {
+      "repository": "lefttosolve2/open-math-agents",
+      "pr": null,
+      "branch": "codex/2b816-a324309-r1h2-20261129",
+      "title": "oeis-a324309.R1.H2",
+      "head_sha": "7f93ac46165e59a3f950b3377a32ef7b311e7815"
+    },
+    "artifact": {
+      "repository": "Dolcruz/open-math-agents",
+      "commit": "7f93ac46165e59a3f950b3377a32ef7b311e7815",
+      "path": "proofs/oeis-a324309.R1.H2.lean",
+      "git_blob_sha": "d97d05166fa7ad836f536352f85079e17cdd4c18",
+      "sha256": "cbf96d221c69dfbb1e370076d482b5e161ea757992c78d69402ab726c4d32ceb"
+    },
+    "dependencies": [
+      {
+        "parent_pr": 103010,
+        "path": "reductions/oeis-a324309.R1.lean",
+        "verified_blob_sha": "2d76e06ed24d44f7b73d40fe53a916c2b2d98b41"
+      }
+    ],
+    "release_after_prs": [
+      103010
+    ],
+    "validation": {
+      "lint_passed": true,
+      "source_fidelity_passed": true,
+      "standard_axioms_only": true,
+      "mode": "standalone_kernel",
+      "proof_sha256": "cbf96d221c69dfbb1e370076d482b5e161ea757992c78d69402ab726c4d32ceb",
+      "proof_git_blob_sha": "d97d05166fa7ad836f536352f85079e17cdd4c18"
+    },
+    "public_sources": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/103010",
+      "https://github.com/lefttosolve2/open-math-agents/pull/38268"
+    ],
+    "retry_authorized": false,
+    "attempts": []
+  },
+  "source_files": {
+    "oeis-a324309.R1.H2.lean": "import OMAReductions.R_oeis_a324309_R1\n\ntheorem OMA.solution : OMA.R_oeis_a324309_R1.H2 := by\n  intro n hn m hm\n  change ¬ 10 ∣ m ∧ OMA.S_oeis_a324309.HasDouble (m ^ n) at hm\n  by_contra h\n  have cases_m : m = 0 ∨ m = 1 := by omega\n  rcases cases_m with rfl | rfl\n  · exact hm.1 (dvd_zero 10)\n  · obtain ⟨d, hd⟩ := hm.2\n    have hlen := hd.length_le\n    norm_num [Nat.digits_of_lt] at hlen\n",
+    "parent-statement.lean": "import Mathlib\n\n/-!\n# A324309: Smallest number m such that m is not a multiple of 10 and m^n has two or more identical adjacent decimal digits.\n\nSource: https://oeis.org/A324309\nCredit: @JeremyDevs\n\nFormalizes the conjecture recorded in OEIS A324309 (Chai Wah Wu, Feb 21 2019): a(n) = 2 for n >\n126, i.e., 2^n has two or more identical adjacent decimal digits for n > 126.\n\nConventions:\n* The sequence has offset 1 (data 11, 12, 11, 16, 6, 6, 6, 4, 4, 6, 3, 3, ...).\n* `HasDouble N` says that the decimal expansion of N has two identical adjacent digits: some list\n  [d, d] is a contiguous sublist (`List.IsInfix`, notation `<:+:`) of `Nat.digits 10 N`.\n* a(n) is the smallest natural number m, not a multiple of 10, such that m^n has two identical\n  adjacent decimal digits; `a(n) = 2` is stated as `IsLeast` of that set (0 and 1 are never in the\n  set for n > 0, since 0^n = 0 and 1^n = 1 have at most one digit).\n-/\n\nnamespace OMA.S_oeis_a324309\n\n/-- The decimal expansion of N has two or more identical adjacent digits. -/\ndef HasDouble (N : ℕ) : Prop := ∃ d : ℕ, [d, d] <:+: Nat.digits 10 N\n\n/-- The conjecture recorded in A324309. -/\ntheorem main : ∀ n : ℕ, 126 < n → IsLeast {m : ℕ | ¬ 10 ∣ m ∧ HasDouble (m ^ n)} 2 := by\n  sorry\n\nend OMA.S_oeis_a324309\n",
+    "parent-reduction.lean": "import OMAStatements.S_oeis_a324309\n\nnamespace OMA.R_oeis_a324309_R1\n\nopen OMA.S_oeis_a324309\n\n/-- The proposed least value belongs to the defining set. -/\ndef H1 : Prop :=\n  ∀ n : ℕ, 126 < n → (2) ∈ {m : ℕ | ¬ 10 ∣ m ∧ HasDouble (m ^ n)}\n\n/-- Every element of the defining set is bounded below by the proposed least value. -/\ndef H2 : Prop :=\n  ∀ n : ℕ, 126 < n → ∀ m ∈ {m : ℕ | ¬ 10 ∣ m ∧ HasDouble (m ^ n)}, (2) ≤ m\n\ntheorem main : H1 → H2 → type_of% @OMA.S_oeis_a324309.main := by\n  intro h1 h2 n hn\n  exact ⟨h1 n hn, fun m hm => h2 n hn m hm⟩\n\nend OMA.R_oeis_a324309_R1\n",
+    "A324309-exact-check.lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.List.Infix\nimport Mathlib.Order.Bounds.Basic\n\nnamespace OMA.S_oeis_a324309\n\n/-- The decimal expansion of N has two or more identical adjacent digits. -/\ndef HasDouble (N : ℕ) : Prop := ∃ d : ℕ, [d, d] <:+: Nat.digits 10 N\n\nend OMA.S_oeis_a324309\n\nnamespace OMA.R_oeis_a324309_R1\n\nopen OMA.S_oeis_a324309\n\n/-- The proposed least value belongs to the defining set. -/\ndef H1 : Prop :=\n  ∀ n : ℕ, 126 < n → (2) ∈ {m : ℕ | ¬ 10 ∣ m ∧ HasDouble (m ^ n)}\n\n/-- Every element of the defining set is bounded below by the proposed least value. -/\ndef H2 : Prop :=\n  ∀ n : ℕ, 126 < n → ∀ m ∈ {m : ℕ | ¬ 10 ∣ m ∧ HasDouble (m ^ n)}, (2) ≤ m\n\nend OMA.R_oeis_a324309_R1\n\ntheorem OMA.solution : OMA.R_oeis_a324309_R1.H2 := by\n  intro n hn m hm\n  change ¬ 10 ∣ m ∧ OMA.S_oeis_a324309.HasDouble (m ^ n) at hm\n  by_contra h\n  have cases_m : m = 0 ∨ m = 1 := by omega\n  rcases cases_m with rfl | rfl\n  · exact hm.1 (dvd_zero 10)\n  · obtain ⟨d, hd⟩ := hm.2\n    have hlen := hd.length_le\n    norm_num [Nat.digits_of_lt] at hlen\n\n\n#print axioms OMA.solution\n"
+  },
+  "validation": {
+    "entire_body_with_exact_definitions": "standalone kernel passed",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "canonical_import_check": "pending CI",
+    "repository_lint": "passed",
+    "remote_proof_sha256_verified": true,
+    "one_added_proof_file_verified": true
+  }
+}
