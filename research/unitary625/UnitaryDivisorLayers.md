@@ -118,4 +118,31 @@ Take the representative \(1\le j\le p-1\) of \(j_0\bmod(p-1)\). At every index \
 \]
 Indeed, on this family \(a\) is at most \(2^S\) times a finite product over \(Q\), by the fixed-prime bound. Subbarao and Warren proved that \(n\) has at most \(a+2\) distinct prime factors and that only finitely many unitary perfect numbers have any specified number of distinct prime factors. Conversely, a finite family has finite maxima and uses only finitely many prime bases. The three bounds themselves remain open in general. [Subbarao and Warren, *Unitary perfect numbers*](https://doi.org/10.4153/CMB-1966-018-4)
 
-The [source partition](UnitarySourcePartition.lean) proves an exact integral factorization by successively removing the largest simple odd prime. The [geometric threshold estimates](UnitaryGeometricTail.lean) and [counting argument](UnitaryLayerBudget.lean) prove the budget for every actual unitary perfect number, starting from the competition's unitary divisor formula. The [fixed-prime multiplicity theorem](UnitaryPrimeMultiplicity.lean) applies it for every odd prime power dividing \(v_2(n)\). The [finiteness criterion](UnitarySmoothExponent.lean) combines it with the Subbarao–Warren estimates. The [cyclotomic inequalities](UnitaryDivisorLayers.lean) and [congruence and subgroup estimates](UnitaryFermatSieve.lean) have separate Lean proofs. The general divisor counts and the analytic density and summability conclusions above have proofs on paper.
+## A sieve over all small odd primes
+
+Whenever \(p<q\) are odd primes and \(q\) is a primitive root modulo \(p\), every unitary perfect number satisfies
+\[
+                     v_q(a)\le(h+1)(p-1).
+\]
+In fact \(2^s\) is a unit modulo \(p\), so some \(1\le j\le p-1\) satisfies \(q^j\equiv-2^{-s}\bmod p\). Every positive index in the same residue class gives a proper divisor \(p\) of \(2^s q^j+1\). The charge bound gives the result for every \(s\), including zero.
+
+This gives a stronger reciprocal-sum estimate. Write \(\log_i x\) for the natural logarithm iterated \(i\) times and consider sufficiently large \(x\) that these quantities are positive. There is an absolute constant \(D\) with the following property. For each \(H\), the primes \(q\) for which some unitary perfect number has \(h\le H\) and
+\[
+             v_q(a)>D(H+1)(\log_3 q)(\log_4 q)
+\]
+have convergent sum of reciprocals.
+
+For odd primes \(p\le z\) the fraction of reduced classes that are primitive roots is \(\rho_p=\varphi(p-1)/(p-1)\). We first show that \(\sum_{3\le p\le z}\rho_p\gg z/\log z\). The bound \(-\log(1-1/r)\le 2/r\) gives
+\[
+ \sum_{3\le p\le z}-\log\rho_p
+ \le 2\sum_{r\le z}\frac{1}{r}\#\{3\le p\le z:p\equiv1\bmod r\},
+\]
+where both indices run over primes. For \(r\le\sqrt z\), Brun–Titchmarsh bounds the count by \(4z/((r-1)\log z)\), and \(\sum_{r\ge2}1/(r(r-1))\le1\). Each \(p-1\) has at most one prime factor larger than \(\sqrt z\), giving a further \(O(\pi(z)/\sqrt z)\). The prime number theorem bounds the average of \(-\log\rho_p\) by an absolute constant. The arithmetic-geometric mean inequality now gives the claimed lower bound for the sum of the \(\rho_p\).
+
+In \(x\le q<2x\), choose \(z=D(\log_3 x)(\log_4 x)\) and \(M=\prod_{3\le p\le z}p\). Every exceptional \(q\) must avoid the primitive roots modulo each of these primes. By the Chinese remainder theorem the allowed fraction of reduced classes is
+\[
+             \prod_{3\le p\le z}(1-\rho_p)\le \exp(-c z/\log z)
+\]
+for some absolute \(c>0\). Since \(\log M\le z\log z=o(\log x)\), Brun–Titchmarsh on these classes bounds the count in the interval by \(O(x\exp(-c z/\log z)/\log x)\). For a sufficiently large absolute \(D\), the exponential factor is at most \(\exp(-2\log_3 x)=1/(\log_2 x)^2\). Summing dyadically reduces the reciprocal sum to \(\sum_{t\ge3}1/(t(\log t)^2)\), which converges. [Montgomery and Vaughan, *The large sieve*](https://doi.org/10.1112/S0025579300004708)
+
+The [source partition](UnitarySourcePartition.lean) proves an exact integral factorization by successively removing the largest simple odd prime. The [geometric threshold estimates](UnitaryGeometricTail.lean) and [counting argument](UnitaryLayerBudget.lean) prove the budget for every actual unitary perfect number, starting from the competition's unitary divisor formula. The [fixed-prime multiplicity theorem](UnitaryPrimeMultiplicity.lean) applies it for every odd prime power dividing \(v_2(n)\). The [finiteness criterion](UnitarySmoothExponent.lean) combines it with the Subbarao–Warren estimates. The [primitive-root obstruction](UnitaryPrimitiveRootSieve.lean), [cyclotomic inequalities](UnitaryDivisorLayers.lean), and [congruence and subgroup estimates](UnitaryFermatSieve.lean) have separate Lean proofs. The general divisor counts and the analytic density and summability conclusions above have proofs on paper.
