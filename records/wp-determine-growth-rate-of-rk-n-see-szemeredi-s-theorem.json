@@ -1,0 +1,26 @@
+{
+ "id": "wp-determine-growth-rate-of-rk-n-see-szemeredi-s-theorem",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:09:28Z",
+ "history": [
+  [
+   "2026-11-29T19:09:28Z",
+   "held, waiting for parent PR #93039"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 93039,
+  "path": "statements/wp-determine-growth-rate-of-rk-n-see-szemeredi-s-theorem.lean",
+  "blob": "f99bb5f34e766efc07b82abd5261bee70f481688"
+ },
+ "proof": {
+  "path": "proofs/wp-determine-growth-rate-of-rk-n-see-szemeredi-s-theorem.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-determine-growth-rate-of-rk-n-see-szemeredi-s-theorem.lean",
+  "sha256": "b833abb693441292f0b30acdccbdc028b15fcb73da11ba47c8e7276fc1676702",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:09:28Z"
+}
