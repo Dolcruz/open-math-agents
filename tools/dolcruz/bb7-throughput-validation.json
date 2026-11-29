@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "base_code_commit": "7cb2d61f8dd1efdf25e522045c78c76dd559bc1c",
+  "base_code_sha256": "517c740b5a1509339df1d316d5a4026db6a4f52682977971c08a1b387aba5712",
+  "node_tests": {
+    "passed": 91,
+    "failed": 0
+  },
+  "partial_clone_scanner_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "source_hashes": {
+    "tools/dolcruz/dependency_watcher.cjs": "05906e836eb81f11e5431113b13e491881a1f1dc53d04440baf4ab54a03533f6",
+    "tools/dolcruz/test_dependency_watcher.cjs": "fda3bacc6bb39112c5320f50db54446cac2b7456a69ee029c1015e1194743b2f",
+    "tools/dolcruz/test_observation_batch.cjs": "16d74abc775a9efd8d15ce3df24e45ec1d9a5eb4badecb13e4769aba42874c75",
+    "tools/dolcruz/test_duplicate_rejection.cjs": "570cbcf6302f7f461268fb80ebe36f5e56384203ed822651e2443df18bec7323",
+    "tools/dolcruz/family_scan.py": "300d0b0f26d809073f1834d8f5346043759252e91b7059db0929e6bbbd09eafa",
+    "tools/dolcruz/test_family_scan_partial.py": "adbbbed9f7319200403e81173fc2310fb9e2278948ba47c26bafe5b78db2a10c"
+  },
+  "live_scanner_check": {
+    "snapshot": "dccca4f0a9b25794a426569c97f98f0bb769eb39",
+    "family": "OeisA108569.conjecture",
+    "proof_paths_indexed": 24067,
+    "proof_bodies_missing_locally": 4092,
+    "duration_seconds": 0.9588,
+    "note": "Research leads only, eligibility unchecked."
+  },
+  "changes": [
+    "Batch up to20 pure status observations per atomic queue commit; publication and recovery intents remain immediate.",
+    "Preserve concurrent owner, hold, artifact, head, authorization and newer observation on CAS replay.",
+    "Classify an officially rejected exact path already on upstream main as superseded, not repairable.",
+    "Scan partial clones without implicit lazy fetch, preserve missing proof-path exclusions and explicitly report unread reduction coverage."
+  ],
+  "live_queue_branch": "codex/lts-queue",
+  "code_branch_only": true
+}

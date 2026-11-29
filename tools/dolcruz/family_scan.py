@@ -69,12 +69,12 @@ TEMPLATE_RE = {name: re.compile(pattern) for name, pattern in TEMPLATES.items()}
 class Blob:
     path: str
     sha: str
-    size: int
+    size: int | None
 
 
 def git(repo: Path, *args: str) -> bytes:
     completed = subprocess.run(
-        ["git", "-C", str(repo), *args], stdout=subprocess.PIPE,
+        ["git", "--no-lazy-fetch", "-C", str(repo), *args], stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, check=False,
     )
     if completed.returncode:
@@ -101,7 +101,13 @@ def tree_blobs(repo: Path, commit: str) -> list[Blob]:
         fields, path = record.split(b"\t", 1)
         mode, kind, sha, size = fields.split()
         if kind == b"blob" and mode in (b"100644", b"100755"):
-            found.append(Blob(path.decode("utf-8"), sha.decode("ascii"), int(size)))
+            # A partial clone retains tree entries for blobs it has never
+            # downloaded. Git reports BAD for their size. Keep their identity:
+            # a missing local proof body still excludes that exact solved target.
+            if size != b"BAD" and not size.isdigit():
+                raise RuntimeError(f"Unexpected blob size in tree: {size!r}")
+            found.append(Blob(path.decode("utf-8"), sha.decode("ascii"),
+                              None if size == b"BAD" else int(size)))
     return found
 
 
@@ -116,7 +122,7 @@ class BatchReader:
 
     def __enter__(self) -> BatchReader:
         self.process = subprocess.Popen(
-            ["git", "-C", str(self.repo), "cat-file", "--batch"],
+            ["git", "--no-lazy-fetch", "-C", str(self.repo), "cat-file", "--batch"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
         )
         return self
@@ -309,11 +315,15 @@ def scan(args: argparse.Namespace) -> dict:
             proofs_by_parent[match.group(1)].append(target)
 
     candidates, warnings = [], []
+    missing_reductions = [blob for blob in reductions if blob.size is None]
+    for blob in missing_reductions:
+        warnings.append({"path": blob.path, "blob_sha": blob.sha,
+                         "warning": "Reduction blob is absent locally; hypotheses were not inferred"})
     declared = excluded = selected_declared = related = 0
     arity = Counter()
     source_repo = args.source_repo.rstrip("/")
     with BatchReader(repo) as reader:
-        for blob, source in reader.read_many(reductions):
+        for blob, source in reader.read_many(b for b in reductions if b.size is not None):
             reduction = REDUCTION_RE.fullmatch(blob.path).group(1)
             try:
                 hs = list(extract_hypotheses(source).values())
@@ -346,7 +356,7 @@ def scan(args: argparse.Namespace) -> dict:
                 peers = proofs_by_parent.get(parent, [])
                 same = [p for p in peers if p.rsplit(".H", 1)[0] == reduction]
                 alternate = [p for p in peers if p.rsplit(".H", 1)[0] != reduction]
-                key = lambda p: (proofs[p].size, p)
+                key = lambda p: (proofs[p].size is None, proofs[p].size or 0, p)
                 siblings = [(p, "same_reduction") for p in sorted(same, key=key)]
                 siblings += [(p, "alternative_reduction_of_same_parent") for p in sorted(alternate, key=key)]
                 if ancestor or siblings:
@@ -395,6 +405,8 @@ def scan(args: argparse.Namespace) -> dict:
     for target, blob in requested.items():
         if blob.sha in names_by_sha:
             names_by_sha[blob.sha].append(target)
+        elif blob.size is None:
+            evidence[target] = {"status": "skipped", "reason": "missing_local_blob", "bytes": None}
         elif blob.size > args.evidence_max_bytes:
             evidence[target] = {"status": "skipped", "reason": "per_file_byte_limit", "bytes": blob.size}
         elif blob.size > budget:
@@ -426,6 +438,9 @@ def scan(args: argparse.Namespace) -> dict:
         "ranking": "nearest proved ancestor first, then ancestor distance, same-reduction sibling count, alternative-reduction sibling count, target ID",
         "statistics": {
             "proof_files_indexed": len(proofs),
+            "proof_files_missing_locally": sum(b.size is None for b in proofs.values()),
+            "reduction_files_missing_locally": len(missing_reductions),
+            "reduction_scan_complete": not missing_reductions and not warnings,
             "reduction_files_read": reduction_objects,
             "reduction_bytes_read": reduction_bytes,
             "hypotheses_declared_in_read_files": declared,

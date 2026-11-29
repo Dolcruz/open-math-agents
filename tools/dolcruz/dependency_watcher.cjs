@@ -424,7 +424,7 @@ async function evidence(api,r,{trackingOnly=false}={}) {
     if(r.action_lock?.intended_head===e.existing.head.sha)e.recovered_submission=true;
     if(e.existing.merged||e.existing.state==='closed')return e;
     e.verdict=await currentVerdict(api,e.existing);
-    if(e.verdict==='accepted'){
+    if(e.verdict==='accepted'||e.verdict==='rejected'){
       e.main_sha=await api.ref(UPSTREAM,'main');
       const dir=r._raw?.kind==='reduction'?'reductions':r._raw?.kind==='statement'?'statements':'proofs';
       e.proof_on_main=!!(await api.file(UPSTREAM,`${dir}/${r.target}.lean`,e.main_sha,true));
@@ -478,6 +478,7 @@ function persistObservation(data,r,e,d) {
   // The evidence belongs to the observed handoff, not merely its target name.
   // Re-evaluate these conditions on every Git CAS retry.
   const handoff=x=>JSON.stringify({
+    owner:x.owner,manual_hold:x._raw?.manual_publication_hold||null,
     proof:x.proof?[x.proof.repo,x.proof.commit,x.proof.path,x.proof.blob,x.proof.sha256]:null,
     authorized:x.submission_authorized===true,after_release:x.auto_submit_after_release===true,retry:x.retry_authorized===true,retry_reason:x.retry_reason||null,
     branch:x.submission_branch||null,dependencies:x.dependencies||[],release_after_prs:x.release_after_prs||[],validation:x.validation||null
@@ -497,6 +498,14 @@ function persistObservation(data,r,e,d) {
   if(e.existing?.number)cur.existing_pr=e.existing.number;
   if(recovered)cur.expected_head=e.existing.head.sha;
   return data;
+}
+
+function persistObservationBatch(data,observations) {
+  let changed=false;
+  // Reapply every per-record fence to the fresh snapshot on each CAS retry.
+  // A stale member must not discard valid observations of other targets.
+  for(const {r,e,d} of observations)if(persistObservation(data,r,e,d))changed=true;
+  return changed?data:null;
 }
 
 async function publish(api,store,r,initial,actor) {
@@ -644,17 +653,40 @@ async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=n
     if(admissions.some(x=>x.action==='registered'||x.action==='review_duplicate'))snapshot=await store.load({targets,prNumbers});
   }
   const selected=Object.values(snapshot.data.records).filter(r=>!TERMINAL.has(r.state) && (!targets||targets.includes(r.target)) && (!prNumbers||prNumbers.includes(r.existing_pr)||(r.dependencies||[]).some(d=>prNumbers.includes(d.pr))||(r.release_after_prs||[]).some(p=>prNumbers.includes(p))||(r._raw.additional_own_prs||[]).some(p=>prNumbers.includes(p))));
-  const results=[];let actions=0;
+  const results=[],observations=[];let actions=0;
+  async function flushObservations() {
+    if(!observations.length)return;
+    const batch=observations.splice(0);
+    try {
+      await store.update(data=>persistObservationBatch(data,batch),`Check ${batch.length} proof queue record(s)`,batch.map(x=>x.r.target));
+    } catch(err) {
+      // Evidence is still returned, but do not claim its durable update worked.
+      for(const {r} of batch)results.push({target:r.target,action:'blocked',reason:'Observation batch was not saved: '+err.message});
+    }
+  }
   for(const r of selected) {
     try {
       const e=await evidence(api,r),d=decide(r,e);
-      if(apply && ['submit','retry'].includes(d.action) && actions<maxActions) {actions++;results.push({target:r.target,...await publish(api,store,r,e,actor)});}
+      if(apply && ['submit','retry'].includes(d.action) && actions<maxActions) {
+        await flushObservations();
+        actions++;results.push({target:r.target,...await publish(api,store,r,e,actor)});
+      }
       else {
         results.push({target:r.target,...d,evidence:compactEvidence(e)});
-        if(apply)await store.update(data=>persistObservation(data,r,e,d),`Check ${r.target}`,[r.target]);
+        if(apply) {
+          if(e.recovered_submission) {
+            // Retiring a durable publication intent remains an immediate write.
+            await flushObservations();
+            await store.update(data=>persistObservation(data,r,e,d),`Recover ${r.target}`,[r.target]);
+          } else {
+            observations.push({r,e,d});
+            if(observations.length>=20)await flushObservations();
+          }
+        }
       }
     } catch(err){results.push({target:r.target,action:'blocked',reason:err.message});}
   }
+  await flushObservations();
   return {applied:apply,queue_commit:snapshot.head,checked:selected.length,actions,admissions,results};
 }
-module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,submissionBody,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict,canonicalLogVerdict,reductionClosure,admitOwnPr,persistObservation};
+module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,submissionBody,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict,canonicalLogVerdict,reductionClosure,admitOwnPr,persistObservation,persistObservationBatch};
