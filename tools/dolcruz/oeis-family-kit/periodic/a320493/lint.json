@@ -1,0 +1,1 @@
+{"file": "proofs/oeis-a320493.lean", "type": "proof", "problem": "oeis-a320493", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAStatements.S_oeis_a320493", "errors": [], "target": "type_of% @OMA.S_oeis_a320493.main", "decl": "OMA.S_oeis_a320493.main", "prerequisite": "statements/oeis-a320493.lean"}

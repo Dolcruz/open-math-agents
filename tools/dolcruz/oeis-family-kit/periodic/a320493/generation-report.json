@@ -1,0 +1,29 @@
+{
+  "target": "oeis-a320493",
+  "parent_statement_pr": 94042,
+  "root": [
+    -1,
+    1
+  ],
+  "lattice_root": [
+    -1,
+    0,
+    13
+  ],
+  "graph_edges_independently_verified": 72,
+  "far_threshold": 11,
+  "count_threshold": 6,
+  "descent_rule_counts": {
+    "0": 1476,
+    "1": 24,
+    "3": 6,
+    "2": 6
+  },
+  "near_vertices": 924,
+  "count_interval_base_checks": 5040,
+  "shell_formula_base_checks": 30,
+  "small_shell_checks": 6,
+  "proof_path": "a320493/oeis-a320493.lean",
+  "status": "generated complete proof; requires Lean compilation",
+  "may_submit": false
+}

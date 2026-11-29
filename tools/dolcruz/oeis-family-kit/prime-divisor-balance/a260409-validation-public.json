@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "target": "oeis-a260409",
+  "lean_version": "4.33.1",
+  "ok": true,
+  "scope": "Exact staged source files; proposed statement is not merged yet",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "REPOSITORY/tools/lint.py",
+        "statements/oeis-a260409.lean",
+        "REPOSITORY/data/catalog.json"
+      ],
+      "seconds": 1.1215151639989926,
+      "exit_code": 0,
+      "output": "{\"file\": \"statements/oeis-a260409.lean\", \"type\": \"statement\", \"problem\": \"oeis-a260409\", \"module\": \"OMAStatements.S_oeis_a260409\", \"ok\": true, \"kind\": \"statement\", \"polarity\": \"proof\", \"theorem\": \"OMA.S_oeis_a260409.main\", \"imports\": \"Mathlib\", \"errors\": [], \"target\": \"\"}\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "REPOSITORY/tools/lint.py",
+        "proofs/oeis-a260409.lean",
+        "REPOSITORY/data/catalog.json"
+      ],
+      "seconds": 0.7077105089992983,
+      "exit_code": 0,
+      "output": "{\"file\": \"proofs/oeis-a260409.lean\", \"type\": \"proof\", \"problem\": \"oeis-a260409\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAStatements.S_oeis_a260409\", \"errors\": [], \"target\": \"type_of% @OMA.S_oeis_a260409.main\", \"decl\": \"OMA.S_oeis_a260409.main\", \"prerequisite\": \"statements/oeis-a260409.lean\"}\n"
+    },
+    {
+      "command": [
+        "LEAN_DISTRIBUTION/bin/lean",
+        "-o",
+        "OMAStatements/S_oeis_a260409.olean",
+        "OMAStatements/S_oeis_a260409.lean"
+      ],
+      "seconds": 0.8208311720009078,
+      "exit_code": 0,
+      "output": "OMAStatements/S_oeis_a260409.lean:38:8: warning: declaration uses `sorry`\n"
+    },
+    {
+      "command": [
+        "LEAN_DISTRIBUTION/bin/lean",
+        "-o",
+        "OMAProofs/P_oeis_a260409.olean",
+        "OMAProofs/P_oeis_a260409.lean"
+      ],
+      "seconds": 1.0181630280021636,
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "LEAN_DISTRIBUTION/bin/lean",
+        "Audit.lean"
+      ],
+      "seconds": 0.6592604920006124,
+      "exit_code": 0,
+      "output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeDivisorBalance.prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeDivisorBalance.balancedPair' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "files": [
+    {
+      "path": "oeis-a260409.statement.lean",
+      "bytes": 1656,
+      "sha256": "df88d066ea813a15074cb75a4d59f320e9e0ea275735063d2faeb02174b1c080"
+    },
+    {
+      "path": "a260409-package/proofs/oeis-a260409.lean",
+      "bytes": 4650,
+      "sha256": "44654b13b3d28e032b9b5a29cb9de79a387e1b54a0ca9419b41940ec3db63451"
+    },
+    {
+      "path": "PrimeDivisorBalance.lean",
+      "bytes": 4287,
+      "sha256": "824b5c0e41a5d11b9c6f433cdeb20b370c2f516d444bca541fe1ad3ba3de305f"
+    },
+    {
+      "path": "generate_prime_balance.py",
+      "bytes": 2296,
+      "sha256": "c7a33e770e2a1b1df36fd7ad8c61dc12b670e2a1f94855ecb3f97f5058021ea5"
+    },
+    {
+      "path": "a260409-generator.json",
+      "bytes": 582,
+      "sha256": "19b8837922893b5b07d0c46c1502fd892d59c490c3271f71fda759c044614506"
+    }
+  ],
+  "path_aliases": {
+    "REPOSITORY": "Existing open-math-agents checkout containing official tools and data",
+    "LEAN_DISTRIBUTION": "Existing Lean4.33.1 distribution"
+  },
+  "sanitization": "Only machine-specific path prefixes were replaced; outcomes, outputs, timings and source hashes are unchanged."
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "package": "finite-transfer-language-certificates",
+  "files": [
+    {
+      "path": "TransferCertificate.lean",
+      "sha256": "3c69678f38591244e5d54f5efbb7d8fdc9c3e560cecceaa70eb2f1070e3ce830",
+      "bytes": 7882
+    },
+    {
+      "path": "generate_transfer.py",
+      "sha256": "c99fced25d0d652f23d4b6981504164a236f30c1d2fe09a40d8d669dc84cbd48",
+      "bytes": 8456
+    },
+    {
+      "path": "verify_transfer.py",
+      "sha256": "a4de5834b005192b583b910408154bf0e7f015e115bede96c3e2f1f60fba1656",
+      "bytes": 2698
+    },
+    {
+      "path": "NoConsecutiveOnes.json",
+      "sha256": "1d21e0ff818c4e0adbe0a2b3de684a18ac3a41d12aef76125e39cc9ba21ec384",
+      "bytes": 400
+    },
+    {
+      "path": "NoThreeOnes.json",
+      "sha256": "ce02642dcb2a55a29b7f9b32bb6ffcbf8868e89c9b7a844a24a8395c6416ecbd",
+      "bytes": 441
+    },
+    {
+      "path": "NoConsecutiveOnes.lean",
+      "sha256": "a5b7f98e6db22a8f16d4de0607af5f53ab571d2e7aafc22b561d66198a266549",
+      "bytes": 9756
+    },
+    {
+      "path": "NoThreeOnes.lean",
+      "sha256": "ae6fe2e194e696471dd40075cddeb97ba44d257490981009ab485cdd0ec2f961",
+      "bytes": 9780
+    },
+    {
+      "path": "NoConsecutiveOnes.certificate.json",
+      "sha256": "01d774526bea512ee7782005ac839ecdc817f94d4736a50a67d6de7af8d77b07",
+      "bytes": 913
+    },
+    {
+      "path": "NoThreeOnes.certificate.json",
+      "sha256": "e184669eb84d6052f813e9989480601be3170bb6bdd3b70decb2ed0daa7b354e",
+      "bytes": 990
+    },
+    {
+      "path": "README.md",
+      "sha256": "265d325227098cb272c7527eefdee31f52990538a7383900b500f23c05fcdc60",
+      "bytes": 5397
+    }
+  ],
+  "toolchain": "Lean 4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "contest_proofs_completed": 0,
+  "generic_core_check": {
+    "exit_code": 0,
+    "elapsed_seconds": 6.517,
+    "sha256": "3c69678f38591244e5d54f5efbb7d8fdc9c3e560cecceaa70eb2f1070e3ce830",
+    "scope": "standalone narrow-import complete core"
+  },
+  "generated_instances": [
+    {
+      "file": "NoConsecutiveOnes.lean",
+      "prior_check_seconds": 9.919,
+      "current_status": "mathematical content passed; axiom-report commands appended afterward; exact current file audit pending",
+      "previous_checked_sha256": "805bd7b10f9bc092cc22c764a7291206e059bf6d9409e94d8c616d939c75f688"
+    },
+    {
+      "file": "NoThreeOnes.lean",
+      "prior_check_seconds": 4.776,
+      "current_status": "mathematical content passed; axiom-report commands appended afterward; exact current file audit pending",
+      "previous_checked_sha256": "e32e9c0a44e24453526e3d83dc1066ca4e5280cc9e6bccfb53a48ef16ccf8e6b"
+    }
+  ],
+  "sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/74284",
+    "https://github.com/lefttosolve2/open-math-agents/pull/73125",
+    "https://github.com/lefttosolve2/open-math-agents/pull/72913",
+    "https://github.com/lefttosolve2/open-math-agents/pull/72536",
+    "https://github.com/lefttosolve2/open-math-agents/pull/65459"
+  ]
+}

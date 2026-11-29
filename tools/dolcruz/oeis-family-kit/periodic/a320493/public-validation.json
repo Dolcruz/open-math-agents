@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "target": "oeis-a320493",
+  "status": "complete_split_kernel_audit_canonical_ci_required",
+  "proof": {
+    "path": "a320493/oeis-a320493.lean",
+    "sha256": "b796ee83e23f53b2cbd1975dfc2ddf1d9b3497308fbc90c89bf06d380e5067de",
+    "bytes": 141745,
+    "canonical_single_file": true
+  },
+  "exact_statement": {
+    "path": "a320493/statement.lean",
+    "sha256": "c793ba46e46bf01b22f33a7f79babc44394213fd9129247bb4f731638af78566",
+    "repository": "romechenko/open-math-agents",
+    "prerequisite_pr": 94042,
+    "head_sha": "9dd7b60d09c9b7903c1db6cdae302b463a80a9cf",
+    "blob_sha": "b023fae391d46821deb4117a72607b66f3fd7232",
+    "merged": false
+  },
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_or_additional_axioms": false
+  },
+  "checks": [
+    {
+      "name": "canonical static submission lint",
+      "result": "pass",
+      "source_sha256": "b796ee83e23f53b2cbd1975dfc2ddf1d9b3497308fbc90c89bf06d380e5067de",
+      "prerequisite_basis": "exact pending statement staged locally, not merged"
+    },
+    {
+      "name": "graph source and lattice isomorphism",
+      "result": "kernel pass",
+      "seconds": 2.846,
+      "source": "a320493/chunks/A320493/Chunk0.lean"
+    },
+    {
+      "name": "global potential and descent for every vertex",
+      "result": "kernel pass",
+      "seconds": 15.211,
+      "source": "a320493/chunks/A320493/Chunk1.lean",
+      "finite_descent_cases": 1512,
+      "near_vertices": 924
+    },
+    {
+      "name": "exact graph distance equals potential",
+      "result": "kernel pass",
+      "seconds": 1.2,
+      "source": "a320493/chunks/A320493/Chunk2.lean"
+    },
+    {
+      "name": "exact sphere cardinality as interval sums",
+      "result": "kernel pass",
+      "seconds": 8.212,
+      "source": "a320493/chunks/A320493/Chunk3.lean"
+    },
+    {
+      "name": "period30 shift +168 for every n>=6",
+      "result": "kernel pass",
+      "seconds": 6.402,
+      "source": "a320493/chunks/A320493/Chunk4.lean"
+    },
+    {
+      "name": "all30 radius bases",
+      "result": "kernel pass",
+      "class_certificates": 420,
+      "radius_certificates": 30,
+      "first_radius_seconds": 1.545,
+      "remaining29_and_aggregate_seconds": 38.987,
+      "certificate_generator": "generate_sn_certificate.py",
+      "inline_source": "finite_sum_fragment.lean",
+      "standard_axioms_only": true
+    },
+    {
+      "name": "six exact small shells via injective box map",
+      "result": "kernel pass",
+      "seconds": 9.048,
+      "source": "a320493/SmallCertificate.lean",
+      "inline_source": "small_certificate_fragment.lean",
+      "standard_axioms_only": true
+    },
+    {
+      "name": "complete all-n closed form bridge",
+      "result": "kernel pass",
+      "seconds": 2.332,
+      "source": "a320493/chunks/A320493/Chunk5.lean",
+      "method": "checked numeric lemma imports, definitionally identical numeric functions; no assumptions added"
+    },
+    {
+      "name": "exact final OMA.solution and axiom audit",
+      "result": "kernel pass",
+      "seconds": 4.658,
+      "source": "a320493/chunks/A320493/Chunk6.lean",
+      "maxrss_KiB": 1975728,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "standalone generating function and recurrence",
+      "result": "kernel pass",
+      "seconds": 4.591,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "generic periodic generator checks",
+      "result": "pass",
+      "tests": 7
+    },
+    {
+      "name": "generic exact-distance Lean core",
+      "result": "kernel pass",
+      "seconds": 2.628,
+      "source": "PeriodicCertificateCore.lean"
+    },
+    {
+      "name": "generic injective finite-box Lean core",
+      "result": "kernel pass",
+      "seconds": 1.767,
+      "source": "FiniteBoxCertificates.lean"
+    }
+  ],
+  "audit_transformation": {
+    "declarations": "exact source graph definitions from the immutable pending statement; original sorry theorem omitted entirely",
+    "target": "exact pending main type, with type_of% wrapper expanded only",
+    "chunks_0_4": "unchanged proof sections split into modules",
+    "chunk_5": "computational facts replaced locally by independently kernel-checked lemmas; functions definitionally equal",
+    "chunk_6": "original generating function/recurrence proof and exact target, no new assumptions"
+  },
+  "canonical_ci": {
+    "status": "not completed locally",
+    "reason": "local monolithic/kernel computation runs exhausted available memory; complete mathematical proof verified using compiled sections and independent numeric modules",
+    "required_before_automatic_submission": true
+  },
+  "submission": {
+    "may_submit": false,
+    "readiness": "reviewed_ci_required",
+    "dependency": "statement PR94042 must merge",
+    "next_gates": [
+      "fresh exact-target eligibility and competing-PR review",
+      "actual merged statement identity check",
+      "canonical checker success on final single-file source"
+    ],
+    "user_permission_required_for_gates": false
+  },
+  "generator_inputs": [
+    {
+      "path": "adapt_packing.py",
+      "sha256": "b1812a59cff1e7e63eaaaac2f32607be5cd75d0360af7378496995ff749cbfef"
+    },
+    {
+      "path": "periodic_potential.py",
+      "sha256": "f9fce6960221af2708b3cd20f1f3b5a1851db8adf0b200a7edabdf5e7f4dcd59"
+    },
+    {
+      "path": "generate_sn_certificate.py",
+      "sha256": "800975aa24361ac36f33383f6ac244b48425b5130ccea0a7f90cafd6a456528f"
+    },
+    {
+      "path": "A320492-pending-reference.lean",
+      "sha256": "90566af1b66f7be3388023505910a333f3b454cc3bb5ec826591b9d3e747fa51"
+    },
+    {
+      "path": "oeis-a320493.graph.json",
+      "sha256": "3ea13f63c163384424ef7b582588d6c8e3d7e4a1fea5b9a91718dde60e6e4893"
+    },
+    {
+      "path": "small_certificate_fragment.lean",
+      "sha256": "699c810cdd0c2843f1847c0f6b12cb497c27d90c651d269c96c210eda18f68fc"
+    }
+  ],
+  "generated_finite_sum_fragment": {
+    "path": "finite_sum_fragment.lean",
+    "sha256": "637661e057e9acc19750f98660b65331fda808a8b1de5e74deebc5b143d9fdf6",
+    "role": "output regenerated from packed tables, not an opaque input"
+  },
+  "additional_reusable_templates": [
+    {
+      "path": "PeriodicCertificateCore.lean",
+      "sha256": "512f76dacfdc6ee3fd8a5738537be4eddeb45b69abf683340ea91d8c3a861a6e"
+    },
+    {
+      "path": "FiniteBoxCertificates.lean",
+      "sha256": "7726086d800197493170eacddf07628d07403bb374a522989bdc77efc23facd4"
+    }
+  ],
+  "provenance": {
+    "method": "jleguina accepted A310988 at a3b62708655f66037bdd5748a0a909a1b226751d",
+    "adapted_skeleton": "CydeWeys pending A320492 PR98037 head db63fcd5307ce822a5797cc2dbaba7105f89fdba; pending status not described as accepted",
+    "source_program": "https://oeis.org/A320492/a320492.gp.txt",
+    "source_program_sha256": "5b5d139093eb61d7ae92f3dee748f1619397f63317687a7cfb1ad95bafe400b3",
+    "license": "Apache-2.0 repository"
+  }
+}

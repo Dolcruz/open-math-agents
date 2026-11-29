@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "package": "finite-balanced-team-certificates",
+  "files": [
+    {
+      "path": "BalancedTournament.lean",
+      "sha256": "319891f5309ebd977c9a4ca5f6e5630579a853aad1f9cacc2724b0d87cd4da6c",
+      "bytes": 2326
+    },
+    {
+      "path": "generate_balanced_certificate.py",
+      "sha256": "fd2d598d964843aed596ea2adb2a87113ce365389be489c5bd4844985c35194c",
+      "bytes": 3285
+    },
+    {
+      "path": "rook9.json",
+      "sha256": "a0a2521823d7b1d520d78dffd8552a4457e52fdde3197a9e760da16e4ba508e5",
+      "bytes": 632
+    },
+    {
+      "path": "Rook9Generated.lean",
+      "sha256": "6a30a8c2686eba73cb03f28055b2717f4b56e90aa43128ae5bc08287ab296aaa",
+      "bytes": 2976
+    },
+    {
+      "path": "README.md",
+      "sha256": "0ac814f52f22a08fdb2fecbdc0107af176f7483f1c627b67d9f6459fb30e9db0",
+      "bytes": 2237
+    }
+  ],
+  "validation": {
+    "lean": "4.33.1",
+    "mathematical_artifacts_checked": [
+      "BalancedTournament.lean",
+      "Rook9Generated.lean"
+    ],
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "check_reported_seconds": 3.482
+  },
+  "submission_status": "excluded_prior_work",
+  "exclusion_source": "https://combinatorialpress.com/article/jcmcc/Volume%20073/vol-073-paper%2012.pdf"
+}

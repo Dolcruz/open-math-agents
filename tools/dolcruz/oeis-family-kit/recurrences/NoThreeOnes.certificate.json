@@ -1,0 +1,51 @@
+{
+  "dimension": 4,
+  "order": 3,
+  "coefficients": [
+    1,
+    1,
+    1
+  ],
+  "vectors": [
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      4,
+      3,
+      2,
+      0
+    ],
+    [
+      7,
+      6,
+      4,
+      0
+    ]
+  ],
+  "initial_output": [
+    1,
+    2,
+    4,
+    7
+  ],
+  "certificate": "T^r v = sum_j c[j] T^j v; exact integer equality",
+  "lean_sha256": "ae6fe2e194e696471dd40075cddeb97ba44d257490981009ab485cdd0ec2f961",
+  "input_sha256": "ce02642dcb2a55a29b7f9b32bb6ffcbf8868e89c9b7a844a24a8395c6416ecbd",
+  "template_sha256": "3c69678f38591244e5d54f5efbb7d8fdc9c3e560cecceaa70eb2f1070e3ce830",
+  "theorems": [
+    "NoThreeOnes.recurrence",
+    "NoThreeOnes.language_recurrence"
+  ],
+  "source_bridge": "Demonstration language only. DFA-to-word-count bridge is proved by TransferCertificate.language_recurrence. No OEIS claim.",
+  "lean_status": "needs kernel compilation; external calculation is not a proof"
+}

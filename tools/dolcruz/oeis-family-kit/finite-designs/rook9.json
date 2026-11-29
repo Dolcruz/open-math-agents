@@ -1,0 +1,18 @@
+{
+  "oeis_target": "A274332",
+  "submission_status": "blocked_solved_elsewhere",
+  "source": "https://oeis.org/A274332",
+  "prior_art": "https://combinatorialpress.com/article/jcmcc/Volume%20073/vol-073-paper%2012.pdf",
+  "prior_art_detail": "Finizio/Mosconi, JCMCC 73 (2010), pp.143-158, balanced whist tournament BWh(9). Definitions 2.2/2.4 imply the required nine-player schedule.",
+  "schedule": [
+    [0,1,1,1,2,2,1,2,2],
+    [1,0,1,2,1,2,2,1,2],
+    [1,1,0,2,2,1,2,2,1],
+    [1,2,2,0,1,1,1,2,2],
+    [2,1,2,1,0,1,2,1,2],
+    [2,2,1,1,1,0,2,2,1],
+    [1,2,2,1,2,2,0,1,1],
+    [2,1,2,2,1,2,1,0,1],
+    [2,2,1,2,2,1,1,1,0]
+  ]
+}

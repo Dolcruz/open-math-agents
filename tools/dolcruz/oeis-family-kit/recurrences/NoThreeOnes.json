@@ -1,0 +1,34 @@
+{
+  "namespace": "NoThreeOnes",
+  "next": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "accept": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "start": 0,
+  "expected_coefficients": [
+    1,
+    1,
+    1
+  ],
+  "source_bridge": "Demonstration language only. DFA-to-word-count bridge is proved by TransferCertificate.language_recurrence. No OEIS claim."
+}

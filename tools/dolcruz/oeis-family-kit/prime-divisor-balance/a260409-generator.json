@@ -1,0 +1,12 @@
+{
+  "target": "oeis-a260409",
+  "namespace": "OMA.S_oeis_a260409",
+  "module": "OMAStatements.S_oeis_a260409",
+  "orientation": "greater_composite_iff_lesser_prime",
+  "source_urls": ["https://oeis.org/A260409", "https://oeis.org/A260310"],
+  "related_project_proof": "https://github.com/lefttosolve2/open-math-agents/pull/99391",
+  "related_project_statement": "https://github.com/lefttosolve2/open-math-agents/pull/99361",
+  "adapted_core_head": "11d5140d406cd6466f3eb16c2fcef426cfd0a641",
+  "mathematical_novelty_claimed": false,
+  "submission_requires_merged_statement": true
+}

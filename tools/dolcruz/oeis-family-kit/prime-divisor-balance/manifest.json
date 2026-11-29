@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "package": "prime-divisor-balance-family",
+  "target": "oeis-a260409",
+  "status": "statement_submitted_full_proof_held_for_merge",
+  "expected_decl": "OMA.S_oeis_a260409.main",
+  "solution_decl": "OMA.solution",
+  "source_urls": [
+    "https://oeis.org/A260409",
+    "https://oeis.org/A260310"
+  ],
+  "related_project_prs": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/99361",
+    "https://github.com/lefttosolve2/open-math-agents/pull/99391"
+  ],
+  "adapted_proof_author": "marcusbuffett",
+  "adapted_proof_head": "11d5140d406cd6466f3eb16c2fcef426cfd0a641",
+  "license": "Apache-2.0",
+  "mathematical_novelty_claimed": false,
+  "fidelity_note": "ListedPair follows A260310 program and data; its prose includes an inconsistent extra inequality documented in statement. Both coordinates exceed1, so nonprime is composite.",
+  "validation": {
+    "lean": "4.33.1",
+    "exact_bytes_compiled": true,
+    "both_repository_lints": "pass",
+    "proof_seconds": 1.0181630280021636,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "a260409-validation-public.json"
+  },
+  "publication_gate": "Statement PR109386 review and actual merge, then exact merged-statement identity and fresh exact-target eligibility checks before the one-file proof PR; canonical CI required before acceptance.",
+  "files": [
+    {
+      "path": "oeis-a260409.statement.lean",
+      "bytes": 1656,
+      "sha256": "df88d066ea813a15074cb75a4d59f320e9e0ea275735063d2faeb02174b1c080"
+    },
+    {
+      "path": "a260409-package/proofs/oeis-a260409.lean",
+      "bytes": 4650,
+      "sha256": "44654b13b3d28e032b9b5a29cb9de79a387e1b54a0ca9419b41940ec3db63451"
+    },
+    {
+      "path": "PrimeDivisorBalance.lean",
+      "bytes": 4287,
+      "sha256": "824b5c0e41a5d11b9c6f433cdeb20b370c2f516d444bca541fe1ad3ba3de305f"
+    },
+    {
+      "path": "generate_prime_balance.py",
+      "bytes": 2296,
+      "sha256": "c7a33e770e2a1b1df36fd7ad8c61dc12b670e2a1f94855ecb3f97f5058021ea5"
+    },
+    {
+      "path": "a260409-generator.json",
+      "bytes": 582,
+      "sha256": "19b8837922893b5b07d0c46c1502fd892d59c490c3271f71fda759c044614506"
+    },
+    {
+      "path": "validate_a260409.py",
+      "bytes": 3866,
+      "sha256": "ea0c7ceb9cb50687f9efc1fd009fc62279d73b7504a017ee7d281f755f3c295a"
+    },
+    {
+      "path": "a260409-validation-public.json",
+      "bytes": 3581,
+      "sha256": "7f317b9bda0cf059332d01bbbfdd9fe99192ac46c6ac1112d666b64a3a252115"
+    },
+    {
+      "path": "a260409-statement-pr.md",
+      "bytes": 2168,
+      "sha256": "302c998e366ea6475e931420d22152d7ac1964be35e53ae85faba392e8660857"
+    },
+    {
+      "path": "README-a260409.md",
+      "bytes": 4853,
+      "sha256": "4533b293c646486e615b2e06b369b4b725696506739f87bc563729bd4dc152c4",
+      "input_sha256": "5c75402fe9de70defd453ec7fc9f625c8ad0baf0fdd2a9ca08ac55d485f48853",
+      "publication_projection": "Submission state updated to PR109386; mathematical and validation text unchanged."
+    }
+  ],
+  "statement_publication": {
+    "pr": 109386,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/109386",
+    "state": "open",
+    "merged": false,
+    "head_sha": "f56f9ff2978def2563924c44ed55fd8584175ddb",
+    "statement_blob": "2ba227f0a59d13ed534476dab692d94678510a7d",
+    "statement_sha256": "df88d066ea813a15074cb75a4d59f320e9e0ea275735063d2faeb02174b1c080",
+    "status_basis": "parent agent publication handoff; recheck live state before proof release"
+  },
+  "proof_publication": {
+    "submitted": false,
+    "pr": null
+  },
+  "canonical_artifacts": [
+    {
+      "path": "statements/oeis-a260409.lean",
+      "sha256": "df88d066ea813a15074cb75a4d59f320e9e0ea275735063d2faeb02174b1c080"
+    },
+    {
+      "path": "proofs/oeis-a260409.lean",
+      "sha256": "44654b13b3d28e032b9b5a29cb9de79a387e1b54a0ca9419b41940ec3db63451"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "package": "periodic-graph-certificate-family",
+  "repository_directory": "tools/dolcruz/oeis-family-kit/periodic",
+  "prepared_on": "2026-11-29",
+  "validation_status": "complete_split_kernel_audit_canonical_single_file_ci_pending",
+  "may_submit": false,
+  "files": [
+    {
+      "path": "periodic_potential.py",
+      "role": "parameterized finite periodic-graph certificate generator",
+      "bytes": 6281,
+      "sha256": "f9fce6960221af2708b3cd20f1f3b5a1851db8adf0b200a7edabdf5e7f4dcd59"
+    },
+    {
+      "path": "PeriodicCertificateCore.lean",
+      "role": "generic lower-bound and geodesic proof core",
+      "bytes": 4201,
+      "sha256": "512f76dacfdc6ee3fd8a5738537be4eddeb45b69abf683340ea91d8c3a861a6e"
+    },
+    {
+      "path": "test_periodic_potential.py",
+      "role": "generator examples and rejection checks; not rerun for this manifest",
+      "bytes": 1823,
+      "sha256": "69d8e6abe1f29230a185f3a4739868b152ac4fd65fa14ca5645fd2df1deabb69"
+    },
+    {
+      "path": "adapt_packing.py",
+      "role": "A320493 specialization and full proof candidate generator",
+      "bytes": 9659,
+      "sha256": "e0d1f2ee7ef15b225756f608d253cbb136c6da4ed7c53c8a892b543ce734ec44",
+      "input_sha256": "b1812a59cff1e7e63eaaaac2f32607be5cd75d0360af7378496995ff749cbfef"
+    },
+    {
+      "path": "A320492-pending-reference.lean",
+      "role": "unmodified CydeWeys pending reference at pinned head",
+      "bytes": 90271,
+      "sha256": "90566af1b66f7be3388023505910a333f3b454cc3bb5ec826591b9d3e747fa51"
+    },
+    {
+      "path": "oeis-a320492.graph.json",
+      "role": "periodic graph schema with A320492 base vertex",
+      "bytes": 4173,
+      "sha256": "306912bfb4354b1b2a90c6cc2d60e47fbce80ad67877392a8746408ba47a253d"
+    },
+    {
+      "path": "oeis-a320493.graph.json",
+      "role": "periodic graph schema with A320493 base vertex",
+      "bytes": 4173,
+      "sha256": "3ea13f63c163384424ef7b582588d6c8e3d7e4a1fea5b9a91718dde60e6e4893"
+    },
+    {
+      "path": "oeis-a320494.graph.json",
+      "role": "periodic graph schema with A320494 base vertex",
+      "bytes": 4171,
+      "sha256": "7815de49bb6d9ea21ab58ab33b5d0780fb10353b32947d9fbccebbd47e3414b3"
+    },
+    {
+      "path": "audit_source_model.py",
+      "role": "independent finite source-model audit script",
+      "bytes": 3796,
+      "sha256": "7a06604b863bf3564f96e894616fb5b2c6a62ed704c3a6147006bd7d5579d972",
+      "input_sha256": "d0db2a774336b9cbf41c278e863ab7a984f12ad7b2e130ea69b498e316902b2f"
+    },
+    {
+      "path": "a320493/EdgeCertificate.lean",
+      "role": "finite edge and root-facet certificate; no global distance verdict",
+      "bytes": 2841,
+      "sha256": "407eb65b9371a8d31a292fcd918f9fe023486a5f71af2bfb67508930b44a6771"
+    },
+    {
+      "path": "a320493/certificate.json",
+      "role": "finite certificate and diagnostic BFS data",
+      "bytes": 2939,
+      "sha256": "0b12ee3896a15b8dbde01dacda7a2d45768fcab0148fdee5d0c6f417a2a51c03"
+    },
+    {
+      "path": "a320493/generation-report.json",
+      "role": "finite-generation report, sanitized artifact path",
+      "bytes": 574,
+      "sha256": "1db91f8fceb655451bfb5cc30b5d9e6110c7c5515c74fd9202ac27109812b72d",
+      "input_sha256": "b58ef58a75b9edd225bd13372cf440c192c2136f3336c4a3ee3aae269f947b21"
+    },
+    {
+      "path": "a320493/independent-source-audit.json",
+      "role": "finite source-model audit report",
+      "bytes": 1405,
+      "sha256": "e1b3dd38d18982d764c9e13d6772f069980afa5f444d4eb9193712e465e6a1f5",
+      "input_sha256": "f3a121b73f7b78016c6a20756ea5e823c724301d2c4751b7c8ad6af9f9d294e4"
+    },
+    {
+      "path": "a320493/statement.lean",
+      "role": "exact source statement reference, not a proved theorem",
+      "bytes": 1486,
+      "sha256": "c793ba46e46bf01b22f33a7f79babc44394213fd9129247bb4f731638af78566"
+    },
+    {
+      "path": "README.md",
+      "role": "portable package documentation",
+      "bytes": 11520,
+      "sha256": "effe116018be1b83f27912cd415d71056bb0a6c0cdb562d1d6cd0c51da61474e",
+      "input_sha256": "9916c320b718e08e26154dccbf35dbcad054d539c56e071f71ef5df68ccb3043",
+      "publication_projection": "Updated CI sequencing only: eligible PR publication precedes canonical CI acceptance; mathematical validation limits unchanged."
+    },
+    {
+      "path": "generate_sn_certificate.py",
+      "role": "parameterized per-class finite-sum certificate generator",
+      "sha256": "800975aa24361ac36f33383f6ac244b48425b5130ccea0a7f90cafd6a456528f",
+      "bytes": 3830
+    },
+    {
+      "path": "finite_sum_fragment.lean",
+      "role": "generated420class and30radius kernel-certificate fragment",
+      "sha256": "637661e057e9acc19750f98660b65331fda808a8b1de5e74deebc5b143d9fdf6",
+      "bytes": 50126
+    },
+    {
+      "path": "small_certificate_fragment.lean",
+      "role": "injective-map identity and six exact small-shell certificates",
+      "sha256": "699c810cdd0c2843f1847c0f6b12cb497c27d90c651d269c96c210eda18f68fc",
+      "bytes": 1834
+    },
+    {
+      "path": "FiniteBoxCertificates.lean",
+      "role": "generic injective finite-box cardinality core",
+      "sha256": "7726086d800197493170eacddf07628d07403bb374a522989bdc77efc23facd4",
+      "bytes": 1525
+    },
+    {
+      "path": "a320493/public-validation.json",
+      "role": "frozen complete split-kernel audit; canonical single-file CI remains pending",
+      "sha256": "42b908fde4f6c1d00cba253b1c736ddfa43aed5d6a1bbe998f2732cba8a0b953",
+      "bytes": 7126
+    },
+    {
+      "path": "a320493/lint.json",
+      "role": "successful final canonical static submission lint",
+      "sha256": "812ccf24133ba40297d94b4945efb034c4436a0e48186d3066df4cbbed28801d",
+      "bytes": 344
+    }
+  ],
+  "separate_proof": {
+    "repository_path": "proofs/oeis-a320493.lean",
+    "generated_path": "a320493/oeis-a320493.lean",
+    "included_in_package": false,
+    "sha256": "b796ee83e23f53b2cbd1975dfc2ddf1d9b3497308fbc90c89bf06d380e5067de",
+    "status": "complete local split-kernel verification and static lint passed; canonical single-file CI pending",
+    "bytes": 141745
+  },
+  "environment": {
+    "lean": "4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "python_dependencies": "standard library"
+  },
+  "validation": {
+    "generic_core": "kernel pass,2.628seconds",
+    "edge_certificate": "generated finite predicate; no new check in package preparation",
+    "complete_proof": "complete local assembled kernel pass, exact OMA.solution",
+    "canonical_checker": "static lint pass; canonical single-file CI pending",
+    "finite_source_audit": {
+      "directed_edges": 72,
+      "coordinate_translation_cases": 1134,
+      "shell_range": [
+        0,
+        60
+      ],
+      "scope": "finite graph and prefix fidelity only"
+    },
+    "diagnostic_bfs": {
+      "radius": 60,
+      "vertices": 10237,
+      "mismatches": 0,
+      "scope": "sample evidence only"
+    },
+    "new_Lean_tests_run_for_manifest": false,
+    "finite_box_core": "kernel pass,1.767seconds",
+    "final_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "numeric_bases": {
+      "class_certificates": 420,
+      "radius_certificates": 30,
+      "result": "kernel pass with exact SN/b definitional bridges"
+    },
+    "small_shells": {
+      "cases": 6,
+      "result": "kernel pass via injective finite-box cardinality bridge"
+    },
+    "final_exact_theorem_seconds": 4.658
+  },
+  "provenance": [
+    {
+      "author": "jleguina",
+      "role": "accepted methodological reference A310988",
+      "commit": "a3b62708655f66037bdd5748a0a909a1b226751d",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/a3b62708655f66037bdd5748a0a909a1b226751d/proofs/oeis-a310988.lean"
+    },
+    {
+      "author": "CydeWeys",
+      "role": "pending A320492 proof skeleton; not asserted accepted",
+      "pr": 98037,
+      "head": "db63fcd5307ce822a5797cc2dbaba7105f89fdba",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/98037",
+      "included_reference": "A320492-pending-reference.lean"
+    },
+    {
+      "author": "Remy Sigrist",
+      "role": "published periodic graph and coordinate program",
+      "url": "https://oeis.org/A320492/a320492.gp.txt",
+      "recorded_sha256": "5b5d139093eb61d7ae92f3dee748f1619397f63317687a7cfb1ad95bafe400b3",
+      "optional_local_filename": "oeis-a320492-source.gp",
+      "raw_source_bundled": false
+    },
+    {
+      "author": "Colin Barker",
+      "role": "OEIS A320493 generating-function and recurrence conjectures",
+      "url": "https://oeis.org/A320493"
+    },
+    {
+      "role": "exact target declaration",
+      "pr": 94042,
+      "head": "9dd7b60d09c9b7903c1db6cdae302b463a80a9cf",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/94042",
+      "included_statement": "a320493/statement.lean",
+      "merge_status": "not asserted by package"
+    }
+  ],
+  "external_optional_inputs": [
+    {
+      "filename": "oeis-a320492-source.gp",
+      "url": "https://oeis.org/A320492/a320492.gp.txt",
+      "sha256": "5b5d139093eb61d7ae92f3dee748f1619397f63317687a7cfb1ad95bafe400b3",
+      "included": false,
+      "effect_if_absent": "finite model audit still runs, but source_file_verified is false"
+    }
+  ],
+  "public_validation": {
+    "path": "a320493/public-validation.json",
+    "sha256": "42b908fde4f6c1d00cba253b1c736ddfa43aed5d6a1bbe998f2732cba8a0b953",
+    "frozen_bytes_preserved": true
+  },
+  "statement_dependency": {
+    "pr": 94042,
+    "head": "9dd7b60d09c9b7903c1db6cdae302b463a80a9cf",
+    "merged": false,
+    "scope": "status at preparation; recheck before submission"
+  },
+  "current_publication_policy": {
+    "statement_pr": 94042,
+    "statement_state": "open",
+    "checked_at": "2026-11-29T16:58:00Z",
+    "statement_head": "9dd7b60d09c9b7903c1db6cdae302b463a80a9cf",
+    "before_proof_pr": [
+      "actual prerequisite merge",
+      "exact merged statement identity",
+      "fresh exact-target eligibility and competing-PR checks"
+    ],
+    "canonical_single_file_ci": "required after eligible proof PR publication and before acceptance",
+    "frozen_validation_record": "preserved byte for byte; its before-submission CI placement is superseded by this sequencing only",
+    "proof_submitted": false
+  }
+}
