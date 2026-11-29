@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos402.erdos_402.variants.szegedy_zaharescu_weak.R1.H1.R2.H1.R1.H2",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:884fcb69a890100cf3a46d50489301f9ec21389a1cff32e91ffa08690e6d2044",
-  "state": "submitted",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:28:46.841Z",
+  "updated_at": "2026-11-29T15:37:11.055Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 98261,
@@ -16,6 +16,22 @@
   },
   "dependencies": [],
   "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:37:07.578Z",
+    "main_sha": "73fa0f8380df4c474030a0e5dbf8ffad0daf5a2b",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 98261,
+      "state": "open",
+      "merged": false,
+      "head": "19c89f095f11214b1a17ac3ffe81dc735cee3693",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/98261"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
