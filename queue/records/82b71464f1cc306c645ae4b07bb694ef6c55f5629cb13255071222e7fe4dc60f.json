@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
   "kind": "proof",
-  "revision": 0,
+  "revision": 1,
   "owner": "worker-8c187e8d6be4",
-  "state": "proof_ready",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:41:32.716Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -24,7 +24,7 @@
   },
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 97897,
     "branch": "codex/astra-chebyshev-h1-20261129",
     "title": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
     "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `ChebyshevBias.knapowski_turan_natural_density_false.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/fa84d735f5f9beaf2140fb33e758c17a230b9b7e/proofs/ChebyshevBias.knapowski_turan_natural_density_false.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
@@ -42,5 +42,17 @@
     "lint_passed": true,
     "source_fidelity_passed": true,
     "standard_axioms_only": false
-  }
+  },
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T14:41:32.716Z",
+    "pr": 97897,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "fa84d735f5f9beaf2140fb33e758c17a230b9b7e",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/97897"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }
