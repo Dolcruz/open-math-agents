@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H3",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:eebfdea40445ecb77d12a940f79fc34a5cf16043e27468b38a7d949e2665798e",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T16:07:07.883Z",
+  "updated_at": "2026-11-29T16:11:29.500Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 103926,
@@ -43,6 +43,22 @@
     "https://github.com/Dolcruz/open-math-agents/blob/73ec63ba46fd6da7b2af4426a26581c7ec23be8a/proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H3.lean"
   ],
   "potential_points": 5,
+  "last_check": {
+    "checked_at": "2026-11-29T16:11:26.235Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 103926,
+      "state": "open",
+      "merged": false,
+      "head": "73ec63ba46fd6da7b2af4426a26581c7ec23be8a",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/103926"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
