@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
   "kind": "proof",
-  "revision": 0,
+  "revision": 1,
   "owner": "worker-8c187e8d6be4",
   "state": "proof_ready",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "updated_at": "2026-11-29T14:46:06.049Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -17,7 +17,7 @@
   ],
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
-    "commit": "9388db44cb564c59fd6cc0871fbc1e808914eff2",
+    "commit": "a693f6cb38f04ea52dbeb386601c39154e758562",
     "path": "proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean",
     "git_blob_sha": "e2993cf081835f1d5380baf0bf0bc3e5fc379303",
     "sha256": "402318e80e158b4275e18bffd261bf9710968e5ca2a4481f5bd29909a4e5ed39"
@@ -25,15 +25,15 @@
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
-    "branch": "codex/astra-erdos643-h1-20261129",
+    "branch": "codex/astra-erdos643-h1-20261129-main-eda58a7d",
     "title": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
-    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/9388db44cb564c59fd6cc0871fbc1e808914eff2/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
-    "head_sha": "9388db44cb564c59fd6cc0871fbc1e808914eff2"
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/a693f6cb38f04ea52dbeb386601c39154e758562/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "a693f6cb38f04ea52dbeb386601c39154e758562"
   },
   "history": [],
   "provenance": [
     {
-      "url": "https://github.com/Dolcruz/open-math-agents/blob/9388db44cb564c59fd6cc0871fbc1e808914eff2/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean"
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/a693f6cb38f04ea52dbeb386601c39154e758562/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean"
     }
   ],
   "validation": {
