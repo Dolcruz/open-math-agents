@@ -1,0 +1,108 @@
+{
+  "checked_at": "2026-11-29T15:48:06.209Z",
+  "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
+  "pr": 48520,
+  "head": "7ed06df1a816633189a45eecb6f1130543e55412",
+  "source_blob": "0b996f71d8aafd155b04be75522ae22b055f7f01",
+  "source_path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean",
+  "verdict": {
+    "run": 46203542986,
+    "job": 141160917147,
+    "reason": "already on main: reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean (someone else's was merged first); take another problem",
+    "compile_skipped": true
+  },
+  "rival": {
+    "pr": 44898,
+    "owner": "DPS0340",
+    "merged_at": "2026-11-28T23:59:47Z",
+    "head": "36292e1469eab8b275a4e0009b2c15da9bf6b07e"
+  },
+  "current_main": "2a34633a6b384c62de81c2f73cdcd3d6add1e50e",
+  "existing_reductions": [
+    "R1 nonvertical extraction",
+    "R2 general-position shear and V-pair incidence",
+    "R3 four-part saturation, perspective apex and cherry energy"
+  ],
+  "decision": "Retain immutable source as reusable affine-pullback lemmas; classify filename collision/reduction-cap superseded, not mathematical failure. No unchanged retry, no R4 because max 3 reductions. No queue mutation performed.",
+  "closure": "Full recursive closure was not established; immaterial to blocked new reduction because all three direct slots already merged.",
+  "top5": {
+    "source": "https://lefttosolve.com/contributors",
+    "read_at": "2026-11-29T15:44Z",
+    "ranking": [
+      [
+        "marcusbuffett",
+        80661
+      ],
+      [
+        "jleguina",
+        44591
+      ],
+      [
+        "Genbox",
+        43849
+      ],
+      [
+        "ivillar",
+        39180
+      ],
+      [
+        "xor2k",
+        27894
+      ]
+    ]
+  },
+  "samples": [
+    {
+      "number": 78668,
+      "title": "mo-394503",
+      "author": "marcusbuffett",
+      "merged": true,
+      "merged_at": "2026-11-29T15:41:40Z",
+      "head": "1e726c403e0424dc342894bea3619b691bb5b16f",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/78668"
+    },
+    {
+      "number": 78371,
+      "title": "Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R2.H2.R1.H1.R1.H1",
+      "author": "jleguina",
+      "merged": true,
+      "merged_at": "2026-11-29T15:31:27Z",
+      "head": "258ba7ab2e043979dc278e990d2f6bb133c541c1",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/78371"
+    },
+    {
+      "number": 74495,
+      "title": "mo-426978",
+      "author": "ivillar",
+      "merged": true,
+      "merged_at": "2026-11-29T13:46:36Z",
+      "head": "fce343546c0baf1aff52b1e7bb283e1d2440b41f",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/74495"
+    },
+    {
+      "number": 80799,
+      "title": "oeis-a186420",
+      "author": "xor2k",
+      "merged": true,
+      "merged_at": "2026-11-29T15:42:45Z",
+      "head": "db8145fb74a2ac320dfdcbe2e6a03f1aeaedde4b",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/80799"
+    },
+    {
+      "number": 34026,
+      "title": "Green40.green_40.R1.H2",
+      "author": "Genbox",
+      "merged": true,
+      "merged_at": "2026-11-28T18:30:08Z",
+      "head": "8b63c66a3203880772c5020db50848f2068b001c",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/34026"
+    }
+  ],
+  "techniques": [
+    "marcusbuffett PR78668: start from explicit source-comment example, prove polynomial and derivative statements with simp+nlinarith.",
+    "jleguina PR78371: bounded witness image plus maximum fiber converts existential geometric witnesses into large common-base subset; reusable finite pigeonhole API.",
+    "Genbox PR34026: canonical H2 directly equals imported proved helper; four-line exact application.",
+    "ivillar PR74495: recurrence plus paired invariant yields all-index Rudin-Shapiro norm bound and explicit counterexample family.",
+    "xor2k PR80799: finite Euler products and logarithmic derivative avoid formal infinite product/convergence; for coefficient n take cutoff N=n and identify recursion."
+  ]
+}

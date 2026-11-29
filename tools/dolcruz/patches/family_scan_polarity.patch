@@ -1,0 +1,580 @@
+--- a/tools/dolcruz/family_scan.py
++++ b/tools/dolcruz/family_scan.py
+@@ -6,6 +6,8 @@
+ targets with an exact proof file in the snapshot, and locates nearby proof files.
+ An ancestor's theorem need not imply a reduction hypothesis: these are sources
+ to inspect, not automatically solved or available targets.
++Inspected positive conclusions are ranked separately from refutations. An
++unread, ambiguous, or unrecognized source is never presumed to be positive.
+ 
+ No checkout, network access, Lean process, or persistent cache is needed.
+ Example:
+@@ -46,7 +48,14 @@
+     r"^[ \t]*(?:(?:private|protected|noncomputable)\s+)*"
+     r"(?:def|abbrev|theorem|lemma|structure)\s+([^\s:({]+)", re.MULTILINE
+ )
+-NONCODE_START = re.compile(r'--|/-|"')
++POLARITY_COMMAND_RE = re.compile(
++    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:noncomputable[ \t]+)?"
++    r"(?P<scope>namespace|section|mutual|end)\b"
++    r"(?:[ \t]+(?P<scope_name>[^\s:;]+))?|"
++    r"(?P<modifiers>(?:(?:private|protected|noncomputable)[ \t]+)*)"
++    r"(?:theorem|lemma)\s+(?P<name>[^\s:({]+))", re.MULTILINE
++)
++NONCODE_START = re.compile(r'--|/-|r#+"|"')
+ COMMENT_TOKEN = re.compile(r"/-|-/")
+ STRING_END = re.compile(r'\\.|"', re.DOTALL)
+ TACTIC_RE = re.compile(
+@@ -187,6 +196,12 @@
+                     raise ValueError("unterminated Lean block comment")
+                 depth += 1 if nested.group() == "/-" else -1
+                 end = nested.end()
++        elif token.startswith("r"):
++            delimiter = '"' + token[1:-1]
++            end = source.find(delimiter, match.end())
++            if end < 0:
++                raise ValueError("unterminated Lean raw string")
++            end += len(delimiter)
+         else:
+             end = match.end()
+             while True:
+@@ -264,21 +279,74 @@
+     }
+ 
+ 
++def conclusion_polarity(code: str) -> dict:
++    """Index canonical conclusion names in already stripped Lean source.
++
++    This is deliberately a conservative command index, not a Lean parser or
++    type checker. Track namespaces and sections so `namespace OMA; theorem
++    solution` is recognized, while `namespace Helper; theorem OMA.solution`
++    cannot masquerade as the root conclusion. Unrecognized conclusions stay
++    undetermined. A positive conclusion still needs a mathematical bridge to
++    the candidate hypothesis; a refutation may contain useful manual lemmas.
++    """
++    namespace: tuple[str, ...] = ()
++    scopes: list[tuple[str, ...]] = []
++    conclusions = []
++    scope_error = False
++
++    def parts(name: str) -> tuple[str, ...]:
++        return tuple(part.removeprefix("«").removesuffix("»")
++                     for part in re.findall(r"«[^»]*»|[^.]+", name))
++
++    for match in POLARITY_COMMAND_RE.finditer(code):
++        scope = match.group("scope")
++        if scope == "end":
++            if not scopes:
++                scope_error = True
++            else:
++                namespace = scopes.pop()
++        elif scope:
++            scopes.append(namespace)
++            if scope == "namespace":
++                name = match.group("scope_name")
++                if not name:
++                    scope_error = True
++                else:
++                    path = parts(name)
++                    namespace = path[1:] if path[:1] == ("_root_",) else namespace + path
++        else:
++            if "private" in match.group("modifiers").split():
++                continue
++            path = parts(match.group("name"))
++            full_name = path[1:] if path[:1] == ("_root_",) else namespace + path
++            if full_name in (("OMA", "solution"), ("OMA", "disproof")):
++                conclusions.append(".".join(full_name))
++
++    if scopes or scope_error:
++        polarity, reason = "undetermined", "unbalanced_scope"
++    elif len(conclusions) != 1:
++        polarity, reason = "undetermined", (
++            "multiple_canonical_conclusions" if conclusions else "no_canonical_conclusion")
++    elif conclusions[0] == "OMA.solution":
++        polarity, reason = "proof", "canonical_solution"
++    else:
++        polarity, reason = "disproof", "canonical_disproof"
++    return {"polarity": polarity, "polarity_reason": reason,
++            "conclusion_declarations": conclusions}
++
++
+ def proof_evidence(source: str) -> dict:
+     code = strip_noncode(source)
+     declarations = DECLARATION_RE.findall(code)
+     counts = Counter(TACTIC_RE.findall(code))
+     kernel_checks = len(re.findall(r"\bdecide\s*\+\s*kernel\b", code))
+-    conclusions = re.findall(r"\btheorem\s+OMA\.(solution|disproof)\b", code)
+-    polarity = ("proof" if conclusions == ["solution"] else
+-                "disproof" if conclusions == ["disproof"] else "undetermined")
+     provenance_lines = "\n".join(
+         line for line in source.splitlines()
+         if re.search(r"\b(?:credit|attribution|copied|reused|adapted|written|proof by)\b", line, re.I)
+     )
+     return {
+         "status": "read",
+-        "polarity": polarity,
++        **conclusion_polarity(code),
+         "declaration_count": len(declarations),
+         "declarations_sample": declarations[:16],
+         "tactic_occurrences": dict(counts.most_common()),
+@@ -286,6 +354,45 @@
+         "template_tags": template_tags(code),
+         "attribution_mentions_sample": sorted(set(re.findall(r"@([A-Za-z0-9][A-Za-z0-9_-]+)", provenance_lines)))[:12],
+     }
++
++
++def annotate_source(item: dict, evidence: dict[str, dict]) -> None:
++    details = evidence[item["target"]]
++    polarity = details.get("polarity", "undetermined")
++    item.update({
++        "polarity": polarity,
++        "polarity_status": details["status"],
++        "polarity_reason": details.get("polarity_reason", details.get("reason")),
++        "reuse_role": {
++            "proof": "positive_source_requires_bridge",
++            "disproof": "refutation_manual_only",
++        }.get(polarity, "unclassified_source"),
++    })
++
++
++def candidate_rank(item: dict) -> tuple:
++    """Rank inspected positive sources without inferring any implication."""
++    ancestor = item["nearest_proved_ancestor"]
++    siblings = item["proved_siblings"]
++    same = sum(s["polarity"] == "proof" and s["relation"] == "same_reduction" for s in siblings)
++    alternate = sum(s["polarity"] == "proof" and s["relation"] != "same_reduction" for s in siblings)
++    sources = ([ancestor] if ancestor else []) + siblings
++    if ancestor and ancestor["polarity"] == "disproof":
++        # This does not show that every child is false. Keep all sources, but
++        # require manual review instead of advertising a positive ancestor.
++        bucket, role = 4, "refuted_ancestor_manual_only"
++    elif ancestor and ancestor["polarity"] == "proof":
++        bucket, role = 0, "positive_ancestor_requires_bridge"
++    elif same + alternate:
++        bucket, role = 1, "positive_sibling_requires_bridge"
++    elif any(s["polarity"] == "undetermined" for s in sources):
++        bucket, role = 2, "source_unclassified"
++    elif sources:
++        bucket, role = 4, "refutation_manual_only"
++    else:
++        bucket, role = 3, "no_inspected_source"
++    item["reuse_class"] = role
++    return (bucket, ancestor["steps_above"] if bucket == 0 else 0, -same, -alternate, item["target"])
+ 
+ 
+ def scan(args: argparse.Namespace) -> dict:
+@@ -369,30 +476,22 @@
+         reduction_objects, reduction_bytes = reader.objects_read, reader.bytes_read
+     parsed = time.perf_counter()
+ 
+-    # Structural ranking only. It estimates neither proof difficulty nor points.
+-    candidates.sort(key=lambda item: (
+-        0 if item["nearest_proved_ancestor"] else 1,
+-        item["nearest_proved_ancestor"]["steps_above"] if item["nearest_proved_ancestor"] else 0,
+-        -item["same_reduction_proved_sibling_count"],
+-        -item["alternative_reduction_proved_sibling_count"],
+-        item["target"],
+-    ))
+-    results = candidates[:args.limit]
+-    for rank, result in enumerate(results, 1):
+-        result["rank"] = rank
+-    ranked = time.perf_counter()
+-
+-    # Read only proof sources referenced in the selected output, deduplicated by
+-    # object ID, and only within both the per-file and aggregate byte budgets.
++    # Inspect sources before truncating results, so a refutation cannot consume
++    # a top slot intended for a positive adapter lead. Both existing byte limits
++    # still apply; every skipped source stays explicitly unclassified. Ancestors
++    # precede siblings, and smaller sources first improve coverage of the budget.
+     evidence, requested, selected_blobs, names_by_sha = {}, {}, [], defaultdict(list)
+-    for result in results:
++    ancestor_targets = set()
++    for result in candidates if args.limit else []:
+         related_sources = result["proved_siblings"][:]
+         if result["nearest_proved_ancestor"]:
+             related_sources.insert(0, result["nearest_proved_ancestor"])
++            ancestor_targets.add(result["nearest_proved_ancestor"]["target"])
+         for item in related_sources:
+             requested[item["target"]] = proofs[item["target"]]
+     budget = args.evidence_budget_bytes
+-    for target, blob in requested.items():
++    for target, blob in sorted(requested.items(), key=lambda pair: (
++            pair[0] not in ancestor_targets, pair[1].size, pair[0])):
+         if blob.sha in names_by_sha:
+             names_by_sha[blob.sha].append(target)
+         elif blob.size > args.evidence_max_bytes:
+@@ -414,16 +513,32 @@
+                 for target in names_by_sha[blob.sha]:
+                     evidence[target] = details
+             proof_objects, proof_bytes = reader.objects_read, reader.bytes_read
++    inspected = time.perf_counter()
++    if args.limit:
++        for candidate in candidates:
++            sources = candidate["proved_siblings"][:]
++            if candidate["nearest_proved_ancestor"]:
++                sources.append(candidate["nearest_proved_ancestor"])
++            for item in sources:
++                annotate_source(item, evidence)
++        candidates.sort(key=candidate_rank)
++    results = candidates[:args.limit]
++    visible_targets = set()
++    for rank, result in enumerate(results, 1):
++        result["rank"] = rank
++        visible_targets.update(s["target"] for s in result["proved_siblings"])
++        if result["nearest_proved_ancestor"]:
++            visible_targets.add(result["nearest_proved_ancestor"]["target"])
+     finished = time.perf_counter()
+     return {
+         "schema_version": 1,
+         "purpose": "source_reuse_leads",
+         "eligibility_checked": False,
+-        "note": "Proof files are present in the pinned snapshot. Relations and keyword tags do not establish mathematical implication, current availability, or submission eligibility.",
++        "note": "Source files are present in the pinned snapshot. Positive conclusions require a mathematical bridge to each child. Refutations are manual sources only; unread or ambiguous sources are not presumed positive. Relations and tags establish neither implication nor submission eligibility.",
+         "snapshot": {"repository": str(repo), "requested_ref": args.ref, "commit": commit,
+                      "source_repository": source_repo},
+         "filters": {"families": args.family, "limit": args.limit, "max_siblings": args.max_siblings},
+-        "ranking": "nearest proved ancestor first, then ancestor distance, same-reduction sibling count, alternative-reduction sibling count, target ID",
++        "ranking": "inspected positive ancestor, positive sibling, unclassified source, no inspected source, then refuted-ancestor or refutation-only source; positive ancestor distance, inspected positive sibling counts, target ID; no implication or point estimate",
+         "statistics": {
+             "proof_files_indexed": len(proofs),
+             "reduction_files_read": reduction_objects,
+@@ -438,15 +553,16 @@
+             "proof_evidence_objects_read": proof_objects,
+             "proof_evidence_bytes_read": proof_bytes,
+             "proof_evidence_sources_skipped": sum(v["status"] == "skipped" for v in evidence.values()),
++            "source_polarities": dict(Counter(v.get("polarity", "undetermined") for v in evidence.values())),
+         },
+         "evidence_limits": {"per_proof_bytes": args.evidence_max_bytes,
+                             "total_proof_bytes": args.evidence_budget_bytes},
+         "timing_seconds": {"resolve_ref": round(resolved-start, 4), "tree_index": round(listed-resolved, 4),
+-                           "reduction_scan": round(parsed-listed, 4), "rank": round(ranked-parsed, 4),
+-                           "proof_evidence": round(finished-ranked, 4), "total": round(finished-start, 4)},
++                           "reduction_scan": round(parsed-listed, 4), "rank": round(finished-inspected, 4),
++                           "proof_evidence": round(inspected-parsed, 4), "total": round(finished-start, 4)},
+         "warnings": warnings,
+         "results": results,
+-        "proof_evidence": evidence,
++        "proof_evidence": {target: evidence[target] for target in sorted(visible_targets)},
+     }
+ 
+ 
+@@ -468,7 +584,7 @@
+     parser.add_argument("--evidence-max-bytes", type=nonnegative, default=65536,
+                         help="Skip proof-body inspection above this size (default: 65536)")
+     parser.add_argument("--evidence-budget-bytes", type=nonnegative, default=2097152,
+-                        help="Total selected proof-body read budget; 0 disables it (default: 2097152)")
++                        help="Total pre-ranking proof-body read budget; 0 disables it (default: 2097152)")
+     parser.add_argument("--source-repo", default="https://github.com/lefttosolve2/open-math-agents",
+                         help="Public repository URL corresponding to --repo, used only to construct source links")
+     parser.add_argument("--compact", action="store_true", help="Emit compact JSON")
+--- /dev/null
++++ b/tools/dolcruz/test_family_scan_polarity.py
+@@ -0,0 +1,265 @@
++"""Regression checks for source polarity and bounded proof-reuse ranking.
++
++The real-source excerpts test lexical indexing, not Lean validity. Their pinned
++source is lefttosolve2/open-math-agents at
++2a34633a6b384c62de81c2f73cdcd3d6add1e50e. No network or Lean invocation is used.
++"""
++
++from __future__ import annotations
++
++import argparse
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++import family_scan as scan
++
++
++REAL_REFUTATIONS = {
++    "OeisA108569.conjecture": """
++-- Reuse the odd witness from the existing disproof.
++set_option maxRecDepth 10000 in
++theorem OMA.disproof : ¬ (type_of% @OeisA108569.conjecture) := by
++  intro h
++  have ht : Nat.totient 5095354107 = 3393612288 := by
++    rw [Nat.totient_eq_div_primeFactors_mul]
++    decide +kernel
++""",
++    "OeisA105720.conjecture": """
++/-- The fourth square, independently reported in formal-conjectures issue 8311.
++The two inclusive prime prefixes are certified above by a weighted Legendre sieve. -/
++theorem OMA.disproof : ¬ (type_of% @OeisA105720.conjecture) := by
++  intro h
++  have hs : IsSquare (OeisA105720.a 111008771) := by
++    rw [OMA.SumSieve.square_witness OMA.SumSieve.pages OMA.SumSieve.indices
++      OMA.SumSieve.s0b4911 OMA.SumSieve.s1b6819]
++    exact ⟨622112686,by decide⟩
++  rcases (h 111008771 (by decide)).mp hs with h|h|h <;> omega
++""",
++    "oeis-a060957": """
++theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a060957.main) := by
++  intro h
++  apply Ang.disproof
++  intro n p hp hpn m a hm ha k hk hka
++  apply Ang.mem_products_iff.mpr
++  exact h n p a m k hp hpn (Ang.mem_products_iff.mp hm) (Ang.mem_products_iff.mp ha) hk hka
++""",
++}
++
++POSITIVE = "theorem OMA.solution : True := by trivial\n"
++NEGATIVE = "theorem OMA.disproof : ¬ False := by simp\n"
++REDUCTION = "def H1 : Prop := ∀ n : ℕ, n + 0 = n\ndef H2 : Prop := True\n"
++
++
++class PolarityTests(unittest.TestCase):
++    def evidence(self, source: str) -> dict:
++        return scan.proof_evidence(source)
++
++    def test_real_root_refutations_are_not_positive(self):
++        for target, excerpt in REAL_REFUTATIONS.items():
++            with self.subTest(target=target):
++                evidence = self.evidence(excerpt)
++                self.assertEqual(evidence["polarity"], "disproof")
++                self.assertEqual(evidence["conclusion_declarations"], ["OMA.disproof"])
++
++    def test_fake_comment_and_string_declarations_are_ignored(self):
++        decoys = '''
++/- theorem OMA.solution : True := by trivial
++   /- theorem OMA.disproof : ¬ False := by simp -/
++-/
++-- theorem OMA.solution : True := by trivial
++def message := "theorem OMA.solution : True := by trivial"
++'''
++        self.assertEqual(self.evidence(decoys)["polarity"], "undetermined")
++        self.assertEqual(self.evidence(decoys + NEGATIVE)["polarity"], "disproof")
++        self.assertEqual(self.evidence(decoys + POSITIVE)["polarity"], "proof")
++
++    def test_namespace_and_root_qualified_conclusions(self):
++        sources = [
++            "namespace OMA\ntheorem solution : True := by trivial\nend OMA\n",
++            "namespace OMA\nnoncomputable section\ntheorem solution : True := by trivial\nend\nend OMA\n",
++            "namespace Helper\ntheorem _root_.OMA.solution : True := by trivial\nend Helper\n",
++            "namespace «OMA»\ntheorem «solution» : True := by trivial\nend «OMA»\n",
++            "section Outer\nnamespace OMA\nsection\ntheorem solution : True := by trivial\nend\nend OMA\nend Outer\n",
++        ]
++        for source in sources:
++            with self.subTest(source=source):
++                self.assertEqual(self.evidence(source)["polarity"], "proof")
++        self.assertEqual(self.evidence(
++            "namespace OMA\ntheorem disproof : ¬ False := by simp\nend OMA\n"
++        )["polarity"], "disproof")
++
++    def test_raw_string_with_quotes_cannot_forge_a_conclusion(self):
++        source = '''def message := r##"a quote " and a shorter delimiter "#
++theorem OMA.solution : True := by trivial
++"##
++'''
++        self.assertEqual(self.evidence(source + NEGATIVE)["polarity"], "disproof")
++        with self.assertRaises(ValueError):
++            self.evidence('def message := r#"unclosed')
++
++    def test_shadow_namespace_is_not_root_conclusion(self):
++        source = "namespace Helper\n" + POSITIVE + "end Helper\n" + NEGATIVE
++        self.assertEqual(self.evidence(source)["polarity"], "disproof")
++        self.assertEqual(self.evidence(
++            "namespace OMA.Helpers\ntheorem solution : True := by trivial\nend OMA.Helpers\n"
++        )["polarity"], "undetermined")
++
++    def test_dot_inside_escaped_identifier_is_not_namespace_separator(self):
++        self.assertEqual(self.evidence(
++            "theorem «OMA.solution» : True := by trivial\n"
++        )["polarity"], "undetermined")
++
++    def test_duplicate_and_mixed_conclusions_are_ambiguous(self):
++        for source in [POSITIVE + POSITIVE, POSITIVE + NEGATIVE,
++                       POSITIVE + "namespace OMA\ntheorem solution : True := by trivial\nend OMA\n"]:
++            with self.subTest(source=source):
++                evidence = self.evidence(source)
++                self.assertEqual(evidence["polarity"], "undetermined")
++                self.assertEqual(evidence["polarity_reason"], "multiple_canonical_conclusions")
++
++    def test_attributes_and_multiline_theorem_name_are_indexed(self):
++        self.assertEqual(self.evidence("@[simp] " + POSITIVE)["polarity"], "proof")
++        self.assertEqual(self.evidence(
++            "@[simp]\ntheorem\n  _root_.OMA.disproof : ¬ False := by simp\n" + POSITIVE
++        )["polarity"], "undetermined")
++
++    def test_unbalanced_scope_never_assumes_positive(self):
++        for source in ["namespace OMA\ntheorem solution : True := by trivial\n", "end\n" + POSITIVE]:
++            self.assertEqual(self.evidence(source)["polarity_reason"], "unbalanced_scope")
++
++    def test_private_conclusion_is_not_canonical(self):
++        self.assertEqual(self.evidence("private " + POSITIVE)["polarity"], "undetermined")
++        self.assertEqual(self.evidence("private " + POSITIVE + NEGATIVE)["polarity"], "disproof")
++
++    def test_mutual_end_does_not_pop_namespace(self):
++        source = "namespace OMA\nmutual\ndef f : Nat := 0\nend\ntheorem solution : True := by trivial\nend OMA\n"
++        self.assertEqual(self.evidence(source)["polarity"], "proof")
++
++    def test_malformed_comment_is_not_evidence(self):
++        with self.assertRaises(ValueError):
++            self.evidence("/-" + POSITIVE)
++
++    def test_existing_hypothesis_comment_and_duplicate_guard(self):
++        self.assertEqual(list(scan.extract_hypotheses(
++            "-- def H3 : Prop := False\n/- def H4 : Prop := False -/\n" + REDUCTION
++        )), ["H1", "H2"])
++        with self.assertRaises(ValueError):
++            scan.extract_hypotheses(REDUCTION + "def H1 : Prop := False\n")
++
++
++class RankingIntegrationTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix="scan-polarity-", dir=Path(__file__).resolve().parent)
++        self.addCleanup(self.temp.cleanup)
++        self.repo = Path(self.temp.name)
++        self.git("init", "-q")
++
++    def git(self, *args: str):
++        return subprocess.run(
++            ["git", "-c", "user.name=Scanner Fixture", "-c", "user.email=fixture@example.invalid",
++             "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", "-C", str(self.repo), *args],
++            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
++        )
++
++    def write(self, path: str, content: str):
++        file = self.repo / path
++        file.parent.mkdir(parents=True, exist_ok=True)
++        file.write_text(content)
++
++    def root(self, name: str, proof: str):
++        self.write(f"reductions/{name}.R1.lean", REDUCTION)
++        self.write(f"proofs/{name}.lean", proof)
++
++    def run_scan(self, **options):
++        self.git("add", ".")
++        self.git("commit", "-qm", "fixture", "--allow-empty", "--no-verify")
++        settings = dict(repo=str(self.repo), ref="HEAD", family=[], limit=25, max_siblings=4,
++                        evidence_max_bytes=65536, evidence_budget_bytes=2097152,
++                        source_repo="https://github.com/example/fixture")
++        settings.update(options)
++        return scan.scan(argparse.Namespace(**settings))
++
++    def test_limit_applies_after_refutation_is_demoted(self):
++        self.root("ARefuted", REAL_REFUTATIONS["OeisA108569.conjecture"])
++        self.root("ZPositive", POSITIVE)
++        result = self.run_scan(limit=1)
++        self.assertEqual(result["results"][0]["target"], "ZPositive.R1.H1")
++        self.assertEqual(result["results"][0]["reuse_class"], "positive_ancestor_requires_bridge")
++        self.assertFalse(result["eligibility_checked"])
++
++    def test_refutation_kept_as_manual_source(self):
++        self.root("ARefuted", NEGATIVE)
++        result = self.run_scan()["results"][0]
++        self.assertEqual(result["reuse_class"], "refuted_ancestor_manual_only")
++        self.assertEqual(result["nearest_proved_ancestor"]["polarity"], "disproof")
++        self.assertEqual(result["nearest_proved_ancestor"]["reuse_role"], "refutation_manual_only")
++
++    def test_positive_sibling_does_not_hide_refuted_ancestor(self):
++        self.root("Refuted", NEGATIVE)
++        self.write("proofs/Refuted.R1.H2.lean", POSITIVE)
++        result = self.run_scan()["results"][0]
++        self.assertEqual(result["reuse_class"], "refuted_ancestor_manual_only")
++        self.assertEqual(result["proved_siblings"][0]["polarity"], "proof")
++
++    def test_positive_sibling_and_exact_proof_exclusion(self):
++        self.write("reductions/Sibling.R1.lean", REDUCTION)
++        self.write("proofs/Sibling.R1.H2.lean", POSITIVE)
++        report = self.run_scan()
++        self.assertEqual([r["target"] for r in report["results"]], ["Sibling.R1.H1"])
++        result = report["results"][0]
++        self.assertEqual(result["reuse_class"], "positive_sibling_requires_bridge")
++        self.assertEqual(result["proved_siblings"][0]["polarity"], "proof")
++        self.assertEqual(report["statistics"]["exact_proof_targets_excluded"], 1)
++
++    def test_zero_budget_marks_sources_unclassified(self):
++        self.root("ARefuted", NEGATIVE)
++        self.root("ZPositive", POSITIVE)
++        report = self.run_scan(evidence_budget_bytes=0)
++        self.assertEqual(report["statistics"]["proof_evidence_objects_read"], 0)
++        for result in report["results"]:
++            self.assertEqual(result["reuse_class"], "source_unclassified")
++            self.assertEqual(result["nearest_proved_ancestor"]["polarity_status"], "skipped")
++            self.assertEqual(result["nearest_proved_ancestor"]["polarity_reason"], "total_byte_budget")
++
++    def test_oversized_source_is_not_presumed_positive(self):
++        self.root("ARefuted", NEGATIVE)
++        report = self.run_scan(evidence_max_bytes=1)
++        result = report["results"][0]
++        self.assertEqual(result["reuse_class"], "source_unclassified")
++        self.assertEqual(result["nearest_proved_ancestor"]["polarity_reason"], "per_file_byte_limit")
++
++    def test_ambiguous_source_is_not_ranked_as_positive(self):
++        self.root("AAmbiguous", POSITIVE + NEGATIVE)
++        self.root("ZPositive", POSITIVE)
++        report = self.run_scan()
++        self.assertEqual(report["results"][0]["target"], "ZPositive.R1.H1")
++        ambiguous = next(r for r in report["results"] if r["target"] == "AAmbiguous.R1.H1")
++        self.assertEqual(ambiguous["reuse_class"], "source_unclassified")
++
++    def test_parse_error_remains_explicit_and_unclassified(self):
++        self.root("Malformed", "/* not Lean */\n/-" + POSITIVE)
++        result = self.run_scan()["results"][0]
++        self.assertEqual(result["reuse_class"], "source_unclassified")
++        self.assertEqual(result["nearest_proved_ancestor"]["polarity_status"], "parse_error")
++
++    def test_shared_blob_is_read_once(self):
++        self.root("One", POSITIVE)
++        self.root("Two", POSITIVE)
++        report = self.run_scan()
++        self.assertEqual(report["statistics"]["proof_evidence_objects_read"], 1)
++        self.assertEqual(report["statistics"]["proof_evidence_bytes_read"], len(POSITIVE.encode()))
++        self.assertEqual(set(report["proof_evidence"]), {"One", "Two"})
++
++    def test_zero_result_limit_reads_no_proof_bodies(self):
++        self.root("One", POSITIVE)
++        report = self.run_scan(limit=0)
++        self.assertEqual(report["results"], [])
++        self.assertEqual(report["statistics"]["proof_evidence_objects_read"], 0)
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/tools/dolcruz/SCANNER_POLARITY.md
+@@ -0,0 +1,40 @@
++# Source polarity in family-scan results
++
++The scanner now inspects bounded proof sources before ranking and applying
++`--limit`. Each ancestor/sibling pointer carries `polarity`, `polarity_status`,
++`polarity_reason`, and `reuse_role`. Existing pointer names remain compatible;
++`nearest_proved_ancestor` means a source file was present, not that its conclusion
++was positive. Read its polarity fields before planning an adapter.
++
++A recognized `OMA.solution` is a positive source that still requires a
++mathematical bridge to the exact child hypothesis. It does not show that a
++stronger reduction hypothesis follows. A recognized `OMA.disproof` is retained
++for manual inspection, including useful counterexample or contradiction
++lemmas. A refuted ancestor makes the candidate `refuted_ancestor_manual_only`,
++even when positive sibling sources exist. This does not establish that every
++child is false. The scanner never authorizes publication.
++
++Comment/string declarations are ignored, including nested comments and raw
++strings. The conservative command index follows namespaces and section/mutual
++scopes, recognizes root-qualified conclusion names, and leaves duplicate,
++missing, or ambiguous conclusions unclassified. It is not a Lean parser or a
++replacement for the canonical checker.
++
++The existing per-file and total byte limits still apply. Ancestor sources are
++inspected first, with smaller sources first, and shared blobs are read once.
++Skipped or unread sources are explicitly unclassified and never presumed
++positive. Consequently a large file such as the A105720 root stays unclassified
++under the default 65,536-byte per-file limit; raise that limit intentionally to
++inspect it. The total budget now covers candidate sources before result
++truncation. Only evidence referenced by returned results is printed.
++
++Run the focused regression suite from this directory:
++
++```bash
++python -m unittest -v test_family_scan_polarity.py
++```
++
++The suite uses local temporary Git repositories and requires no network or Lean.
++It tests the actual declarations from A108569, A105720, and A060957, scope and
++comment/string handling, ambiguity, ranking before `--limit`, explicit budget
++fallbacks, source deduplication, and existing exact-proof exclusion.

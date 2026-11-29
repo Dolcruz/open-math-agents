@@ -1,0 +1,192 @@
+{
+  "snapshot": "3126723fe8f4a623dc7e0427b21d61ebca6501e9",
+  "eligible_additional_targets": 0,
+  "conclusion": "All four are implied by the validated >=17 bridge, but exact current-head rival proofs are kernel accepted. Do not duplicate.",
+  "validation_scope": "Read-only target/parent/rival/closure audit. Adapter strings inferred from already validated bridge; no new Lean compilation or proof edits.",
+  "candidates": [
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H1.R1.H1",
+      "type": "∀ n : ℕ, Odd n → n.Abundant → n.primeFactors.card ≤ 5 → 45 ∣ n → 17 ∣ n → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → 17 ≤ r) → ∀ q : ℕ, q.Prime → q ∣ n → 18 ≤ q → q < 240 → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → r ≠ 17 → q ≤ r) → n.Pseudoperfect",
+      "adapter": "by intro n odd ab hc _ _ least q _ _ _ _ _; exact Dolcruz470Bridge.lift_primitive_bound OMAParent.parentSolution n odd ab hc least",
+      "parent": {
+        "pr": 34721,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/34721",
+        "merged_at": "2026-11-28T18:55:11Z",
+        "merge_commit": "7384fdb2b2c95f3a1ef1dfa02409109e11bdf394",
+        "blob": "72615603013dc968dcf99d9cd0c6cb7ba3033e42"
+      },
+      "local_closure": {
+        "exact_proof_present": false,
+        "descendant_reductions": []
+      },
+      "rival": {
+        "pr": 91154,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/91154",
+        "head": "3a018900e36052c515de659524038d53c45b6fcc",
+        "state": "open",
+        "merged": false,
+        "check": [
+          {
+            "id": 141351643263,
+            "name": "check",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "3a018900e36052c515de659524038d53c45b6fcc",
+            "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46264602244/job/141351643263"
+          }
+        ],
+        "canonical_verdict_lines": [
+          "2026-11-29T13:09:02.9394395Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        ]
+      },
+      "search": {
+        "query_target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H1.R1.H1",
+        "total_count": 43,
+        "returned": 43,
+        "incomplete_results": false,
+        "all_state": true,
+        "exact_title_matches": [
+          91154
+        ]
+      }
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H1.R1.H3",
+      "type": "∀ n : ℕ, Odd n → n.Abundant → n.primeFactors.card ≤ 5 → 45 ∣ n → 17 ∣ n → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → 17 ≤ r) → ∀ q : ℕ, q.Prime → q ∣ n → 283 ≤ q → q < 512 → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → r ≠ 17 → q ≤ r) → n.Pseudoperfect",
+      "adapter": "by intro n odd ab hc _ _ least q _ _ _ _ _; exact Dolcruz470Bridge.lift_primitive_bound OMAParent.parentSolution n odd ab hc least",
+      "parent": {
+        "pr": 34721,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/34721",
+        "merged_at": "2026-11-28T18:55:11Z",
+        "merge_commit": "7384fdb2b2c95f3a1ef1dfa02409109e11bdf394",
+        "blob": "72615603013dc968dcf99d9cd0c6cb7ba3033e42"
+      },
+      "local_closure": {
+        "exact_proof_present": false,
+        "descendant_reductions": []
+      },
+      "rival": {
+        "pr": 91863,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/91863",
+        "head": "63b7f17e9d80262611ebd4edbd12167909e9bb96",
+        "state": "open",
+        "merged": false,
+        "check": [
+          {
+            "id": 141355087018,
+            "name": "check",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "63b7f17e9d80262611ebd4edbd12167909e9bb96",
+            "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46265710132/job/141355087018"
+          }
+        ],
+        "canonical_verdict_lines": [
+          "2026-11-29T13:22:41.4617760Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        ]
+      },
+      "search": {
+        "query_target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H1.R1.H3",
+        "total_count": 79,
+        "returned": 79,
+        "incomplete_results": false,
+        "all_state": true,
+        "exact_title_matches": [
+          91863
+        ]
+      }
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H3.R1.H1",
+      "type": "∀ n : ℕ, Odd n → n.Abundant → n.primeFactors.card ≤ 5 → 45 ∣ n → 23 ∣ n → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → 23 ≤ r) → n.Pseudoperfect",
+      "adapter": "by intro n odd ab hc _ _ least; exact Dolcruz470Bridge.lift_primitive_bound OMAParent.parentSolution n odd ab hc (fun r hr h3 h5 => (by decide : 17 ≤ 23).trans (least r hr h3 h5))",
+      "parent": {
+        "pr": 34596,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/34596",
+        "merged_at": "2026-11-28T18:49:31Z",
+        "merge_commit": "0950507e9d0cd3ab45eeee892da3e904a8a37e79",
+        "blob": "4ba15af1cb8853e61d4eec393451d727f994ae8c"
+      },
+      "local_closure": {
+        "exact_proof_present": false,
+        "descendant_reductions": []
+      },
+      "rival": {
+        "pr": 91746,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/91746",
+        "head": "b610913f669162f9ac092ffe4ab29c5c40825710",
+        "state": "open",
+        "merged": false,
+        "check": [
+          {
+            "id": 141354152943,
+            "name": "check",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "b610913f669162f9ac092ffe4ab29c5c40825710",
+            "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46265407337/job/141354152943"
+          }
+        ],
+        "canonical_verdict_lines": [
+          "2026-11-29T13:20:48.0316678Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        ]
+      },
+      "search": {
+        "query_target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H3.R1.H1",
+        "total_count": 79,
+        "returned": 79,
+        "incomplete_results": false,
+        "all_state": true,
+        "exact_title_matches": [
+          91746
+        ]
+      }
+    },
+    {
+      "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H3.R1.H2",
+      "type": "∀ n : ℕ, Odd n → n.Abundant → n.primeFactors.card ≤ 5 → 45 ∣ n → ∀ p ∈ ([29,31,37,41,43] : List ℕ), p ∣ n → (∀ r ∈ n.primeFactors, r ≠ 3 → r ≠ 5 → p ≤ r) → n.Pseudoperfect",
+      "adapter": "by intro n odd ab hc _ p hp _ least; exact Dolcruz470Bridge.lift_primitive_bound OMAParent.parentSolution n odd ab hc (fun r hr h3 h5 => (show 17 ≤ p by simp only [List.mem_cons, List.not_mem_nil, or_false] at hp; omega).trans (least r hr h3 h5))",
+      "parent": {
+        "pr": 34596,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/34596",
+        "merged_at": "2026-11-28T18:49:31Z",
+        "merge_commit": "0950507e9d0cd3ab45eeee892da3e904a8a37e79",
+        "blob": "4ba15af1cb8853e61d4eec393451d727f994ae8c"
+      },
+      "local_closure": {
+        "exact_proof_present": false,
+        "descendant_reductions": []
+      },
+      "rival": {
+        "pr": 92107,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/92107",
+        "head": "86165236a35ad9bce8956f062fa22e0d2b0ce5b2",
+        "state": "open",
+        "merged": false,
+        "check": [
+          {
+            "id": 141356054025,
+            "name": "check",
+            "status": "completed",
+            "conclusion": "success",
+            "head_sha": "86165236a35ad9bce8956f062fa22e0d2b0ce5b2",
+            "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46266019648/job/141356054025"
+          }
+        ],
+        "canonical_verdict_lines": [
+          "2026-11-29T13:26:29.7117649Z accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+        ]
+      },
+      "search": {
+        "query_target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H3.R1.H2",
+        "total_count": 38,
+        "returned": 38,
+        "incomplete_results": false,
+        "all_state": true,
+        "exact_title_matches": [
+          92107
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+test_attributes_and_multiline_theorem_name_are_indexed (test_family_scan_polarity.PolarityTests.test_attributes_and_multiline_theorem_name_are_indexed) ... ok
+test_dot_inside_escaped_identifier_is_not_namespace_separator (test_family_scan_polarity.PolarityTests.test_dot_inside_escaped_identifier_is_not_namespace_separator) ... ok
+test_duplicate_and_mixed_conclusions_are_ambiguous (test_family_scan_polarity.PolarityTests.test_duplicate_and_mixed_conclusions_are_ambiguous) ... ok
+test_existing_hypothesis_comment_and_duplicate_guard (test_family_scan_polarity.PolarityTests.test_existing_hypothesis_comment_and_duplicate_guard) ... ok
+test_fake_comment_and_string_declarations_are_ignored (test_family_scan_polarity.PolarityTests.test_fake_comment_and_string_declarations_are_ignored) ... ok
+test_malformed_comment_is_not_evidence (test_family_scan_polarity.PolarityTests.test_malformed_comment_is_not_evidence) ... ok
+test_mutual_end_does_not_pop_namespace (test_family_scan_polarity.PolarityTests.test_mutual_end_does_not_pop_namespace) ... ok
+test_namespace_and_root_qualified_conclusions (test_family_scan_polarity.PolarityTests.test_namespace_and_root_qualified_conclusions) ... ok
+test_private_conclusion_is_not_canonical (test_family_scan_polarity.PolarityTests.test_private_conclusion_is_not_canonical) ... ok
+test_raw_string_with_quotes_cannot_forge_a_conclusion (test_family_scan_polarity.PolarityTests.test_raw_string_with_quotes_cannot_forge_a_conclusion) ... ok
+test_real_root_refutations_are_not_positive (test_family_scan_polarity.PolarityTests.test_real_root_refutations_are_not_positive) ... ok
+test_shadow_namespace_is_not_root_conclusion (test_family_scan_polarity.PolarityTests.test_shadow_namespace_is_not_root_conclusion) ... ok
+test_unbalanced_scope_never_assumes_positive (test_family_scan_polarity.PolarityTests.test_unbalanced_scope_never_assumes_positive) ... ok
+test_ambiguous_source_is_not_ranked_as_positive (test_family_scan_polarity.RankingIntegrationTests.test_ambiguous_source_is_not_ranked_as_positive) ... ok
+test_limit_applies_after_refutation_is_demoted (test_family_scan_polarity.RankingIntegrationTests.test_limit_applies_after_refutation_is_demoted) ... ok
+test_oversized_source_is_not_presumed_positive (test_family_scan_polarity.RankingIntegrationTests.test_oversized_source_is_not_presumed_positive) ... ok
+test_parse_error_remains_explicit_and_unclassified (test_family_scan_polarity.RankingIntegrationTests.test_parse_error_remains_explicit_and_unclassified) ... ok
+test_positive_sibling_and_exact_proof_exclusion (test_family_scan_polarity.RankingIntegrationTests.test_positive_sibling_and_exact_proof_exclusion) ... ok
+test_positive_sibling_does_not_hide_refuted_ancestor (test_family_scan_polarity.RankingIntegrationTests.test_positive_sibling_does_not_hide_refuted_ancestor) ... ok
+test_refutation_kept_as_manual_source (test_family_scan_polarity.RankingIntegrationTests.test_refutation_kept_as_manual_source) ... ok
+test_shared_blob_is_read_once (test_family_scan_polarity.RankingIntegrationTests.test_shared_blob_is_read_once) ... ok
+test_zero_budget_marks_sources_unclassified (test_family_scan_polarity.RankingIntegrationTests.test_zero_budget_marks_sources_unclassified) ... ok
+test_zero_result_limit_reads_no_proof_bodies (test_family_scan_polarity.RankingIntegrationTests.test_zero_result_limit_reads_no_proof_bodies) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.115s
+
+OK

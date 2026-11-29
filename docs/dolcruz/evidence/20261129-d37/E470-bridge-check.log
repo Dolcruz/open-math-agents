@@ -1,0 +1,3 @@
+'Dolcruz470Bridge.forced_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dolcruz470Bridge.lift_primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dolcruz470Bridge.check_wrapper' depends on axioms: [propext, Classical.choice, Quot.sound]

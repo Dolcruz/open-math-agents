@@ -1,0 +1,37 @@
+{
+  "snapshot": "2a34633a6b384c62de81c2f73cdcd3d6add1e50e",
+  "scope": "Full source polarity classification; ranking validated by local Git fixture tests",
+  "full_scan_limitation": "Shared promisor tree ls-tree -l returns BAD sizes for absent unrelated blobs; baseline tree_blobs rejects these before ranking. No lazy fetch attempted.",
+  "sources": [
+    {
+      "path": "proofs/OeisA108569.conjecture.lean",
+      "source_sha256": "57056f4fe0f9fe094d848ee323c104d352cb5608b2c9c9887c4fad661b0f44c2",
+      "bytes": 840,
+      "polarity": "disproof",
+      "polarity_reason": "canonical_disproof",
+      "conclusion_declarations": [
+        "OMA.disproof"
+      ]
+    },
+    {
+      "path": "proofs/OeisA105720.conjecture.lean",
+      "source_sha256": "9cb399cdc0a9ec281ec3e7faf2bad1ab2cfda43737a50a1bba86fb7335b825fc",
+      "bytes": 504911,
+      "polarity": "disproof",
+      "polarity_reason": "canonical_disproof",
+      "conclusion_declarations": [
+        "OMA.disproof"
+      ]
+    },
+    {
+      "path": "proofs/oeis-a060957.lean",
+      "source_sha256": "7335a80894553781a583cf7c4fcd325b9a5c772c2c77ea55e507efdec6988113",
+      "bytes": 41775,
+      "polarity": "disproof",
+      "polarity_reason": "canonical_disproof",
+      "conclusion_declarations": [
+        "OMA.disproof"
+      ]
+    }
+  ]
+}

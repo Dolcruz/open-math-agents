@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "verified_queue_metadata_intake",
+  "repository": "Dolcruz/open-math-agents",
+  "canonical_queue_branch": "codex/lts-queue",
+  "prepared_at": "2026-11-29T16:16:00Z",
+  "purpose": "Correct a filename-collision rejection to superseded while retaining the immutable reduction source for reuse.",
+  "merge_policy": {
+    "read_current_records_first": true,
+    "merge_additively": true,
+    "preserve_owner_and_reservations": true,
+    "preserve_newer_current_head_verdicts": true,
+    "preserve_terminal_states": true,
+    "never_publish_or_retry_proofs": true,
+    "stop_on_unexpected_head_or_artifact": true
+  },
+  "records": [
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
+      "kind": "reduction",
+      "pr": 48520,
+      "record_path": "queue/records/a1917b18ea3ebab14ca89b9a967456498d43fa9f70aabfce1f1b7772cfc6f42b.json",
+      "observed_queue_commit": "2cc69dc38ae5c4d1271b5f5150e1412b34d8259d",
+      "observed_record_blob": "e4a64a0c80a103845f30f97f9d4d35ce752891cf",
+      "observed_state": "needs_repair",
+      "expected_current_head": "7ed06df1a816633189a45eecb6f1130543e55412",
+      "requested_state": "superseded",
+      "reason_code": "reduction_filename_collision_and_three_slots_exhausted",
+      "reason": "Official checker rejected this exact reduction filename because another contribution merged first. Current main already contains all three permitted direct reductions of the parent. This was not a mathematical rejection; no unchanged retry or R4 renaming is eligible.",
+      "desired_authorization": {
+        "auto_submit": false,
+        "auto_submit_after_release": false,
+        "retry_authorized": false
+      },
+      "retained_source": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "7ed06df1a816633189a45eecb6f1130543e55412",
+        "path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean",
+        "git_blob_sha": "0b996f71d8aafd155b04be75522ae22b055f7f01",
+        "validation": "Canonical proof compilation was skipped after filename-collision rejection.",
+        "reuse_scope": "Affine three-anchor frame and polynomial pullback lemmas remain an immutable reusable source, subject to an independent mathematical adapter for any later target."
+      },
+      "public_sources": [
+        "https://github.com/lefttosolve2/open-math-agents/pull/48520",
+        "https://github.com/lefttosolve2/open-math-agents/actions/runs/46203542986/job/141160917147",
+        "https://github.com/lefttosolve2/open-math-agents/pull/44898",
+        "https://github.com/Dolcruz/open-math-agents/blob/7ed06df1a816633189a45eecb6f1130543e55412/reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean",
+        "https://lefttosolve.com/join.txt"
+      ],
+      "evidence": {
+        "own_pr": {
+          "repository": "lefttosolve2/open-math-agents",
+          "pr": 48520,
+          "head": "7ed06df1a816633189a45eecb6f1130543e55412",
+          "state": "open",
+          "merged": false
+        },
+        "rejection": {
+          "run": 46203542986,
+          "job": 141160917147,
+          "diagnostic": "rejected - already on main: reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean (someone else's was merged first); take another problem",
+          "compile_skipped": true
+        },
+        "rival": {
+          "pr": 44898,
+          "author": "DPS0340",
+          "merged_at": "2026-11-28T23:59:47Z",
+          "head": "36292e1469eab8b275a4e0009b2c15da9bf6b07e"
+        },
+        "parent_reduction_slots": {
+          "upstream_main": "3126723fe8f4a623dc7e0427b21d61ebca6501e9",
+          "max_direct_reductions": 3,
+          "paths": [
+            {
+              "path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R1.lean",
+              "blob": "54d10123e2316a26b55cae9fd770e912243e8de1"
+            },
+            {
+              "path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R2.lean",
+              "blob": "b545c3139530d52875d07641505c337d0198a2e2"
+            },
+            {
+              "path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R3.lean",
+              "blob": "fa8447e2086b7cdcc03c38d4030912f573027885"
+            }
+          ]
+        },
+        "full_recursive_closure": "Not established and not required to establish that direct reduction slots are exhausted."
+      }
+    }
+  ],
+  "preferred_reconciliation": {
+    "method": "Use the already pinned driver's ordinary targeted observation; do not replace the record from this intake.",
+    "driver_commit": "ba3c36b989971a9a3feea149708dadb37c9131fc",
+    "driver_path": "tools/dolcruz/dependency_watcher.cjs",
+    "driver_sha256": "fd2c1b58a772af5bd5c802f2a46d122bb1d717fed094cb49f1e427f271ababaa",
+    "watchOnce_options": {
+      "apply": true,
+      "targets": [
+        "Erdos101.erdos_101.R1.H1.R2.H2.R1"
+      ],
+      "prNumbers": [
+        48520
+      ],
+      "maxActions": 0,
+      "discoverOwn": false
+    },
+    "expected_result": "superseded",
+    "verification": "Read both the target record and its index entry at the resulting immutable queue commit. A failed compare-and-swap is unsaved; never force the ref."
+  }
+}
