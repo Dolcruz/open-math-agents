@@ -269,3 +269,72 @@ test('rejection requires an actual terminal checker diagnostic',async()=>{
   assert.equal(await currentVerdict(api,existing),'rejected');
 });
 
+function gitReadFixture() {
+  const crypto=require('node:crypto'),root='d'.repeat(40),queue='e'.repeat(40),records='f'.repeat(40),toolsTree='1'.repeat(40),dolcruz='2'.repeat(40);
+  const contents={'queue/index.json':'{\n  "records": [],\n  "label": "H₁ → H₂"\n}\n\n','queue/records/one.json':'{ "target": "one" }\n','queue/records/two.json':'{  "target": "two"  }\n','tools/dolcruz/dependency_watcher.cjs':'/* α → β */\nmodule.exports = {};\n'};
+  const blobOf=text=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+Buffer.byteLength(text)+'\0'),Buffer.from(text)])).digest('hex');
+  const blobs=new Map(Object.values(contents).map(text=>[blobOf(text),text])),entries=path=>({path:path.split('/').at(-1),type:'blob',mode:'100644',sha:blobOf(contents[path])});
+  const trees=new Map([[root,[{path:'queue',type:'tree',sha:queue},{path:'tools',type:'tree',sha:toolsTree}]],[queue,[entries('queue/index.json'),{path:'records',type:'tree',sha:records}]],[records,[entries('queue/records/one.json'),entries('queue/records/two.json')]],[toolsTree,[{path:'dolcruz',type:'tree',sha:dolcruz}]],[dolcruz,[entries('tools/dolcruz/dependency_watcher.cjs')]]]);
+  const calls={primary:0,urls:[],blobs:[]};
+  const tools={async mcp__codex_apps__github_fetch_file(){calls.primary++;const error=new Error('HTTP 429 haproxy queue timeout');error.status=429;throw error;},
+    async mcp__codex_apps__github_fetch({url}){calls.urls.push(url);const value=url.includes('/git/commits/')?{sha,tree:{sha:root}}:{sha:url.split('/').at(-1),truncated:false,tree:trees.get(url.split('/').at(-1))};return {structuredContent:{content:JSON.stringify(value)}};},
+    async mcp__codex_apps__github_fetch_blob({blob_sha}){calls.blobs.push(blob_sha);return {structuredContent:{content:blobs.get(blob_sha)}};}};
+  return {tools,calls,contents,blobs,trees,root,queue,records,blobOf,api:new Connector(tools)};
+}
+test('transient queue fallback preserves exact JSON whitespace, Unicode bytes and Git SHA',async()=>{
+  const f=gitReadFixture(),path='queue/index.json',file=await f.api.file('Dolcruz/open-math-agents',path,sha);
+  assert.equal(file.sha,f.blobOf(f.contents[path]));assert.equal(file.encoding,'base64');assert.equal(file.size,Buffer.byteLength(f.contents[path]));assert.equal(file.content,Buffer.from(f.contents[path]).toString('base64'));assert.equal(base64text(file.content),f.contents[path]);
+});
+test('one timeout uses shared immutable trees for subsequent queue and tool reads',async()=>{
+  const f=gitReadFixture();for(const path of Object.keys(f.contents))await f.api.file('Dolcruz/open-math-agents',path,sha);
+  await f.api.file('Dolcruz/open-math-agents','queue/index.json',sha);
+  assert.equal(f.calls.primary,1);assert.equal(f.calls.blobs.length,4);
+  assert.equal(f.calls.urls.filter(u=>u.endsWith('/git/commits/'+sha)).length,1);
+  for(const tree of [f.root,f.queue,f.records])assert.equal(f.calls.urls.filter(u=>u.endsWith('/git/trees/'+tree)).length,1);
+});
+test('fallback also accepts base64 blob metadata after verifying the actual content hash',async()=>{
+  const f=gitReadFixture();f.tools.mcp__codex_apps__github_fetch_blob=async({blob_sha})=>({structuredContent:{structuredContent:{sha:blob_sha,encoding:'base64',content:Buffer.from(f.blobs.get(blob_sha)).toString('base64')}}});
+  const file=await f.api.file('Dolcruz/open-math-agents','queue/index.json',sha);assert.equal(base64text(file.content),f.contents['queue/index.json']);
+});
+test('wrong Git blob bytes or metadata cannot be cached as the pinned file',async()=>{
+  for(const kind of ['bytes','metadata']) {
+    const f=gitReadFixture();f.tools.mcp__codex_apps__github_fetch_blob=async()=>({structuredContent:kind==='bytes'?{content:'{ "records": [] }\n'}:{sha:blob,encoding:'base64',content:Buffer.from(f.contents['queue/index.json']).toString('base64')}});
+    await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/index.json',sha),/does not match/);assert.equal(f.api.cache.has(`file:Dolcruz/open-math-agents:${sha}:queue/index.json`),false);
+  }
+});
+test('fallback is limited to the own-fork immutable queue and toolkit paths',async()=>{
+  for(const [repo,path,ref] of [['other/repo','queue/index.json',sha],['Dolcruz/open-math-agents','proofs/example.lean',sha],['Dolcruz/open-math-agents','queue/index.json','codex/lts-queue'],['Dolcruz/open-math-agents','queue/../proofs/example.lean',sha]]) {
+    const f=gitReadFixture();await assert.rejects(f.api.file(repo,path,ref),/429/);assert.deepEqual(f.calls.urls,[]);assert.deepEqual(f.calls.blobs,[]);
+  }
+});
+test('permission and nontransient failures do not invoke the fallback',async()=>{
+  for(const [message,status] of [['Permission denied; timeout while checking',403],['Forbidden 403 timeout',undefined],['Unexpected backend response',undefined]]) {
+    const f=gitReadFixture();f.tools.mcp__codex_apps__github_fetch_file=async()=>{const e=new Error(message);e.status=status;throw e;};
+    await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/index.json',sha));assert.deepEqual(f.calls.urls,[]);
+  }
+});
+test('verified absence requires a complete tree and respects missing=false',async()=>{
+  const f=gitReadFixture();assert.equal(await f.api.file('Dolcruz/open-math-agents','queue/absent.json',sha,true),null);
+  await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/absent.json',sha,false),/absent from the complete/);assert.deepEqual(f.calls.blobs,[]);
+});
+test('a truncated tree or failed tree lookup never becomes a missing file',async()=>{
+  for(const failure of ['truncated','404']) {
+    const f=gitReadFixture(),get=f.tools.mcp__codex_apps__github_fetch;
+    f.tools.mcp__codex_apps__github_fetch=async args=>{if(args.url.includes('/git/trees/')){if(failure==='404')return {isError:true,content:[{type:'text',text:'HTTP 404 Git tree not found'}]};return {structuredContent:{sha:f.root,truncated:true,tree:[]}};}return get(args);};
+    await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/index.json',sha,true));assert.deepEqual(f.calls.blobs,[]);
+  }
+});
+test('fallback blob errors are preserved without retries or inferred absence',async()=>{
+  const f=gitReadFixture();let attempts=0;
+  f.tools.mcp__codex_apps__github_fetch_blob=async()=>{attempts++;return {isError:true,content:[{type:'text',text:'HTTP 429 blob timeout'}]};};
+  await assert.rejects(f.api.file('Dolcruz/open-math-agents','queue/index.json',sha,true),/429/);assert.equal(attempts,1);assert.equal(f.calls.primary,1);
+});
+test('ReadTimeout and ConnectTimeout primary failures enter the same bounded fallback',async()=>{
+  for(const name of ['ReadTimeout','ConnectTimeout']) {
+    const f=gitReadFixture();let attempts=0;
+    f.tools.mcp__codex_apps__github_fetch_file=async()=>{attempts++;throw new Error(name+': request expired');};
+    const file=await f.api.file('Dolcruz/open-math-agents','queue/index.json',sha);
+    assert.equal(base64text(file.content),f.contents['queue/index.json']);assert.equal(attempts,1);assert.equal(f.calls.blobs.length,1);
+  }
+});
+

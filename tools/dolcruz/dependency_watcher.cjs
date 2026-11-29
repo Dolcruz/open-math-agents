@@ -92,6 +92,44 @@ function base64text(s) {
   for (const c of s.replace(/\s/g,'')) { if(c==='=') break; const v=abc.indexOf(c); if(v<0) throw new Error('Invalid base64'); n=(n<<6)|v; bits+=6; if(bits>=8){bits-=8;bytes.push((n>>bits)&255);} }
   return decodeURIComponent(bytes.map(b=>'%'+b.toString(16).padStart(2,'0')).join(''));
 }
+function checkedBlobFile(result,expectedSha) {
+  // fetch_blob may return decoded text in structuredContent.content. Do not
+  // pass that through unwrap: parsing a JSON file would lose its exact bytes.
+  if(result?.isError)unwrap(result);
+  let x=result?.structuredContent;
+  for(let n=0;n<8&&x?.structuredContent!==undefined;n++)x=x.structuredContent;
+  if(x?.error||x?.success===false)throw new Error('Git blob connector returned an error');
+  let text;
+  if(x?.encoding==='base64'&&typeof x.content==='string') {
+    if(x.sha!==expectedSha)throw new Error('Git blob metadata SHA does not match the pinned tree');
+    text=base64text(x.content);
+  } else if(typeof x==='string')text=x;
+  else if(typeof x?.content==='string'&&!x.sha&&!x.encoding)text=x.content;
+  else throw new Error('Git blob response does not contain exact text or base64 metadata');
+  const body=Array.from(unescape(encodeURIComponent(text)),c=>c.charCodeAt(0));
+  const bytes=Array.from('blob '+body.length+'\0',c=>c.charCodeAt(0)).concat(body),bits=bytes.length*8;
+  bytes.push(128);while(bytes.length%64!==56)bytes.push(0);
+  for(let i=7;i>=0;i--)bytes.push(i>=4?Math.floor(bits/2**(i*8))&255:(bits>>>i*8)&255);
+  const rot=(x,n)=>(x<<n)|(x>>>(32-n));let h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];
+  for(let off=0;off<bytes.length;off+=64) {
+    const w=[];for(let i=0;i<16;i++)w[i]=(bytes[off+4*i]<<24)|(bytes[off+4*i+1]<<16)|(bytes[off+4*i+2]<<8)|bytes[off+4*i+3];
+    for(let i=16;i<80;i++)w[i]=rot(w[i-3]^w[i-8]^w[i-14]^w[i-16],1);
+    let [a,b,c,d,e]=h;
+    for(let i=0;i<80;i++) {
+      const f=i<20?(b&c)|(~b&d):i<40?b^c^d:i<60?(b&c)|(b&d)|(c&d):b^c^d;
+      const k=i<20?0x5a827999:i<40?0x6ed9eba1:i<60?0x8f1bbcdc:0xca62c1d6;
+      const t=(rot(a,5)+f+e+k+w[i])|0;e=d;d=c;c=rot(b,30);b=a;a=t;
+    }
+    h=h.map((v,i)=>(v+[a,b,c,d,e][i])|0);
+  }
+  if(h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')!==expectedSha)throw new Error('Git blob content hash does not match the pinned tree');
+  const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';let content='';
+  for(let i=0;i<body.length;i+=3) {
+    const n=(body[i]<<16)|((body[i+1]||0)<<8)|(body[i+2]||0);
+    content+=abc[(n>>>18)&63]+abc[(n>>>12)&63]+(i+1<body.length?abc[(n>>>6)&63]:'=')+(i+2<body.length?abc[n&63]:'=');
+  }
+  return {sha:expectedSha,encoding:'base64',content,size:body.length};
+}
 function validateRecord(r) {
   if(!TARGET.test(r.target||'')) throw new Error('Invalid target');
   if(!r.owner) throw new Error('Missing owner');
@@ -148,7 +186,7 @@ function decide(r, e) {
 }
 
 class Connector {
-  constructor(tools) { this.tools=tools; this.cache=new Map(); }
+  constructor(tools) { this.tools=tools; this.cache=new Map(); this.gitReadFallback=false; }
   async call(name,args) { return unwrap(await this.tools[name](args)); }
   async get(path,{fresh=false,missing=false}={}) {
     const url=path.startsWith('https://')?path:`https://api.github.com/repos/${path}`;
@@ -158,8 +196,44 @@ class Connector {
   }
   async file(repo,path,ref,missing=false) {
     const key=`file:${repo}:${ref}:${path}`;if(this.cache.has(key))return this.cache.get(key);
+    const parts=path.split('/'),eligible=repo===FORK&&SHA.test(ref||'')&&/^(?:queue\/|tools\/dolcruz\/)/.test(path)&&parts.length<=8&&parts.every(p=>p&&p!=='.'&&p!=='..');
+    const fallback=async()=>{const result=await this.fileFromGit(repo,parts,ref,missing);if(result!==null)this.cache.set(key,result);return result;};
+    // One primary timeout switches only this narrow immutable scope for the
+    // current run. Other repositories, proof files and mutable refs are unchanged.
+    if(eligible&&this.gitReadFallback)return fallback();
     try {const result=await this.call('mcp__codex_apps__github_fetch_file',{repository_full_name:repo,path,ref,encoding:'base64'});this.cache.set(key,result);return result;}
-    catch(e){if(missing&&e.status===404)return null;throw e;}
+    catch(e){
+      if(missing&&e.status===404)return null;
+      const transient=![401,403,404].includes(e.status)&&(e.status===429||(/\b429\b|\btimeout\b|\btimed out\b|\b(?:ReadTimeout|ConnectTimeout)\b|haproxy.*queue/i.test(e.message||'')&&!/\b(?:401|403|404)\b/.test(e.message||'')));
+      if(!eligible||!transient)throw e;
+      this.gitReadFallback=true;return fallback();
+    }
+  }
+  async fileFromGit(repo,parts,ref,missing) {
+    // Every traversal is pinned to a commit and uses complete nonrecursive
+    // trees. get() caches commit/root/queue/records trees across the whole run.
+    const commit=await this.commit(repo,ref);let treeSha=commit?.tree?.sha;
+    if(!SHA.test(treeSha||'')||(commit.sha&&commit.sha!==ref))throw new Error('Cannot establish the pinned queue commit tree');
+    for(let i=0;i<parts.length;i++) {
+      const tree=await this.get(`${repo}/git/trees/${treeSha}`);
+      if(!Array.isArray(tree?.tree)||tree.truncated!==false||(tree.sha&&tree.sha!==treeSha))throw new Error('Incomplete or mismatched immutable Git tree');
+      const entries=tree.tree.filter(e=>e.path===parts[i]);
+      if(!entries.length) {
+        if(missing)return null;
+        const error=new Error('File is absent from the complete pinned Git tree');error.status=404;throw error;
+      }
+      if(entries.length!==1||!SHA.test(entries[0].sha||''))throw new Error('Ambiguous or invalid immutable Git tree entry');
+      const entry=entries[0];
+      if(i<parts.length-1) {
+        if(entry.type!=='tree')throw new Error('Immutable Git path is not a directory');
+        treeSha=entry.sha;continue;
+      }
+      if(entry.type!=='blob'||!['100644','100755'].includes(entry.mode))throw new Error('Immutable Git path is not a regular file');
+      const key=`checked-blob:${repo}:${entry.sha}`;if(this.cache.has(key))return this.cache.get(key);
+      const raw=await this.tools.mcp__codex_apps__github_fetch_blob({repository_full_name:repo,blob_sha:entry.sha});
+      const file=checkedBlobFile(raw,entry.sha);this.cache.set(key,file);return file;
+    }
+    throw new Error('Empty immutable Git file path');
   }
   async ref(repo,branch,fresh=true) {return (await this.get(`${repo}/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`,{fresh})).object.sha;}
   async commit(repo,sha) {return this.get(`${repo}/git/commits/${sha}`);}
