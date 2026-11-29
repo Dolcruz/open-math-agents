@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:46:02.317Z",
+  "generated_at": "2026-11-29T15:52:28.297Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -820,6 +820,37 @@
       "pr": null,
       "parent_prs": [
         102589
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos694.erdos_694.variants.inf_unique.R1.H1",
+      "path": "queue/records/d24a974f2d8ac0ff46c86751422ea7132cf3fa7f305482f106662ee86a3031ea.json",
+      "state": "submitted",
+      "pr": 101642,
+      "parent_prs": [
+        3020
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H1",
+      "path": "queue/records/ac5e3aca243777f160f4f2e5e109f3b814e0aed14c86693fa379199cc8e200a6.json",
+      "state": "submitted",
+      "pr": 101946,
+      "parent_prs": [
+        9641
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.H2",
+      "path": "queue/records/1764f322eca1606024840742464de33ad80d54d95f62d418722b6a4b57e257ec.json",
+      "state": "waiting_dependency",
+      "pr": null,
+      "parent_prs": [
+        21608,
+        98934
       ],
       "other_prs": []
     }

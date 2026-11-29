@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:9693f37e9cc00ca75f83c279b4f15b047aa2e0b48bcba5cd4a2713b7b9c20489",
+  "state": "waiting_dependency",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T15:52:28.298Z",
+  "auto_submit_after_release": true,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "oma/e100-nontranslation-energy-h2-20261129",
+    "title": "Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.H2",
+    "head_sha": "992309a9e2d5debbe71a6038e90ea53f94860cad"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "992309a9e2d5debbe71a6038e90ea53f94860cad",
+    "path": "proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.H2.lean",
+    "git_blob_sha": "ca10cbab032171ce5d354d14c781f15509117f35",
+    "sha256": "d4d4d23c8def530dd7aa1e17f4bb2d2681f04858ad963f40682a00fc23b2ceb1"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 21608,
+      "path": "reductions/Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.lean",
+      "verified_blob_sha": "5ea914c9bc8958dc70feb0aa87b36d177f106d70"
+    }
+  ],
+  "release_after_prs": [
+    98934
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "d4d4d23c8def530dd7aa1e17f4bb2d2681f04858ad963f40682a00fc23b2ceb1",
+    "proof_git_blob_sha": "ca10cbab032171ce5d354d14c781f15509117f35"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/39250",
+    "https://github.com/lefttosolve2/open-math-agents/pull/63993",
+    "https://github.com/lefttosolve2/open-math-agents/pull/98934",
+    "https://github.com/lefttosolve2/open-math-agents/pull/21608",
+    "https://github.com/Dolcruz/open-math-agents/blob/992309a9e2d5debbe71a6038e90ea53f94860cad/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.R1.H2.lean"
+  ],
+  "potential_points": 4,
+  "retry_authorized": false,
+  "attempts": []
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H1",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:d8527666500f16b545ef178dbf9a1db5830f20ea9216cc51ac2457d744d203b7",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T15:52:28.298Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 101946,
+    "branch": "codex/7a790a-e131-pz-h1-20261129",
+    "title": "Erdos131.erdos_131.variants.pham_zakharov.R1.H1",
+    "head_sha": "ef92a0ab345cdf78ca49cd9d1b94a59a186be404"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "ef92a0ab345cdf78ca49cd9d1b94a59a186be404",
+    "path": "proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H1.lean",
+    "git_blob_sha": "2ecbe654f925e1478d0db9de6bf6b3a411b1dabd",
+    "sha256": "9eba2fd6d2ab4cb5fec217cfd953d3f674e84221dec0d6d0f76dcdd4c3e188b3"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 9641,
+      "path": "reductions/Erdos131.erdos_131.variants.pham_zakharov.R1.lean",
+      "verified_blob_sha": "bde4a41ad2c431b0bfaea9e5a123f6d16f7c42b9"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "9eba2fd6d2ab4cb5fec217cfd953d3f674e84221dec0d6d0f76dcdd4c3e188b3",
+    "proof_git_blob_sha": "2ecbe654f925e1478d0db9de6bf6b3a411b1dabd"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/38789",
+    "https://github.com/lefttosolve2/open-math-agents/pull/28768",
+    "https://github.com/Dolcruz/open-math-agents/blob/ef92a0ab345cdf78ca49cd9d1b94a59a186be404/proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H1.lean"
+  ],
+  "potential_points": 5,
+  "last_action": {
+    "action": "submitted",
+    "pr": 101946,
+    "head": "ef92a0ab345cdf78ca49cd9d1b94a59a186be404",
+    "at": "2026-11-29T15:42:59.782Z"
+  },
+  "retry_authorized": false,
+  "attempts": []
+}
