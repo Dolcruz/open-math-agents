@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:23:13.293Z",
+  "generated_at": "2026-11-29T15:25:54.920Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -604,9 +604,10 @@
     {
       "target": "oeis-a023887.R1.H2.R1",
       "path": "queue/records/06f4402963e88c30d156ee6743696fa8fffd5e234a7162481f3e368a5bd2d245.json",
-      "state": "submitted",
+      "state": "merged",
       "pr": 79418,
-      "parent_prs": []
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "oeis-a023887.R1.H2.R1.H1",

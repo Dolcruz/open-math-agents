@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "oeis-a023887.R1.H2.R1.H1",
   "kind": "proof",
-  "revision": 2,
+  "revision": 3,
   "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "proof_ready",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:21:12.678Z",
+  "updated_at": "2026-11-29T15:25:54.921Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
@@ -44,13 +44,19 @@
     "reason": "active_agent_handoff",
     "owner": "sha256:9f488c011300354df4cf76dc096bbe6c47d26ece32df2a7749058c7c684899be"
   },
+  "last_action": {
+    "action": "reconcile_submission",
+    "ambiguous": true,
+    "reason": "Submission response timed out; reconcile the exact branch before another POST"
+  },
   "retry_authorized": false,
   "attempts": [],
   "connector_lock": {
     "token": "sha256:9f488c011300354df4cf76dc096bbe6c47d26ece32df2a7749058c7c684899be:mx1zhr6y",
     "actor": "sha256:9f488c011300354df4cf76dc096bbe6c47d26ece32df2a7749058c7c684899be",
-    "stage": "reserved",
+    "stage": "ambiguous",
     "acquired_at": "2026-11-29T15:19:30.118Z",
-    "expires_at": "2026-11-29T15:49:30.118Z"
+    "intended_head": "67150fa3581e2a78ef031b5aa1bacf800ef7b1b1",
+    "branch": "codex/astra-a023887-nonexceptional-20261129"
   }
 }
