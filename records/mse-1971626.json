@@ -1,0 +1,26 @@
+{
+ "id": "mse-1971626",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T18:31:43Z",
+ "history": [
+  [
+   "2026-11-29T18:31:43Z",
+   "held, waiting for parent PR #90347"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 90347,
+  "path": "statements/mse-1971626.lean",
+  "blob": "205e279d93368d0e260e913bdb135bb2f9b00357"
+ },
+ "proof": {
+  "path": "proofs/mse-1971626.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\mse-1971626.lean",
+  "sha256": "e63bae4a4a2e006921dd92556a38f76c3f93ea7cbf6af0eb2fea730e5786c6c2",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED 29Nov19:31 against Genbox statement blob",
+ "updated": "2026-11-29T18:31:43Z"
+}
