@@ -2,14 +2,14 @@
   "schema_version": 1,
   "target": "Constant7a.c7a_lt_14_797075.R2.H1",
   "kind": "proof",
-  "revision": 4,
+  "revision": 5,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-  "state": "proof_ready",
-  "auto_submit": true,
-  "updated_at": "2026-11-29T19:21:20.626Z",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:24:25.556Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 113582,
     "branch": "codex/bb7-constant7a-r2-h1-20261129",
     "title": "Constant7a.c7a_lt_14_797075.R2.H1",
     "head_sha": "412534f0f355d1f27b861a3b751bf8f43448522b"
@@ -42,10 +42,6 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/15860",
     "https://github.com/Dolcruz/open-math-agents/blob/412534f0f355d1f27b861a3b751bf8f43448522b/proofs/Constant7a.c7a_lt_14_797075.R2.H1.lean"
   ],
-  "manual_publication_hold": {
-    "reason": "active_agent_handoff",
-    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
-  },
   "last_check": {
     "checked_at": "2026-11-29T16:59:16.273Z",
     "main_sha": "d0361c2f352bea7316c254605adad2d613a22c35",
@@ -65,48 +61,18 @@
     "rivals": []
   },
   "last_action": {
-    "at": "2026-11-29T17:15:07.416Z",
-    "action": "publication_held",
-    "reason": "Browser POST timeout reconciled as no PR by repeated complete exact-branch all-state reads and exact-target search. No second POST. Fresh eligibility then failed with HTTP429/transport closure. Automatic approval review rejected enabling auto_submit while these checks were unavailable; auto_submit is false."
+    "action": "submitted",
+    "pr": 113582,
+    "head": "412534f0f355d1f27b861a3b751bf8f43448522b",
+    "branch": "codex/bb7-constant7a-r2-h1-20261129",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/113582",
+    "at": "2026-11-29T19:24:25.555Z",
+    "verified_exact_one_file": true
   },
   "last_decision": {
-    "action": "browser_publication",
-    "reason": "Fresh complete exact-target, dependency, recursive closure, source and own-branch checks passed.",
-    "evidence": {
-      "checked_at": "2026-11-29T19:20:48.121Z",
-      "main_sha": "4b8f4acb6016d2174c0d4d87b1a818a1b8ca989b",
-      "proof_on_main": false,
-      "parents_ready": true,
-      "dependencies": [
-        {
-          "pr": 15860,
-          "path": "reductions/Constant7a.c7a_lt_14_797075.R2.lean",
-          "blob": "d0fd46a77aaaa0f3f3e2e0bf9f8724f1f8063bbd",
-          "merged": true,
-          "merge_commit": "b55ff1d711c009f9ddcf82272f0b0ab81cf776ea"
-        }
-      ],
-      "closure": {
-        "state": "open",
-        "checked_reductions": [],
-        "tree": "e470dc503b6d150b90a83cbd94624dd5eea67ffd"
-      },
-      "source_ready": true,
-      "search_complete": true,
-      "rivals": [],
-      "release_ready": true,
-      "own_branch_prs": 0,
-      "branch": "412534f0f355d1f27b861a3b751bf8f43448522b"
-    }
+    "action": "pending",
+    "reason": "Submitted exact immutable proof; official canonical Lean and axiom CI has not yet reported a verdict."
   },
   "retry_authorized": false,
-  "attempts": [],
-  "connector_lock": {
-    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:c7:2026-11-29T19:21:17.061Z",
-    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-    "stage": "publishing",
-    "acquired_at": "2026-11-29T19:21:20.626Z",
-    "expires_at": null,
-    "intended_head": "412534f0f355d1f27b861a3b751bf8f43448522b"
-  }
+  "attempts": []
 }
