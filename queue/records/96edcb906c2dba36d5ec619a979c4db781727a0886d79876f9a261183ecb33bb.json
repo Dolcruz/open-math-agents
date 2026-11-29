@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
   "kind": "proof",
-  "revision": 3,
+  "revision": 4,
   "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "kernel_accepted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:23:13.294Z",
+  "updated_at": "2026-11-29T15:29:46.301Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 98934,
@@ -41,8 +41,10 @@
     "https://github.com/Dolcruz/open-math-agents/blob/c3c1e44e66f74eec3c7765ddcdc8841459fff457/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean"
   ],
   "last_check": {
-    "checked_at": "2026-11-29T15:23:13.292Z",
+    "checked_at": "2026-11-29T15:29:39.742Z",
+    "main_sha": "e09ebad29b7381a06a1e94a13a4279bb430e2da0",
     "verdict": "accepted",
+    "rivals": [],
     "existing": {
       "number": 98934,
       "state": "open",
