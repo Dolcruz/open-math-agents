@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:36:45.475Z",
+  "generated_at": "2026-11-29T15:37:00.910Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -348,7 +348,8 @@
       "path": "queue/records/ff2a2b60d51be65403ec59bb4836d915fcb23847eb2582d678d1ec881bc4b922.json",
       "state": "submitted",
       "pr": 71734,
-      "parent_prs": []
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "Erdos402.erdos_402.variants.szegedy_zaharescu_weak.R1.H1.R2.H1.R1.H2",
