@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:28:46.841Z",
+  "generated_at": "2026-11-29T15:29:03.662Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -557,9 +557,10 @@
     {
       "target": "ZagierMZV.zagier_conjecture.R1.H3.R1.H1",
       "path": "queue/records/8a1e1a31c9e591a98bff1c3933c8d624324a8b2d41aaa01dd1178d68b3395075.json",
-      "state": "proof_ready",
-      "pr": null,
-      "parent_prs": []
+      "state": "submitted",
+      "pr": 97899,
+      "parent_prs": [],
+      "other_prs": []
     },
     {
       "target": "arxiv-2606.27961.R1.H2",
