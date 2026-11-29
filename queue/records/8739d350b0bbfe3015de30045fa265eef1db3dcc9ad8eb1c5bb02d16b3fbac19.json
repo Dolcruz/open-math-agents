@@ -2,23 +2,38 @@
   "schema_version": 1,
   "target": "mse-2637546.R1.H3",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:43:38.767Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 83937,
     "branch": null,
     "title": "mse-2637546.R1.H3",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/83937"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:43:35.672Z",
+    "main_sha": "71ea3e2bd392498e7214bf9a743f976eeb11f13c",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 83937,
+      "state": "open",
+      "merged": false,
+      "head": "8152e682cf613c65fe27ac4633c1b3c58e1b1249",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83937"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
