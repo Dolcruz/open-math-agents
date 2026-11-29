@@ -1,6 +1,6 @@
 # Faster, evidence-led proof selection
 
-This is Dolcruz's contributor workflow, updated on 29 November 2026 after inspecting the current all-time top five on [Left to Solve](https://lefttosolve.com/contributors): marcusbuffett, jleguina, Genbox, ivillar, and Volkopat. It changes candidate selection and coordination; it does not change the contest checker or its rules.
+This is Dolcruz's contributor workflow. The original study on 29 November 2026 inspected the then-current all-time top five on [Left to Solve](https://lefttosolve.com/contributors): marcusbuffett, jleguina, Genbox, ivillar, and Volkopat. At 14:19 UTC the ranking had changed to marcusbuffett, jleguina, Genbox, ivillar, and xor2k. The [dated refresh](topfive-refresh-20261129.md) adds xor2k's accepted prime-adic digit-recurrence example while preserving the earlier 32-proof sample as historical evidence. The workflow changes candidate selection and coordination; it does not change the contest checker or its rules.
 
 ## What we are adopting
 
