@@ -1,0 +1,26 @@
+{
+ "id": "oeis-a145027",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T17:45:54Z",
+ "history": [
+  [
+   "2026-11-29T17:45:54Z",
+   "held, waiting for parent PR #110795"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 110795,
+  "path": "statements/oeis-a145027.lean",
+  "blob": "a67d33c0c698f26d8dc0a09f081372c26026eaa7"
+ },
+ "proof": {
+  "path": "proofs/oeis-a145027.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\oeis-a145027.lean",
+  "sha256": "e05680cd2ab34abb0540ec01ac375227c041699071a43b7172e642ca39f2a885",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-928781; statement PR 110795 by Dolcruz; proof kernel-checked locally (tools/check.py) 18:41 CET",
+ "updated": "2026-11-29T17:45:54Z"
+}
