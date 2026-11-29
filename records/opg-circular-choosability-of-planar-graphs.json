@@ -1,0 +1,26 @@
+{
+ "id": "opg-circular-choosability-of-planar-graphs",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T18:47:16Z",
+ "history": [
+  [
+   "2026-11-29T18:47:16Z",
+   "held, waiting for parent PR #91027\r"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 91027,
+  "path": "statements/opg-circular-choosability-of-planar-graphs.lean",
+  "blob": "d045e857a065e178851e8d1cdc58f34657d0b8bb"
+ },
+ "proof": {
+  "path": "proofs/opg-circular-choosability-of-planar-graphs.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\opg-circular-choosability-of-planar-graphs.lean",
+  "sha256": "5b3a1953f62d9ce0ce15bd746f4df80dd2c659ac3dca29632e496cb66bd226d1",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED 29Nov19:46",
+ "updated": "2026-11-29T18:47:16Z"
+}
