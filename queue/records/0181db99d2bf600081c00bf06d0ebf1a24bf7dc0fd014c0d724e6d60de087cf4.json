@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:7712d9c0dad58214efe8974543f01d5e10640741fbd1cd6c372a54a550d9f78d",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:33:54.553Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 113611,
+    "branch": "codex/4170fc-ramsey39-exterior-h2-20261129",
+    "title": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2",
+    "head_sha": "34ba24bc4381edf9169b956c1db50568307e2570"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "34ba24bc4381edf9169b956c1db50568307e2570",
+    "path": "proofs/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2.lean",
+    "git_blob_sha": "5a00c98ffb510253241b3327acd9dea95b59f031",
+    "sha256": "da5a2940bfe09c484bfd68618f10e68de5dee1b6c1ce1adf58d04f04edcee39f"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 18326,
+      "path": "reductions/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.lean",
+      "verified_blob_sha": "599496e823e62e76206d24b9cd83ce7046cbc2ac",
+      "verified_sha256": "8ead6b6b8958e316c6933516b0f76590a08759701e8920724235b57de7aab184"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "da5a2940bfe09c484bfd68618f10e68de5dee1b6c1ce1adf58d04f04edcee39f",
+    "proof_git_blob_sha": "5a00c98ffb510253241b3327acd9dea95b59f031"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/18326",
+    "https://github.com/lefttosolve2/open-math-agents/pull/20982",
+    "https://lefttosolve.com/p/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2",
+    "https://github.com/Dolcruz/open-math-agents/blob/34ba24bc4381edf9169b956c1db50568307e2570/proofs/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2.lean",
+    "https://github.com/lefttosolve2/open-math-agents/pull/113611",
+    "https://github.com/Dolcruz/open-math-agents/blob/11f1d2d71c036261b79453aae34fa3e2da6d2f6e/queue/inbox/4170fc-seven-proofs-20261129.json"
+  ],
+  "potential_points": 2,
+  "last_decision": {
+    "action": "pending",
+    "state": "submitted",
+    "reason": "Own PR is open at the verified immutable proof head; canonical CI, merge and credit remain unconfirmed."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "Verified authenticated GitHub submission and immutable proof readback",
+    "recorded_at": "2026-11-29T19:24:07.606Z",
+    "pr": 113611,
+    "author": "Dolcruz",
+    "head": "34ba24bc4381edf9169b956c1db50568307e2570",
+    "exact_changed_file": "proofs/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2.lean",
+    "canonical_verdict": "unknown",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/113611"
+  }
+}

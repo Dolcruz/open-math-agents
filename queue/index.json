@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:32:11.840Z",
+  "generated_at": "2026-11-29T19:33:54.552Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -1140,6 +1140,76 @@
       "pr": null,
       "parent_prs": [
         24864
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos14.erdos_14.parts.i.R1.H2",
+      "path": "queue/records/864d9f00258b4a5a3531e8ea3daf7f59ae10a7d1e63530d135600c45070dd87f.json",
+      "state": "submitted",
+      "pr": 113026,
+      "parent_prs": [
+        88326
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos1199.erdos_1199.R1.H2",
+      "path": "queue/records/7796096972270c63d5e2bc3a9a8fe05d3bc0f7d2880c92b92c8d46b65c8523a8.json",
+      "state": "waiting_competitor",
+      "pr": null,
+      "parent_prs": [
+        83889
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H2",
+      "path": "queue/records/0181db99d2bf600081c00bf06d0ebf1a24bf7dc0fd014c0d724e6d60de087cf4.json",
+      "state": "submitted",
+      "pr": 113611,
+      "parent_prs": [
+        18326
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H4",
+      "path": "queue/records/f22ce00147d338933b804e1d1cbccdd2c8c73c953a4fa6c251a0e43875244011.json",
+      "state": "submitted",
+      "pr": 113815,
+      "parent_prs": [
+        18326
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos1101.erdos_1101.parts.ii.R1.H2",
+      "path": "queue/records/7ef5ecb29b8b2317d449fc03a156dc8f96090aa8baffc7aeda6998f179580bb1.json",
+      "state": "waiting_competitor",
+      "pr": null,
+      "parent_prs": [
+        79320
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos18.erdos_18b.R1.H2",
+      "path": "queue/records/ee6c0b0fefbc1161bf9ce6eb7fbb71f127799c0dcca09008de1f6a7a039e12cb.json",
+      "state": "waiting_competitor",
+      "pr": null,
+      "parent_prs": [
+        77432
+      ],
+      "other_prs": []
+    },
+    {
+      "target": "Erdos18.erdos_18c.R1.H2",
+      "path": "queue/records/8ff4a44c56a68cde433cfc2c324b342de9864c6bf751e1c2ba4d6fb7194bdd95.json",
+      "state": "waiting_competitor",
+      "pr": null,
+      "parent_prs": [
+        77448
       ],
       "other_prs": []
     }

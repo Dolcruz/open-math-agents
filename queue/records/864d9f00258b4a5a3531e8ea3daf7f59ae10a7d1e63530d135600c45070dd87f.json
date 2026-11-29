@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "target": "Erdos14.erdos_14.parts.i.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:d001c82e31b26710cb5541709a07e32e08bc75d4cfb8ecb460c386ebd0fa81c6",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:33:54.553Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 113026,
+    "branch": "codex/4170fc-e14-i-h2-20261129",
+    "title": "Erdos14.erdos_14.parts.i.R1.H2",
+    "head_sha": "903ea3ba0a775a6ad9f88d36aa2734de41590ba6"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "903ea3ba0a775a6ad9f88d36aa2734de41590ba6",
+    "path": "proofs/Erdos14.erdos_14.parts.i.R1.H2.lean",
+    "git_blob_sha": "773fb39612aed782db0a2563fa780083156eb536",
+    "sha256": "8cea78c44407a238ca80313cbf7eaf5cf3b0415d458407c0ba2326bc1554cf9d"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 88326,
+      "path": "reductions/Erdos14.erdos_14.parts.i.R1.lean",
+      "verified_blob_sha": "296aa63f2ebe00c0d835a2e92ed9ffcd57335abb",
+      "verified_sha256": "319410d27f5c0a8ef06d8597fb33639a065bf4fb47197bdc24b9c89b0b18f788"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "8cea78c44407a238ca80313cbf7eaf5cf3b0415d458407c0ba2326bc1554cf9d",
+    "proof_git_blob_sha": "773fb39612aed782db0a2563fa780083156eb536"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/88326",
+    "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/374",
+    "https://lefttosolve.com/p/Erdos14.erdos_14.parts.i.R1.H2",
+    "https://github.com/lefttosolve2/open-math-agents/pull/113026",
+    "https://github.com/Dolcruz/open-math-agents/blob/903ea3ba0a775a6ad9f88d36aa2734de41590ba6/proofs/Erdos14.erdos_14.parts.i.R1.H2.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/11f1d2d71c036261b79453aae34fa3e2da6d2f6e/queue/inbox/4170fc-seven-proofs-20261129.json"
+  ],
+  "potential_points": 36,
+  "last_decision": {
+    "action": "pending",
+    "state": "submitted",
+    "reason": "Own PR is open at the verified immutable proof head; canonical CI, merge and credit remain unconfirmed."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "Verified authenticated GitHub submission and immutable proof readback",
+    "recorded_at": "2026-11-29T19:13:29.464Z",
+    "pr": 113026,
+    "author": "Dolcruz",
+    "head": "903ea3ba0a775a6ad9f88d36aa2734de41590ba6",
+    "exact_changed_file": "proofs/Erdos14.erdos_14.parts.i.R1.H2.lean",
+    "canonical_verdict": "unknown",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/113026"
+  }
+}

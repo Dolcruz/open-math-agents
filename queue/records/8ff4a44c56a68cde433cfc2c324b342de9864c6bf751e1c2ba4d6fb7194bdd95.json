@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "target": "Erdos18.erdos_18c.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:7712d9c0dad58214efe8974543f01d5e10640741fbd1cd6c372a54a550d9f78d",
+  "state": "waiting_competitor",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T19:33:54.554Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/4170fc-e18c-h2-20261129",
+    "title": "Erdos18.erdos_18c.R1.H2",
+    "head_sha": "ccc6a5525cc30883d63d311c165499971abf4526"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "ccc6a5525cc30883d63d311c165499971abf4526",
+    "path": "proofs/Erdos18.erdos_18c.R1.H2.lean",
+    "git_blob_sha": "4aab3dfe0beb8fc679dd35eb194a98e53287a7f1",
+    "sha256": "855a10dc7f3a8184f7189b75c62439e6977503a22d1343a4ac5dcf22c4ed165a"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 77448,
+      "path": "reductions/Erdos18.erdos_18c.R1.lean",
+      "verified_blob_sha": "68fce318d10d5337fc0c9f48d7451e9a9b13eedf",
+      "verified_sha256": "f02f4029948db216b3749ba0f6bc6cbf128a3223087f156776c774dec0cba045"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "855a10dc7f3a8184f7189b75c62439e6977503a22d1343a4ac5dcf22c4ed165a",
+    "proof_git_blob_sha": "4aab3dfe0beb8fc679dd35eb194a98e53287a7f1"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/77448",
+    "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1331",
+    "https://lefttosolve.com/p/Erdos18.erdos_18c.R1.H2",
+    "https://github.com/Dolcruz/open-math-agents/blob/ccc6a5525cc30883d63d311c165499971abf4526/proofs/Erdos18.erdos_18c.R1.H2.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/11f1d2d71c036261b79453aae34fa3e2da6d2f6e/queue/inbox/4170fc-seven-proofs-20261129.json"
+  ],
+  "potential_points": 32,
+  "last_check": {
+    "checked_at": "2026-11-29T19:20:13.907815+00:00",
+    "scope": "Delegated root observations; zero check-runs is unknown, not a definitive rejection",
+    "rivals": [
+      {
+        "number": 100319,
+        "state": "open",
+        "merged": false,
+        "head": "cc6b47639f5ad6cafa8c079941b28ff497cc4642",
+        "exact_changed_file": "proofs/Erdos18.erdos_18c.R1.H2.lean",
+        "changed_files": 1,
+        "check_runs_count": 0,
+        "canonical_verdict": "unknown",
+        "definitive_rejection": false,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/100319",
+        "author": "dito94"
+      }
+    ],
+    "dependencies": [
+      {
+        "pr": 77448,
+        "path": "reductions/Erdos18.erdos_18c.R1.lean",
+        "merged": true,
+        "blob": "68fce318d10d5337fc0c9f48d7451e9a9b13eedf",
+        "sha256": "f02f4029948db216b3749ba0f6bc6cbf128a3223087f156776c774dec0cba045"
+      }
+    ]
+  },
+  "last_decision": {
+    "action": "hold",
+    "state": "waiting_competitor",
+    "reason": "Exact competing proof is open with no definitive rejection at its current head. Authorized for automatic reevaluation and submission only when every fresh eligibility and reservation gate passes."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "Root fresh exact-target PR and changed-file verification; delegated status update, no additional network request",
+    "recorded_at": "2026-11-29T19:20:13.907815+00:00",
+    "rivals": [
+      {
+        "number": 100319,
+        "state": "open",
+        "merged": false,
+        "head": "cc6b47639f5ad6cafa8c079941b28ff497cc4642",
+        "exact_changed_file": "proofs/Erdos18.erdos_18c.R1.H2.lean",
+        "changed_files": 1,
+        "check_runs_count": 0,
+        "canonical_verdict": "unknown",
+        "definitive_rejection": false,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/100319",
+        "author": "dito94"
+      }
+    ],
+    "own_artifact_upload": {
+      "commit_or_branch_created": false
+    }
+  },
+  "known_competing_prs": [
+    100319
+  ]
+}

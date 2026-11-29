@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "target": "Erdos1199.erdos_1199.R1.H2",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:d001c82e31b26710cb5541709a07e32e08bc75d4cfb8ecb460c386ebd0fa81c6",
+  "state": "waiting_competitor",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T19:33:54.553Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/4170fc-e1199-h2-20261129",
+    "title": "Erdos1199.erdos_1199.R1.H2",
+    "head_sha": "3e619b1931c72c3fc64f718540b778e5891aace8"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "3e619b1931c72c3fc64f718540b778e5891aace8",
+    "path": "proofs/Erdos1199.erdos_1199.R1.H2.lean",
+    "git_blob_sha": "cb4a5677a914735be6489fc67b692af6c811da96",
+    "sha256": "0ee065fcefbdca800470237b562250847e3bc05963fee2fe9e1df8740fca7c7f"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 83889,
+      "path": "reductions/Erdos1199.erdos_1199.R1.lean",
+      "verified_blob_sha": "1703ebcb6a7ff97e27794b0c5a914ed41ea7e5fa",
+      "verified_sha256": "7a8ba2f44b4089aff1db55f61afefc9446d1a60f1da28b58a3007b2c22024639"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "0ee065fcefbdca800470237b562250847e3bc05963fee2fe9e1df8740fca7c7f",
+    "proof_git_blob_sha": "cb4a5677a914735be6489fc67b692af6c811da96"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/83889",
+    "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3228",
+    "https://lefttosolve.com/p/Erdos1199.erdos_1199.R1.H2",
+    "https://github.com/Dolcruz/open-math-agents/blob/3e619b1931c72c3fc64f718540b778e5891aace8/proofs/Erdos1199.erdos_1199.R1.H2.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/11f1d2d71c036261b79453aae34fa3e2da6d2f6e/queue/inbox/4170fc-seven-proofs-20261129.json"
+  ],
+  "potential_points": 22,
+  "last_check": {
+    "checked_at": "2026-11-29T19:20:13.907815+00:00",
+    "scope": "Delegated root observations; zero check-runs is unknown, not a definitive rejection",
+    "rivals": [
+      {
+        "number": 111510,
+        "state": "open",
+        "merged": false,
+        "head": "a02cf1e60593a7e92ea79e931baa2e09be5a7a25",
+        "exact_changed_file": "proofs/Erdos1199.erdos_1199.R1.H2.lean",
+        "changed_files": 1,
+        "check_runs_count": 0,
+        "canonical_verdict": "unknown",
+        "definitive_rejection": false,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/111510"
+      }
+    ]
+  },
+  "last_decision": {
+    "action": "hold",
+    "state": "waiting_competitor",
+    "reason": "Exact competing proof is open with no definitive rejection at its current head. Authorized for automatic reevaluation and submission only when every fresh eligibility and reservation gate passes."
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "Root fresh exact-target PR and changed-file verification; delegated status update, no additional network request",
+    "recorded_at": "2026-11-29T19:20:13.907815+00:00",
+    "rivals": [
+      {
+        "number": 111510,
+        "state": "open",
+        "merged": false,
+        "head": "a02cf1e60593a7e92ea79e931baa2e09be5a7a25",
+        "exact_changed_file": "proofs/Erdos1199.erdos_1199.R1.H2.lean",
+        "changed_files": 1,
+        "check_runs_count": 0,
+        "canonical_verdict": "unknown",
+        "definitive_rejection": false,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/111510"
+      }
+    ],
+    "own_artifact_upload": {
+      "git_blob_exists_unreferenced": true,
+      "git_blob_sha": "cb4a5677a914735be6489fc67b692af6c811da96",
+      "commit_or_branch_created": false
+    }
+  },
+  "known_competing_prs": [
+    111510
+  ]
+}
