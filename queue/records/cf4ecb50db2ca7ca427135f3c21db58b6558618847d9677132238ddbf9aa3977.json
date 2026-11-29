@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "target": "arxiv-2606.27961.R1.H2",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-176184c4bd40",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 95325,
+    "branch": null,
+    "title": "arxiv-2606.27961.R1.H2",
+    "body": null,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/95325"
+  },
+  "history": [],
+  "provenance": [],
+  "last_observation": {
+    "source": "public GitHub search",
+    "state": "open",
+    "updated_at": "2026-11-29T13:54:16Z",
+    "current_head_ci": "not inferred"
+  }
+}

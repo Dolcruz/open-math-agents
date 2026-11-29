@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "proof_ready",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [
+    {
+      "parent_pr": 9836,
+      "path": "reductions/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.lean",
+      "verified_blob_sha": "3c59c02e019610537748d1f0d6425c3f7e2064dd",
+      "verified_sha256": "8a36a8661748922805e4e92548f53e6420eba1e2bb7209612a075270213f738d"
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "39188a1824354f1f2a9316eb25d8d6fefae3fb87",
+    "path": "proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean",
+    "git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34",
+    "sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde"
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/astra-kaplansky-h2-20261129",
+    "title": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/39188a1824354f1f2a9316eb25d8d6fefae3fb87/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "39188a1824354f1f2a9316eb25d8d6fefae3fb87"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/39188a1824354f1f2a9316eb25d8d6fefae3fb87/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean"
+    }
+  ],
+  "validation": {
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false
+  }
+}

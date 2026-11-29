@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "target": "Green14.W_3_17.R2.H2.R1.H2",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-02fd40488920",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 95059,
+    "branch": null,
+    "title": "Prove Green14.W_3_17.R2.H2.R1.H2",
+    "body": null,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/95059"
+  },
+  "history": [],
+  "provenance": [],
+  "last_observation": {
+    "source": "public GitHub search",
+    "state": "open",
+    "updated_at": "2026-11-29T13:50:23Z",
+    "current_head_ci": "not inferred"
+  }
+}

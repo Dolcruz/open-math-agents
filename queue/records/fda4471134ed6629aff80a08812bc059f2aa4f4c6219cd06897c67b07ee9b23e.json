@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "Erdos1066.erdos_1066.variants.swanepoel.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-201a2ffade18",
+  "state": "claimed",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "Erdos1066.erdos_1066.variants.swanepoel.R1.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": []
+}

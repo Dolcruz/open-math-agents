@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target": "Erdos402.erdos_402.variants.szegedy_zaharescu_weak.R1.H1.R2.H1.R1.H2",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-3432810ac31d",
+  "state": "waiting_dependency",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "Erdos402.erdos_402.variants.szegedy_zaharescu_weak.R1.H1.R2.H1.R1.H2",
+    "body": null
+  },
+  "history": [],
+  "provenance": [],
+  "checkpoint_needs_completion": true
+}

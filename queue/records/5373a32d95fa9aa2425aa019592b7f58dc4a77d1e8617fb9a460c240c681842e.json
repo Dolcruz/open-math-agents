@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": "Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "merged",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [
+    {
+      "parent_pr": 71704,
+      "path": "reductions/Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.lean",
+      "verified_blob_sha": null,
+      "verified_sha256": null
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "c8a4f722ed7cc03ea60d3f8dfa3e93550b093172",
+    "path": "proofs/Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1.lean",
+    "git_blob_sha": "6415d75449de7770093b3ab303e49c558f5ed8ba",
+    "sha256": null
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 71711,
+    "branch": "oma/Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1",
+    "title": "Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1",
+    "body": null,
+    "head_sha": "c8a4f722ed7cc03ea60d3f8dfa3e93550b093172"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/c8a4f722ed7cc03ea60d3f8dfa3e93550b093172/proofs/Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1.lean"
+    }
+  ],
+  "last_observation": {
+    "official_merged": true,
+    "merged_at": "2026-11-29T14:07:57Z",
+    "merge_commit": "4b10fa03b9cce37927de488e193c40209e94faaf",
+    "proof_exists_on_main_sha": "8e9815fc25fd06dc6361bb29330d6df9a640f6fe",
+    "points_ledger": "not checked"
+  }
+}

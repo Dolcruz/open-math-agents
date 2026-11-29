@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a023887.R1.H2.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "waiting_dependency",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": true,
+  "dependencies": [
+    {
+      "parent_pr": 79418,
+      "path": "reductions/oeis-a023887.R1.H2.R1.lean",
+      "verified_blob_sha": "2f2f423d59e0cbb9a045bec96230f8e30c1d2b5c",
+      "verified_sha256": "748f47e897b8c8ab0f563e5cacfe656d0730e6360bfaa116de95921f28e38701"
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "67150fa3581e2a78ef031b5aa1bacf800ef7b1b1",
+    "path": "proofs/oeis-a023887.R1.H2.R1.H1.lean",
+    "git_blob_sha": "5b1d10ad805840714c304ab9405d29569669592b",
+    "sha256": "3ccb17fdd0bc37b740360b0f30aba9ff35fbd5db6ffa100cdb2f4ec796b1ae4d"
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/astra-a023887-nonexceptional-20261129",
+    "title": "oeis-a023887.R1.H2.R1.H1",
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `oeis-a023887.R1.H2.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/67150fa3581e2a78ef031b5aa1bacf800ef7b1b1/proofs/oeis-a023887.R1.H2.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. Exact proof bodies were checked with narrow imports and a standard-axiom audit. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "67150fa3581e2a78ef031b5aa1bacf800ef7b1b1"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/67150fa3581e2a78ef031b5aa1bacf800ef7b1b1/proofs/oeis-a023887.R1.H2.R1.H1.lean"
+    }
+  ],
+  "validation": {
+    "mode": "standalone_kernel",
+    "proof_sha256": "3ccb17fdd0bc37b740360b0f30aba9ff35fbd5db6ffa100cdb2f4ec796b1ae4d",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true
+  }
+}

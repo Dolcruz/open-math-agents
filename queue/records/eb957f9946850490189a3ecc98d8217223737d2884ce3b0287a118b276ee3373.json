@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "target": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [
+    {
+      "parent_pr": 5997,
+      "path": "reductions/Erdos89.erdos_89.variants.n_dvd_log_n.R1.lean",
+      "verified_blob_sha": "a6bbcb0486244c643158e865000f15782db469ff",
+      "verified_sha256": "45b1e160456bfadf8b30e599f321e37693b93ad430e7efd7d6591f17875901a9"
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
+    "path": "proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean",
+    "git_blob_sha": "b37aae2877baf226f10ce6188671d8ec3534c041",
+    "sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c"
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 97401,
+    "branch": "codex/astra-erdos89-h1-20261129",
+    "title": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/d7f656d08a909eb2e946daa2edf4adf12b7ccb4d/proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "d7f656d08a909eb2e946daa2edf4adf12b7ccb4d",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/97401"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/d7f656d08a909eb2e946daa2edf4adf12b7ccb4d/proofs/Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.lean"
+    }
+  ],
+  "validation": {
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "a603f4bb4d5b4c63429e0bf70ca46fd63f9f05b3b6ebd7d72d9a4820209fcc5c",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false
+  }
+}

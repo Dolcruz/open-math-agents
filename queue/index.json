@@ -1,0 +1,670 @@
+{
+  "generated_at": "2026-11-29T14:30:06.087704+00:00",
+  "records": [
+    {
+      "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
+      "path": "queue/records/82b71464f1cc306c645ae4b07bb694ef6c55f5629cb13255071222e7fe4dc60f.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": [
+        22748
+      ]
+    },
+    {
+      "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
+      "path": "queue/records/96edcb906c2dba36d5ec619a979c4db781727a0886d79876f9a261183ecb33bb.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": [
+        5898
+      ]
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R1.H1",
+      "path": "queue/records/6990a649b63b5fc9002d1499be67ab52977fb2fac1800bc94f465df7422fad15.json",
+      "state": "submitted",
+      "pr": 49824,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1",
+      "path": "queue/records/a1917b18ea3ebab14ca89b9a967456498d43fa9f70aabfce1f1b7772cfc6f42b.json",
+      "state": "submitted",
+      "pr": 48520,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1.H1",
+      "path": "queue/records/e9ed1fdeef8174cb7f55c465c469f414641d34acfee0ea528773e4f0ee011d01.json",
+      "state": "submitted",
+      "pr": 49616,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R5.H1",
+      "path": "queue/records/f58611dd9ab2a9ea6f824fb6d7bde7d1ef28e69f32ce9e28b3d89856b810e927.json",
+      "state": "submitted",
+      "pr": 69936,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R2.H2.R2.H2.R4.H1",
+      "path": "queue/records/5373a32d95fa9aa2425aa019592b7f58dc4a77d1e8617fb9a460c240c681842e.json",
+      "state": "merged",
+      "pr": 71711,
+      "parent_prs": [
+        71704
+      ]
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H1.R3.H2.R2",
+      "path": "queue/records/c734dd972f83e7114f498677fbc66e358b12a87beffa499878aec1d013d17385.json",
+      "state": "submitted",
+      "pr": 48717,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R4.H1",
+      "path": "queue/records/8cfb03d59cae1f8faf6f197d8094894b4d8633af614ea1dfbf46cb9ba43c5db0.json",
+      "state": "submitted",
+      "pr": 69918,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H2.R2.H2.R3.H1.R4.H1",
+      "path": "queue/records/8556da2c8921287316d7e861d9ac3493105ab42b664fa5eb2add6bd9621d8a52.json",
+      "state": "submitted",
+      "pr": 72954,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R4.H1",
+      "path": "queue/records/dc0d0304c26f8badb3eedd0497a6acc178513d5a181b3c52fec7274343c37d12.json",
+      "state": "submitted",
+      "pr": 72963,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R2.H1.R1.H1.R1.H1.R1.H1",
+      "path": "queue/records/c93127b671132b95826d0aee360d7ad86567194f4c2aec8488d4b6cb129812de.json",
+      "state": "submitted",
+      "pr": 49818,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R2.H1.R2.H2.R1.H1",
+      "path": "queue/records/f4f9724d33f2e009245e08931c7d91fe0d9c99b0e3440f8968662d79604928d5.json",
+      "state": "submitted",
+      "pr": 49267,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R5.H1",
+      "path": "queue/records/7b68c83e08fdbc069f5fad4d34ba122bd4f58d9cca20fc8df805a5602f51b692.json",
+      "state": "submitted",
+      "pr": 71674,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R2.H1.R3.H2.R2.H2.R4.H1",
+      "path": "queue/records/0fcbd686110291140c43bc4da36e3d77d0fd80df0df13177d47cac9d4e85670b.json",
+      "state": "submitted",
+      "pr": 71695,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R3.H2.R2.H2.R2.H1",
+      "path": "queue/records/876a69cebe3452966d112c5e0185a9e6fda53c48d81f9a69e0c157571fbcb22b.json",
+      "state": "submitted",
+      "pr": 50188,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos101.erdos_101.R3.H2.R3.H2.R2.H2.R4.H1",
+      "path": "queue/records/9634eb8209bcd80a8c83aeb4f90286e3e1d5be34ea216d01e2a43f56cb7b0bc6.json",
+      "state": "submitted",
+      "pr": 72931,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+      "path": "queue/records/8d58100872a7263d388d3b33301d577680cb1ed032f24ac3a22b22356d3b1421.json",
+      "state": "submitted",
+      "pr": 45761,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R4.H1",
+      "path": "queue/records/528d1cae3233263d5f113ff38269ef9ae6274495ab8766e893cc16dedf5cd3b2.json",
+      "state": "submitted",
+      "pr": 73811,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H1.R4.H1",
+      "path": "queue/records/392a8a38132224b7f2c4638dd59cac8477a64b5c3a6f97c0da255c2e49e5ff61.json",
+      "state": "submitted",
+      "pr": 73826,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R4.H1",
+      "path": "queue/records/89c770cb4a6e84e5ecc54d4ec5e6d423ae7ad528d8302f2a86e3cf7bcc1f097d.json",
+      "state": "submitted",
+      "pr": 73857,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R4.H1",
+      "path": "queue/records/1c5d61df6042fb92d1f560c608054566f8f98e7281e93b51e38efb6cc5434aaf.json",
+      "state": "submitted",
+      "pr": 73884,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R4.H1",
+      "path": "queue/records/9b2fa74b61f5c7540073610275a81a268ccd73588939fa09880b052dda6acaaf.json",
+      "state": "submitted",
+      "pr": 73901,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H1",
+      "path": "queue/records/08712661b379f09ef6a092701896b38030c7a334e0eafbf11434adae87e62d8d.json",
+      "state": "submitted",
+      "pr": 71907,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1066.erdos_1066.variants.swanepoel.R1.H1",
+      "path": "queue/records/fda4471134ed6629aff80a08812bc059f2aa4f4c6219cd06897c67b07ee9b23e.json",
+      "state": "claimed",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos1072.erdos_1072.parts.i.R1.H1",
+      "path": "queue/records/8d1ca72c65a3d447a5db5535ca98fdde5abf6c7de0afd565b1e74b7acac6885c.json",
+      "state": "superseded",
+      "pr": 96133,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R2.H2.R4.H1",
+      "path": "queue/records/98f2f841ec7d38da9db5f3ab31f493d4dfd915dee57ff6b6fdd4b9fa82d0d28e.json",
+      "state": "submitted",
+      "pr": 72973,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R4.H1",
+      "path": "queue/records/72a4d98f9e4c427ca939be1446deacca911b7e9452b0345b09c7081a913ced0b.json",
+      "state": "submitted",
+      "pr": 73778,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R2.H1.R3.H2.R1.H2.R4.H1",
+      "path": "queue/records/fc69963a9bef16a4d13976f4b8f0c3cb8be918da67550c06340f63fcb5ddd937.json",
+      "state": "submitted",
+      "pr": 71891,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R13.H3.R3.H1",
+      "path": "queue/records/95771ecba3caf9ed32f94e92fdee56b8e28ad76894587f5c01a4205e01835fa4.json",
+      "state": "submitted",
+      "pr": 69898,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R3.H1",
+      "path": "queue/records/5a494b82a72f8749641559a064997ac91241448408af624898036b72486b6c14.json",
+      "state": "submitted",
+      "pr": 73795,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R3.H2.R2.H1",
+      "path": "queue/records/0794218599fe003731fc5268ab33501afb538fca11fdb0ef130751fd0f531433.json",
+      "state": "submitted",
+      "pr": 72982,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R4.H1",
+      "path": "queue/records/711240feed9878ce7a8e3dd6ef2cf45548dc59272a3cb142ca7fa8baee9cc49f.json",
+      "state": "submitted",
+      "pr": 69875,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R1.H2.R2.H1",
+      "path": "queue/records/0e02c7f42d58bb6ea6b8a73e79a7b0a6b69d256235c2795cac258f76f8e4ee9f.json",
+      "state": "submitted",
+      "pr": 73002,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R2.H2.R2.H1",
+      "path": "queue/records/a67a419f0e579269a46a3130a5071fc75e98a3f995f5e50807c0eccca44055de.json",
+      "state": "submitted",
+      "pr": 72995,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos142.erdos_142.variants.lower.R4.H1.R7.H2.R3.H1",
+      "path": "queue/records/7f7581a774fea85eac8dd90f69a922ee31532084d17f6396fe63361eeda0547c.json",
+      "state": "submitted",
+      "pr": 69974,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos272.erdos_272.variants.szabo.R1.H3",
+      "path": "queue/records/94a5954028e01558389ebe52108a17fba1e6e4a57a8b0556e3f3dc3b304c2d19.json",
+      "state": "submitted",
+      "pr": 95921,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R2.H2.R1.H2.R1.H2.R4.H1",
+      "path": "queue/records/87c514bd1941d6041bed1d950f33bbc29a9f1ca2c91de9a8fc799f3cc1b1b73f.json",
+      "state": "submitted",
+      "pr": 71876,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R4.H1",
+      "path": "queue/records/5ec819eef29567005c0e78ad545f6a4fe6278afdd0dec9ad7dd385ce3b1b6f49.json",
+      "state": "submitted",
+      "pr": 71754,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R2.H2.R2.H2.R4.H1",
+      "path": "queue/records/91c50176594f7dde31b5702f8b2c14d5b1994e4ba58703e0b275cb77dd803b1a.json",
+      "state": "submitted",
+      "pr": 69859,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R4.H1",
+      "path": "queue/records/957c06bbf5ec2903d15d553e3dc9871e706eea380830ea4eb67c020349730369.json",
+      "state": "submitted",
+      "pr": 71861,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R4.H1",
+      "path": "queue/records/2c7ddd34214a1c3c5e191d3d3781c9ee0b05d3875713942209db3b6b25817bf4.json",
+      "state": "submitted",
+      "pr": 71776,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R4.H1",
+      "path": "queue/records/ff2a2b60d51be65403ec59bb4836d915fcb23847eb2582d678d1ec881bc4b922.json",
+      "state": "submitted",
+      "pr": 71734,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos402.erdos_402.variants.szegedy_zaharescu_weak.R1.H1.R2.H1.R1.H2",
+      "path": "queue/records/dd8e73b218d2d28d7cbedd05e177f429cfd809b0f91d2b133820087ac396ce4e.json",
+      "state": "waiting_dependency",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
+      "path": "queue/records/8b43dd8a33af88510470d4f4be9b5b237eaabf52c12054c9e4d69aa8a2e9b0be.json",
+      "state": "claimed",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
+      "path": "queue/records/a453745bae123545e2996bc28a0cb785c61a2dc2a4ffefb828141cdb9096907f.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": [
+        12284
+      ]
+    },
+    {
+      "target": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
+      "path": "queue/records/eb957f9946850490189a3ecc98d8217223737d2884ce3b0287a118b276ee3373.json",
+      "state": "submitted",
+      "pr": 97401,
+      "parent_prs": [
+        5997
+      ]
+    },
+    {
+      "target": "Erdos95.erdos_95.variants.guth_katz.R1.H1.R1.H1",
+      "path": "queue/records/9b28da178738d028a0551da60b786aa44482cced0a231b8bcab981077be7aedc.json",
+      "state": "claimed",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "Green14.W_3_17.R2.H1",
+      "path": "queue/records/b28de67b991737233c7830dfa9d4fb79b8ce983c7e3af3d6b1fc04be25622303.json",
+      "state": "submitted",
+      "pr": 84044,
+      "parent_prs": []
+    },
+    {
+      "target": "Green14.W_3_17.R2.H2",
+      "path": "queue/records/0eaf465ff354217482505755ac2cef6589257a6d32067b9e4f78d4fda3a88a92.json",
+      "state": "submitted",
+      "pr": 94763,
+      "parent_prs": []
+    },
+    {
+      "target": "Green14.W_3_17.R2.H2.R1.H2",
+      "path": "queue/records/afdabfab67e65223372a05e467b21f3609639ed473935677efbb9ef5552210a8.json",
+      "state": "submitted",
+      "pr": 95059,
+      "parent_prs": []
+    },
+    {
+      "target": "Green14.W_3_17.R2.H2.R1.H3",
+      "path": "queue/records/72b1f381f4cbf935ed0d8ed8e935214e9de98bc380c535e3b669acd3b3ed6aad.json",
+      "state": "submitted",
+      "pr": 95098,
+      "parent_prs": []
+    },
+    {
+      "target": "Green14.W_3_17.R2.H2.R1.H4",
+      "path": "queue/records/9caec015de1a533f7efc34482d171b7f84d6e28e85d4d8f5d03f0157fdb5d2da.json",
+      "state": "submitted",
+      "pr": 95129,
+      "parent_prs": []
+    },
+    {
+      "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
+      "path": "queue/records/e71095b321f7830e07b9726a64198c6ba5935bd7fc331d8403db44a7a0715dff.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": [
+        9836
+      ]
+    },
+    {
+      "target": "LegendreConjecture.legendre_conjecture.ferreira_large_n.R2.H2",
+      "path": "queue/records/108224e6fbb98240e2c84edff3a185091ad12b869494d9405c3c2a9bdfa8affb.json",
+      "state": "submitted",
+      "pr": 79005,
+      "parent_prs": []
+    },
+    {
+      "target": "Mathoverflow75792.complexity_two_pow.R1.H2.R1.H1",
+      "path": "queue/records/6af9c6b79e323a3105522f3a2648b3a65ad7f2fe9ce974a6fd0aa20e8bffe852.json",
+      "state": "superseded",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "NLSCritical.NLS_apriori.R1",
+      "path": "queue/records/b5cb086711e29c41de95dfe54a673c395b0e729cb5884b504c325f09344cb49e.json",
+      "state": "submitted",
+      "pr": 28125,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA182126.conjecture3.R1.H1.R1.H1",
+      "path": "queue/records/86503907fc323cbe23058f26ce80fcc8a6e10a27088e90afd3ade0118adf2850.json",
+      "state": "submitted",
+      "pr": 82612,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA216265.conjecture.R1.H1",
+      "path": "queue/records/69ec386b6f854beba526524caaf9a4588cf7085d71af2ca26c73c544c5d219e4.json",
+      "state": "submitted",
+      "pr": 83184,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA219838.conjecture_2.R1.H1",
+      "path": "queue/records/84ea250c4f546edf84eab44bd0b7741b42b416c53b9a994642059eb61cf2d8ce.json",
+      "state": "superseded",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA229969.conjecture_1.R1.H1",
+      "path": "queue/records/7bd6e7a8ad70dd9bb45607c8882716e89d7ec6585c2b70d1f713147a080f4785.json",
+      "state": "superseded",
+      "pr": 78308,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA230241.conjecture.R1.H1",
+      "path": "queue/records/7b095894c6ca4e4769d2b563d74ae8c716cc83ae11852306edb44434a67ca8fe.json",
+      "state": "submitted",
+      "pr": 82923,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA234694.conjecture_3.R1.H1",
+      "path": "queue/records/4a11c69791f4b536543c1403416b061509eaea0456bdb86d35a28e0637be5a8e.json",
+      "state": "submitted",
+      "pr": 79654,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA234694.conjecture_4.R1.H1",
+      "path": "queue/records/3222bc68bfa61d6680ab1fa69daf271f89044d65cb00d3e17486ad9963e6ce80.json",
+      "state": "submitted",
+      "pr": 80088,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA234809.conjecture.R1.H1",
+      "path": "queue/records/5d8ea2c55f3527ac1e6e5f62a8d1975093a0d94271910c8bd43ca5b6ec8d18a7.json",
+      "state": "submitted",
+      "pr": 78397,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA236566.conjecture_2.R1.H1",
+      "path": "queue/records/237e42e2d408fa20c81b2481b779e07adde0c713d231edceea419357be9719aa.json",
+      "state": "submitted",
+      "pr": 79084,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA237578.conjecture_1.R1.H1",
+      "path": "queue/records/99378f06a14cee4d622361eece36ab516a9a954714940282abdc8641026b530c.json",
+      "state": "submitted",
+      "pr": 82582,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA238224.conjecture.R1.H1",
+      "path": "queue/records/2084f023e9346b31bba7e592818a7113a71e885b9e77008b38709a95610df5b9.json",
+      "state": "submitted",
+      "pr": 82754,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA238902.conjecture_2.R1.H1",
+      "path": "queue/records/b6017c0520454d5f0b1b22aa7143c8f59f49f747e4968c6b9a338eadcb80f381.json",
+      "state": "submitted",
+      "pr": 81033,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA253187.conjecture_2.R1.H1",
+      "path": "queue/records/78d286999eb712b5d1765688a2b903f2adae7a2bbb0cf987ebe8dbd08f9f297a.json",
+      "state": "submitted",
+      "pr": 78635,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA262403.conjecture_1.R1.H1",
+      "path": "queue/records/971d05356d9a8818f75a63bb0a60a4fab46a10006bbe4c0cf9ecfaa74704be39.json",
+      "state": "submitted",
+      "pr": 82365,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA262446.conjecture_1.R1.H1",
+      "path": "queue/records/077f4ffdd997ae87f135474c3cfb13bc2cb83a20c371686f32baae046213bf0f.json",
+      "state": "submitted",
+      "pr": 80358,
+      "parent_prs": []
+    },
+    {
+      "target": "OeisA38098.conjecture2.R2.H1",
+      "path": "queue/records/ac4326e6649260a29fee4ecb1126c8824fe3fe47a33b21e7d91c4d10ce778836.json",
+      "state": "submitted",
+      "pr": 83675,
+      "parent_prs": []
+    },
+    {
+      "target": "TuzaConjecture.tuza_conjecture.R2.H1",
+      "path": "queue/records/b2098e47b801532bb27612415b1c23ac312f5cc68904b45094b6d5c9211306a1.json",
+      "state": "claimed",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture.R2.H1",
+      "path": "queue/records/ea954baec696b6f8becb6b4db96c66603574ff5502ab8913da57d4b6d5203472.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "ZagierMZV.zagier_conjecture.R1.H3.R1.H1",
+      "path": "queue/records/8a1e1a31c9e591a98bff1c3933c8d624324a8b2d41aaa01dd1178d68b3395075.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "arxiv-2606.27961.R1.H2",
+      "path": "queue/records/cf4ecb50db2ca7ca427135f3c21db58b6558618847d9677132238ddbf9aa3977.json",
+      "state": "submitted",
+      "pr": 95325,
+      "parent_prs": []
+    },
+    {
+      "target": "mo-149732",
+      "path": "queue/records/58e62a7d6a14325f4c1cdbf21494c412f0abd66f5a157900590c7156b9adcc7d.json",
+      "state": "submitted",
+      "pr": 94708,
+      "parent_prs": []
+    },
+    {
+      "target": "mo-400902",
+      "path": "queue/records/24f088e0369fe8ce5123ee4c8aaaea784cf8d83dc0021a23731b6f527e1e1508.json",
+      "state": "submitted",
+      "pr": 28875,
+      "parent_prs": []
+    },
+    {
+      "target": "mse-2637546.R1.H2",
+      "path": "queue/records/36a3960724b407991a64c03c319cd70b6a607ce71f6dfca05313327487d91114.json",
+      "state": "submitted",
+      "pr": 83911,
+      "parent_prs": []
+    },
+    {
+      "target": "mse-2637546.R1.H3",
+      "path": "queue/records/8739d350b0bbfe3015de30045fa265eef1db3dcc9ad8eb1c5bb02d16b3fbac19.json",
+      "state": "submitted",
+      "pr": 83937,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a000089",
+      "path": "queue/records/d1f19de66cc23be73327b68cc143e1018d58a0bad688759f73ab15fbb53a1c79.json",
+      "state": "submitted",
+      "pr": 28253,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a023887.R1.H2.R1",
+      "path": "queue/records/06f4402963e88c30d156ee6743696fa8fffd5e234a7162481f3e368a5bd2d245.json",
+      "state": "submitted",
+      "pr": 79418,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a023887.R1.H2.R1.H1",
+      "path": "queue/records/3fa9be42db5bbc4853d2c2938a52f200a0688c5071a6b3f0e29f4418047fae63.json",
+      "state": "waiting_dependency",
+      "pr": null,
+      "parent_prs": [
+        79418
+      ]
+    },
+    {
+      "target": "oeis-a072933",
+      "path": "queue/records/ff3f247ed8f8f3acc07714fbaf708c71321e088ff48f5a7f156b24bcfbd22d4a.json",
+      "state": "submitted",
+      "pr": 83197,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a105402.R1.H1",
+      "path": "queue/records/50abb68bd690562e3702fb0ce336b3971a60b1f91c04313a32258b0033c72d5d.json",
+      "state": "submitted",
+      "pr": 96862,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a245615.R1.H2",
+      "path": "queue/records/ee93915dce1aec448035f9283f6c80ad89105f4209bb337a53093072475baa4a.json",
+      "state": "claimed",
+      "pr": null,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a324017",
+      "path": "queue/records/63632654c33d35c00bd54b8c1abc3a2942d9b3d9ca192824a9c7c7ba789aba56.json",
+      "state": "submitted",
+      "pr": 28620,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a353780",
+      "path": "queue/records/1e56f063284715a584b249ada76ad9b858bd0e4337227dfe3edf0188dbec6b14.json",
+      "state": "submitted",
+      "pr": 83218,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a383377",
+      "path": "queue/records/9674ff546c1030c49ed2a6c2de930e7f88703f83d86376278ecfbcabcf739fe0.json",
+      "state": "submitted",
+      "pr": 28578,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a395839",
+      "path": "queue/records/4290a2f7b54ad7cbefa173601a79f86bdf38e341ba9dee3f27e1a494b85151a4.json",
+      "state": "submitted",
+      "pr": 28500,
+      "parent_prs": []
+    },
+    {
+      "target": "oeis-a397588",
+      "path": "queue/records/c5de1cbd32c711b11587913ab191601bdb141cb299dd6ba4c22173ab539a5975.json",
+      "state": "submitted",
+      "pr": 28410,
+      "parent_prs": []
+    },
+    {
+      "target": "opg-partitioning-planar-digraphs.R1.H1",
+      "path": "queue/records/e4bb435cbd154f21f160401e037b9aef63deb77b5aba8c64a5f927c34f631406.json",
+      "state": "proof_ready",
+      "pr": null,
+      "parent_prs": []
+    }
+  ]
+}

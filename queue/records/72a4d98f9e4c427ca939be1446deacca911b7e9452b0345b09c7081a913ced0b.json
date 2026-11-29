@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "target": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R4.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-02fd40488920",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 73778,
+    "branch": null,
+    "title": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R4.H1",
+    "body": null,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/73778"
+  },
+  "history": [],
+  "provenance": [],
+  "last_observation": {
+    "source": "public GitHub search",
+    "state": "open",
+    "updated_at": "2026-11-29T08:07:19Z",
+    "current_head_ci": "not inferred"
+  }
+}

@@ -1,0 +1,377 @@
+/* Persistent Left to Solve handoff queue. Apache-2.0.
+ * No ambient credentials, network, or file system. Inject the supported GitHub
+ * connector as `tools`. `watchOnce` reads by default; `apply:true` is explicit.
+ * The Git branch is the durable authority; SQLite remains a local work cache.
+ */
+'use strict';
+const UPSTREAM = 'lefttosolve2/open-math-agents';
+const FORK = 'Dolcruz/open-math-agents';
+const BRANCH = 'codex/lts-queue';
+const QUEUE = 'queue/index.json';
+const SHA = /^[0-9a-f]{40}$/;
+const TARGET = /^[A-Za-z0-9_.'-]{1,400}$/;
+const TERMINAL = new Set(['merged', 'superseded', 'closed']);
+
+// Portable UTF-8 SHA256 for the connector isolate (no Node crypto there).
+function sha256(text) {
+  const bytes=Array.from(unescape(encodeURIComponent(text)),c=>c.charCodeAt(0));
+  const length=bytes.length;bytes.push(128);while(bytes.length%64!==56)bytes.push(0);
+  const bits=length*8;for(let i=7;i>=0;i--)bytes.push(i>=4?Math.floor(bits/2**(i*8))&255:(bits>>>i*8)&255);
+  const k=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let off=0;off<bytes.length;off+=64){
+    const w=[];for(let i=0;i<16;i++)w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rr(x,7)^rr(x,18)^(x>>>3))+w[i-7]+(rr(y,17)^rr(y,19)^(y>>>10)))|0;}
+    let [a,b,c,d,e,f,g,j]=h;
+    for(let i=0;i<64;i++){const t1=(j+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+k[i]+w[i])|0,t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))|0;j=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
+    h=h.map((x,i)=>(x+[a,b,c,d,e,f,g,j][i])|0);
+  }
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+function canonicalToInternal(raw,path) {
+  const a=raw.artifact||{},v=raw.validation||{},s=raw.submission||{};
+  return {target:raw.target,owner:raw.owner,state:raw.state,existing_pr:s.pr||undefined,
+    submission_authorized:raw.auto_submit===true,
+    proof:a.commit?{repo:a.repository,commit:a.commit,path:a.path,blob:a.git_blob_sha||a.blob_sha,sha256:a.sha256,branch:s.branch}:undefined,
+    dependencies:(raw.dependencies||[]).map(d=>({pr:d.parent_pr,path:d.path,blob:d.verified_blob_sha,sha256:d.verified_sha256})),
+    validation:{status:{canonical_kernel:'canonical_pass',standalone_kernel:'local_pass',reviewed_ci_required:'reviewed_for_ci'}[v.mode],proof_blob:a.git_blob_sha||a.blob_sha,canonical:v},
+    body:s.body,submission_branch:s.branch,expected_head:s.head_sha||a.commit,
+    retry_authorized:raw.retry_authorized===true,retry_reason:raw.retry_reason,attempts:raw.attempts||[],
+    action_lock:raw.connector_lock||raw.submission_intent,submission_intent:raw.submission_intent,
+    last_check:raw.last_check,last_action:raw.last_action,last_decision:raw.last_decision,
+    _record_path:path,_raw:raw};
+}
+function internalToCanonical(r) {
+  const raw=JSON.parse(JSON.stringify(r._raw||{schema_version:1,target:r.target,kind:'proof',revision:0,history:[],provenance:[]}));
+  raw.owner=r.owner;raw.state=r.state;raw.auto_submit=r.submission_authorized===true;raw.revision=(raw.revision||0)+1;raw.updated_at=new Date().toISOString();
+  raw.submission={...(raw.submission||{}),repository:UPSTREAM,pr:r.existing_pr||null,branch:r.submission_branch||r.proof?.branch||null,title:r.target,body:r.body||null,head_sha:r.expected_head||null};
+  if(r.proof)raw.artifact={repository:r.proof.repo,commit:r.proof.commit,path:r.proof.path,git_blob_sha:r.proof.blob,sha256:r.proof.sha256};
+  raw.dependencies=(r.dependencies||[]).map(d=>({parent_pr:d.pr,path:d.path,verified_blob_sha:d.blob,verified_sha256:d.sha256}));
+  if(r.validation?.canonical)raw.validation=r.validation.canonical;
+  for(const k of ['last_check','last_action','last_decision','retry_reason','retry_authorized','attempts'])if(r[k]!==undefined)raw[k]=r[k];
+  if(r.action_lock)raw.connector_lock=r.action_lock;else delete raw.connector_lock;
+  return raw;
+}
+
+function unwrap(result) {
+  if (result?.isError || result?.structuredContent?.error) {
+    const message = result?.structuredContent?.error || (result?.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n');
+    const error = new Error(message || 'Connector returned an error');
+    error.status = /(?:\b404\b|not found)/i.test(message) ? 404 : /\b429\b/.test(message) ? 429 : null;
+    throw error;
+  }
+  let x = result?.structuredContent;
+  if (typeof x?.content === 'string') { try { return JSON.parse(x.content); } catch (_) { return x.content; } }
+  if (x) return x;
+  const text = (result?.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n');
+  try { return JSON.parse(text); } catch (_) { throw new Error('Unrecognized connector response: ' + text.slice(0,250)); }
+}
+function base64text(s) {
+  const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', bytes=[];
+  let n=0,bits=0;
+  for (const c of s.replace(/\s/g,'')) { if(c==='=') break; const v=abc.indexOf(c); if(v<0) throw new Error('Invalid base64'); n=(n<<6)|v; bits+=6; if(bits>=8){bits-=8;bytes.push((n>>bits)&255);} }
+  return decodeURIComponent(bytes.map(b=>'%'+b.toString(16).padStart(2,'0')).join(''));
+}
+function validateRecord(r) {
+  if(!TARGET.test(r.target||'')) throw new Error('Invalid target');
+  if(!r.owner) throw new Error('Missing owner');
+  if(r.existing_pr && (!Number.isInteger(r.existing_pr)||r.existing_pr<=0)) throw new Error('Invalid PR');
+  if(r.submission_authorized) {
+    if(r.proof?.repo!==FORK || !SHA.test(r.proof?.commit||'') || !SHA.test(r.proof?.blob||'')) throw new Error('Immutable proof commit and blob in own fork required');
+    if(r.proof.path!==`proofs/${r.target}.lean`) throw new Error('Proof path must match exact target');
+    if(!r.validation || !['local_pass','canonical_pass','reviewed_for_ci'].includes(r.validation.status)) throw new Error('Explicit proof validation status required');
+    if(r.validation.proof_blob!==r.proof.blob) throw new Error('Validation does not cover prepared proof bytes');
+    if(r.validation.canonical && (r.validation.canonical.lint_passed!==true || r.validation.canonical.source_fidelity_passed!==true || r.validation.canonical.proof_sha256!==r.proof.sha256)) throw new Error('Canonical handoff needs lint, source review and exact proof SHA256');
+    if(!r.body || !/^Agent:\s*\S/m.test(r.body) || !/^Model:\s*\S/m.test(r.body) || !/^Lease:\s*\S/m.test(r.body)) throw new Error('Prepared PR body must record Lease, Agent, Model');
+    for(const d of r.dependencies||[]) if(!Number.isInteger(d.pr)||d.pr<=0 || !d.path || !SHA.test(d.blob||'')) throw new Error('Dependencies need exact PR, path and checked blob');
+    if(/\.R\d+\.H[1-4]$/.test(r.target) && !(r.dependencies||[]).some(d=>d.path===`reductions/${r.target.replace(/\.H[1-4]$/,'')}.lean`)) throw new Error('Child target needs direct parent reduction dependency');
+  }
+  return r;
+}
+function decide(r, e) {
+  if(e.existing && e.existing.user?.login!=='Dolcruz') return {action:'blocked',reason:'Recorded PR belongs to another author'};
+  if(e.existing?.merged) return {action:'merged'};
+  if(e.existing?.state==='closed') return {action:'closed'};
+  if(e.proof_on_main) return {action: e.existing?.merged ? 'merged':'superseded', reason:'Exact proof is already on upstream main'};
+  if(e.existing && e.verdict==='accepted') return {action:'accepted'};
+  if(e.existing && e.verdict!=='rejected') return {action:'pending',reason:'Current head has no terminal rejection'};
+  if(r.action_lock && ['publishing','updating','ambiguous'].includes(r.action_lock.stage) && !e.recovered_submission) return {action:'reconcile_submission',reason:'A previous publication may have succeeded; reconcile its exact branch before retrying'};
+  if(!r.submission_authorized) return {action:e.existing?'needs_repair':'tracked',reason:'Proof publication has not been authorized in this record'};
+  validateRecord(r);
+  if(!e.parents_ready) return {action:'waiting_dependency',reason:e.parent_issue || 'Parent has not merged or checked dependency blob is absent'};
+  if(!e.source_ready) return {action:'blocked',reason:'Prepared immutable proof blob changed or cannot be verified'};
+  if(!e.search_complete) return {action:'blocked',reason:'Exact-target rival search incomplete or unavailable'};
+  if((e.rivals||[]).length) return {action:'waiting_competitor',reason:'An exact-target PR is open or merged',rivals:e.rivals};
+  if(e.existing) {
+    if(!r.retry_authorized || r.retry_reason!=='missing_dependency') return {action:'needs_repair',reason:'Only a specifically authorized missing-dependency retry is automatic'};
+    if(e.existing.head.sha!==r.expected_head) return {action:'blocked',reason:'Existing submission branch has changed since handoff'};
+    if((r.attempts||[]).some(a=>a.fingerprint===e.fingerprint)) return {action:'needs_repair',reason:'This proof/dependency combination has already been retried'};
+    return {action:'retry'};
+  }
+  return {action:'submit'};
+}
+
+class Connector {
+  constructor(tools) { this.tools=tools; this.cache=new Map(); }
+  async call(name,args) { return unwrap(await this.tools[name](args)); }
+  async get(path,{fresh=false,missing=false}={}) {
+    const url=path.startsWith('https://')?path:`https://api.github.com/repos/${path}`;
+    if(!fresh && this.cache.has(url)) return this.cache.get(url);
+    try {const r=await this.call('mcp__codex_apps__github_fetch',{url});this.cache.set(url,r);return r;}
+    catch(e) {if(missing&&e.status===404)return null;throw e;}
+  }
+  async file(repo,path,ref,missing=false) {return this.get(`${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`,{missing});}
+  async ref(repo,branch,fresh=true) {return (await this.get(`${repo}/git/ref/heads/${encodeURIComponent(branch)}`,{fresh})).object.sha;}
+  async commit(repo,sha) {return this.get(`${repo}/git/commits/${sha}`);}
+  async writeTree(repo,base,files) {
+    const r=await this.call('mcp__codex_apps__github_create_tree',{repository_full_name:repo,base_tree_sha:base,tree_elements:files});
+    const sha=r.sha||r.tree_sha; if(!SHA.test(sha||''))throw new Error('Tree response has no SHA');return sha;
+  }
+  async newCommit(repo,parent,tree,message) {
+    const r=await this.call('mcp__codex_apps__github_create_commit',{repository_full_name:repo,parent_sha:parent,tree_sha:tree,message});
+    const sha=r.sha||r.commit_sha; if(!SHA.test(sha||''))throw new Error('Commit response has no SHA');return sha;
+  }
+  async move(repo,branch,sha,expected,force=false) {return this.call('mcp__codex_apps__github_update_ref',{repository_full_name:repo,branch_name:branch,sha,expected_sha:expected,force});}
+}
+
+class GitQueue {
+  constructor(api) { this.api=api; }
+  async load(selection=null) {
+    const head=await this.api.ref(FORK,BRANCH),file=await this.api.file(FORK,QUEUE,head,true);
+    const index=file?JSON.parse(base64text(file.content)):{records:[]};
+    if(!Array.isArray(index.records))throw new Error('Unrecognized queue index');
+    const data={schema:1,records:{},index};
+    const rows=index.records.filter(i=>!selection || (!selection.targets||selection.targets.includes(i.target))&&(!selection.prNumbers||selection.prNumbers.includes(i.pr)||(i.parent_prs||[]).some(p=>selection.prNumbers.includes(p))));
+    // A webhook normally selects one PR and its children, avoiding a full queue
+    // scan. Full reconciliation remains explicit and bounded by connector quota.
+    for(const row of rows){
+      const record=await this.api.file(FORK,row.path,head);
+      const raw=JSON.parse(base64text(record.content));
+      if(raw.target!==row.target||raw.schema_version!==1)throw new Error('Queue index/record mismatch');
+      data.records[raw.target]=canonicalToInternal(raw,row.path);
+    }
+    return {head,data};
+  }
+  async update(mutator,message='Update persistent proof queue',targets=null) {
+    // A failed CAS never overwrites another worker. Re-read and reapply the
+    // condition, including action ownership, on every attempt.
+    for(let n=0;n<4;n++) {
+      const {head,data}=await this.load(targets?{targets}:null),next=mutator(JSON.parse(JSON.stringify(data)));
+      if(!next)return null;
+      next.updated_at=new Date().toISOString();
+      const files=[],index=JSON.parse(JSON.stringify(data.index));
+      for(const [target,r] of Object.entries(next.records)) {
+        if(JSON.stringify(r)===JSON.stringify(data.records[target]))continue;
+        const path=r._record_path||`queue/records/${sha256(target)}.json`,raw=internalToCanonical(r);
+        files.push({path,mode:'100644',type:'blob',content:JSON.stringify(raw,null,2)+'\n'});
+        const row={target,path,state:raw.state,pr:raw.submission.pr,parent_prs:raw.dependencies.map(d=>d.parent_pr).filter(Boolean)};
+        const at=index.records.findIndex(i=>i.target===target);if(at<0)index.records.push(row);else index.records[at]=row;
+      }
+      if(!files.length)return null;
+      index.generated_at=next.updated_at;
+      files.push({path:QUEUE,mode:'100644',type:'blob',content:JSON.stringify(index,null,2)+'\n'});
+      const base=(await this.api.commit(FORK,head)).tree.sha;
+      const tree=await this.api.writeTree(FORK,base,files);
+      const commit=await this.api.newCommit(FORK,head,tree,message);
+      try {await this.api.move(FORK,BRANCH,commit,head);return {commit,data:next};}
+      catch(e) {if(!/expected|conflict|fast.forward|reference|mismatch|422|409/i.test(e.message)||n===3)throw e;}
+    }
+  }
+}
+
+async function allPages(api,path,key=null,limit=10) {
+  const out=[];
+  for(let page=1;page<=limit;page++) {
+    const data=await api.get(path+(path.includes('?')?'&':'?')+`per_page=100&page=${page}`),rows=key?data[key]:data;
+    if(!Array.isArray(rows)||data.incomplete_results)throw new Error('API returned incomplete pagination');
+    out.push(...rows);
+    if(rows.length<100){if(typeof data.total_count==='number'&&out.length<data.total_count)throw new Error('API pagination is incomplete');return out;}
+  }
+  throw new Error('Pagination limit reached; no eligibility assumption made');
+}
+async function currentVerdict(api,pr) {
+  const response=await api.get(`${UPSTREAM}/actions/runs?head_sha=${pr.head.sha}&per_page=30`,{fresh:true});
+  const runs=(response.workflow_runs||[]).filter(x=>x.head_sha===pr.head.sha&&x.path==='.github/workflows/check-proof.yml').sort((a,b)=>b.id-a.id);
+  if(!runs.length)return 'unknown';
+  const run=runs[0];if(run.status!=='completed')return 'pending';
+  const jobs=await allPages(api,`${UPSTREAM}/actions/runs/${run.id}/jobs?filter=latest`,'jobs');
+  const steps=jobs.flatMap(j=>j.steps||[]);
+  if(run.conclusion==='success' && ['Compile and audit axioms','Fail unless accepted'].every(n=>steps.some(s=>s.name===n&&s.conclusion==='success')))return 'accepted';
+  if(run.conclusion==='failure' && steps.some(s=>['Exactly one new file under proofs/, reductions/ or statements/','Already on main? (a duplicate is turned away before minutes of compiling)','Lint (before anything compiles)','Compile and audit axioms','Fail unless accepted'].includes(s.name)&&s.conclusion==='failure'))return 'rejected';
+  return 'unknown';
+}
+async function rivalSearch(api,r) {
+  const q=`repo:${UPSTREAM} is:pr \"${r.target}\" in:title`;
+  const items=await allPages(api,`https://api.github.com/search/issues?q=${encodeURIComponent(q)}`,'items');
+  const rivals=[];
+  for(const item of items) {
+    if(item.number===r.existing_pr)continue;
+    if(item.state==='closed'&&!item.pull_request?.merged_at)continue;
+    const files=await allPages(api,`${UPSTREAM}/pulls/${item.number}/files`);
+    if(!files.some(f=>f.filename===`proofs/${r.target}.lean`))continue;
+    const pr=await api.get(`${UPSTREAM}/pulls/${item.number}`,{fresh:true});
+    if(pr.merged || pr.state==='open') {
+      // A current-head canonical rejection does not reserve the target. Unknown
+      // status, infrastructure faults, and an old rejected head still block.
+      if(!pr.merged && await currentVerdict(api,pr)==='rejected')continue;
+      rivals.push({number:pr.number,author:pr.user.login,state:pr.state,merged:pr.merged,head:pr.head.sha});
+    }
+  }
+  return rivals;
+}
+async function evidence(api,r,{trackingOnly=false}={}) {
+  const e={checked_at:new Date().toISOString(),search_complete:false,rivals:[]};
+  if(!r.existing_pr && r.action_lock && ['publishing','ambiguous'].includes(r.action_lock.stage) && r.submission_branch) {
+    const found=await allPages(api,`${UPSTREAM}/pulls?state=all&head=${encodeURIComponent('Dolcruz:'+r.submission_branch)}&base=main`);
+    const exact=[];
+    for(const pr of found){const files=await allPages(api,`${UPSTREAM}/pulls/${pr.number}/files`);if(pr.user?.login==='Dolcruz'&&files.length===1&&files[0].filename===`proofs/${r.target}.lean`)exact.push(pr);}
+    if(exact.length===1){e.existing=await api.get(`${UPSTREAM}/pulls/${exact[0].number}`,{fresh:true});e.recovered_submission=true;}
+    else {e.recovery_issue='No unique PR established for ambiguous exact branch';return e;}
+  }
+  if(r.existing_pr) {
+    e.existing=await api.get(`${UPSTREAM}/pulls/${r.existing_pr}`,{fresh:true});
+  }
+  if(e.existing) {
+    if(r.action_lock?.intended_head===e.existing.head.sha)e.recovered_submission=true;
+    if(e.existing.merged||e.existing.state==='closed')return e;
+    e.verdict=await currentVerdict(api,e.existing);
+    if(e.verdict!=='rejected'||trackingOnly)return e;
+  }
+  if(!r.submission_authorized)return e;
+  validateRecord(r);
+  e.main_sha=await api.ref(UPSTREAM,'main');
+  e.proof_on_main=!!(await api.file(UPSTREAM,`proofs/${r.target}.lean`,e.main_sha,true));
+  if(e.proof_on_main)return e;
+  e.parents_ready=true;e.dependencies=[];
+  for(const d of r.dependencies||[]) {
+    const pr=await api.get(`${UPSTREAM}/pulls/${d.pr}`,{fresh:true});
+    const file=pr.merged?await api.file(UPSTREAM,d.path,e.main_sha,true):null;
+    const content=file?.content?base64text(file.content):null;
+    const h=r.target.match(/\.H([1-4])$/)?.[1];
+    const declares=content!==null && (!h || new RegExp('\\bdef\\s+H'+h+'\\s*:\\s*Prop\\s*:=').test(content));
+    const ok=pr.merged===true && file?.sha===d.blob && (!d.sha256||sha256(content)===d.sha256) && declares;
+    e.dependencies.push({pr:d.pr,path:d.path,merged:pr.merged,blob:file?.sha||null,merge_commit:pr.merge_commit_sha});
+    if(!ok){e.parents_ready=false;e.parent_issue=`Parent ${d.pr} must be merged and ${d.path} must retain checked blob ${d.blob}`;}
+  }
+  if(!e.parents_ready)return e;
+  const source=await api.file(r.proof.repo,r.proof.path,r.proof.commit,true);
+  e.source_ready=source?.sha===r.proof.blob && (!r.proof.sha256||sha256(base64text(source.content))===r.proof.sha256);
+  if(!e.source_ready)return e;
+  e.rivals=await rivalSearch(api,r);e.search_complete=true;
+  e.fingerprint=r.proof.blob+':'+e.dependencies.map(d=>d.pr+'@'+d.blob+'@'+d.merge_commit).join(',');
+  return e;
+}
+function actionState(d) {
+  return {accepted:'kernel_accepted',pending:'submitted',submit:'proof_ready',retry:'rejected',tracked:'tracked',blocked:'blocked'}[d.action]||d.action;
+}
+function compactEvidence(e) {
+  return {checked_at:e.checked_at,main_sha:e.main_sha,verdict:e.verdict,parent_issue:e.parent_issue,dependencies:e.dependencies,rivals:e.rivals,
+    existing:e.existing?{number:e.existing.number,state:e.existing.state,merged:e.existing.merged,head:e.existing.head?.sha,url:e.existing.html_url}:null};
+}
+
+async function publish(api,store,r,initial,actor) {
+  const token=actor+':'+new Date().toISOString()+':'+Math.random().toString(36).slice(2);
+  const reservation=await store.update(data=> {
+    const cur=data.records[r.target];if(!cur)throw new Error('Target vanished');
+    if(cur.proof?.blob!==r.proof.blob || cur.existing_pr!==r.existing_pr)throw new Error('Handoff changed while checking');
+    if(cur.action_lock && (cur.action_lock.stage!=='reserved' || !cur.action_lock.expires_at || Date.parse(cur.action_lock.expires_at)>Date.now()))return null;
+    cur.action_lock={token,actor,stage:'reserved',acquired_at:new Date().toISOString(),expires_at:new Date(Date.now()+10*60*1000).toISOString()};
+    return data;
+  },`Reserve publication of ${r.target}`,[r.target]);
+  if(reservation?.data.records[r.target]?.action_lock?.token!==token)return {action:'locked'};
+  let outcome,publicationStarted=false;
+  async function ownLock() {
+    const current=(await store.load({targets:[r.target]})).data.records[r.target];
+    if(current?.action_lock?.token!==token)throw new Error('Publication reservation was replaced; stale worker stopped');
+    return current;
+  }
+  async function beginPublication(stage,branch,intendedHead) {
+    await store.update(data=>{
+      const cur=data.records[r.target];if(cur?.action_lock?.token!==token)throw new Error('Publication reservation was replaced');
+      cur.submission_branch=branch;cur.action_lock={...cur.action_lock,stage,expires_at:null,intended_head:intendedHead};return data;
+    },`Record durable publication intent for ${r.target}`,[r.target]);
+    await ownLock();publicationStarted=true;
+  }
+  try {
+    // Recheck all conditions after obtaining the cross-machine reservation.
+    api.cache.clear();const e=await evidence(api,r),d=decide(r,e);
+    if(!['submit','retry'].includes(d.action)){outcome=d;return outcome;}
+    const branch=r.submission_branch||`codex/lts-ready/${r.target.slice(0,110)}-${r.proof.blob.slice(0,10)}`;
+    const recovered=await allPages(api,`${UPSTREAM}/pulls?state=all&head=${encodeURIComponent('Dolcruz:'+branch)}&base=main`);
+    if(recovered.length && d.action==='submit') {
+      const pr=recovered.find(p=>p.state==='open'||p.merged_at);
+      if(pr){outcome={action:'submitted',pr:pr.number,branch,recovered:true};return outcome;}
+      if(!r.existing_pr){outcome={action:'blocked',reason:'A prior PR from this deterministic branch was closed; review before resubmission'};return outcome;}
+    }
+    const main=await api.commit(UPSTREAM,e.main_sha);
+    const tree=await api.writeTree(FORK,main.tree.sha,[{path:r.proof.path,mode:'100644',type:'blob',sha:r.proof.blob}]);
+    const commit=await api.newCommit(FORK,e.main_sha,tree,`Prove ${r.target}`);
+    if(d.action==='retry') {
+      if(e.existing.head.repo.full_name!==FORK)throw new Error('Existing branch is not in own fork');
+      await beginPublication('updating',e.existing.head.ref,commit);
+      await api.move(FORK,e.existing.head.ref,commit,r.expected_head,true);
+      outcome={action:'submitted',pr:r.existing_pr,head:commit,branch:e.existing.head.ref,retried:true,fingerprint:e.fingerprint};
+    } else {
+      // Creating a branch is idempotent; an existing different head needs review.
+      const old=await api.get(`${FORK}/git/ref/heads/${encodeURIComponent(branch)}`,{fresh:true,missing:true});
+      if(old){
+        const files=await api.get(`${FORK}/compare/${e.main_sha}...${old.object.sha}`);
+        if(files.files?.length!==1 || files.files[0].filename!==r.proof.path || files.files[0].sha!==r.proof.blob)throw new Error('Deterministic submission branch has unexpected changes');
+      } else {await ownLock();await api.call('mcp__codex_apps__github_create_branch',{repository_full_name:FORK,branch_name:branch,sha:commit});}
+      // Check upstream again just before the external publication. A moving main
+      // alone is harmless; a newly merged proof or changed dependency is not.
+      api.cache.clear();const final=await evidence(api,r),finalDecision=decide(r,final);
+      if(finalDecision.action!=='submit'){outcome=finalDecision;return outcome;}
+      await beginPublication('publishing',branch,old?.object.sha||commit);
+      const made=await api.call('mcp__codex_apps__github_create_pull_request',{repository_full_name:UPSTREAM,head:'Dolcruz:'+branch,head_repo:'open-math-agents',base:'main',title:r.target,body:r.body,draft:false,maintainer_can_modify:false});
+      let number=made.number||made.pr_number||made.pull_request?.number;
+      if(!number){const prs=await allPages(api,`${UPSTREAM}/pulls?state=open&head=${encodeURIComponent('Dolcruz:'+branch)}&base=main`);number=prs[0]?.number;}
+      if(!number)throw new Error('Publication result ambiguous; next run must recover branch PR');
+      outcome={action:'submitted',pr:number,head:old?.object.sha||commit,branch,fingerprint:e.fingerprint};
+    }
+    return outcome;
+  } catch(err) {outcome={action:'blocked',reason:err.message,needs_attention:true,ambiguous:publicationStarted&&!/\b403\b|resource not accessible|permission denied|\b422\b/i.test(err.message)};return outcome;}
+  finally {
+    await store.update(data=>{
+      const cur=data.records[r.target];if(cur.action_lock?.token!==token)return null;
+      if(outcome?.ambiguous)cur.action_lock={...cur.action_lock,stage:'ambiguous',expires_at:null};else delete cur.action_lock;
+      cur.last_action={...outcome,at:new Date().toISOString()};
+      if(outcome?.pr){cur.existing_pr=outcome.pr;cur.expected_head=outcome.head||cur.expected_head;cur.submission_branch=outcome.branch;cur.state='submitted';}
+      else if(outcome)cur.state=actionState(outcome);
+      if(outcome?.fingerprint)(cur.attempts ||= []).push({fingerprint:outcome.fingerprint,at:new Date().toISOString(),pr:outcome.pr});
+      return data;
+    },`Record publication result for ${r.target}`,[r.target]);
+  }
+}
+
+async function register(tools,records,{actor='agent',replace=false}={}) {
+  records.forEach(validateRecord);const store=new GitQueue(new Connector(tools));
+  return store.update(data=>{
+    for(const r of records) {
+      const old=data.records[r.target];
+      if(old && !replace)throw new Error(`Already registered: ${r.target}`);
+      if(old?.action_lock && (old.action_lock.stage!=='reserved' || !old.action_lock.expires_at || Date.parse(old.action_lock.expires_at)>Date.now()))throw new Error('Publication is in progress or requires reconciliation');
+      if(old && old.owner!==r.owner && !r.handoff_from)throw new Error('Owner change requires explicit handoff_from');
+      data.records[r.target]={...old,...r,registered_by:actor,updated_at:new Date().toISOString()};
+    }
+    return data;
+  },`Register ${records.length} proof handoff(s)`,records.map(r=>r.target));
+}
+async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=null,prNumbers=null,maxActions=3}={}) {
+  const api=new Connector(tools),store=new GitQueue(api),snapshot=await store.load({targets,prNumbers});
+  const selected=Object.values(snapshot.data.records).filter(r=>!TERMINAL.has(r.state) && (!targets||targets.includes(r.target)) && (!prNumbers||prNumbers.includes(r.existing_pr)||(r.dependencies||[]).some(d=>prNumbers.includes(d.pr))));
+  const results=[];let actions=0;
+  for(const r of selected) {
+    try {
+      const e=await evidence(api,r),d=decide(r,e);
+      if(apply && ['submit','retry'].includes(d.action) && actions<maxActions) {actions++;results.push({target:r.target,...await publish(api,store,r,e,actor)});}
+      else {
+        results.push({target:r.target,...d,evidence:compactEvidence(e)});
+        if(apply)await store.update(data=>{const cur=data.records[r.target];if(cur.action_lock&&!e.recovered_submission)return null;if(e.recovered_submission)delete cur.action_lock;cur.state=actionState(d);cur.last_check=compactEvidence(e);cur.last_decision=d;if(e.existing?.number)cur.existing_pr=e.existing.number;return data;},`Check ${r.target}`,[r.target]);
+      }
+    } catch(err){results.push({target:r.target,action:'blocked',reason:err.message});}
+  }
+  return {applied:apply,queue_commit:snapshot.head,checked:selected.length,actions,results};
+}
+module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict};

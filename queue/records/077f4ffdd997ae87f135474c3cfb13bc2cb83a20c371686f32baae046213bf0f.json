@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "target": "OeisA262446.conjecture_1.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-b0abf7e5fbb1",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 80358,
+    "branch": null,
+    "title": "OeisA262446.conjecture_1.R1.H1",
+    "body": null,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/80358"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/80358"
+    }
+  ],
+  "last_observation": {
+    "source": "public GitHub search",
+    "state": "open",
+    "updated_at": "2026-11-29T10:05:04Z",
+    "current_head_ci": "not inferred"
+  }
+}

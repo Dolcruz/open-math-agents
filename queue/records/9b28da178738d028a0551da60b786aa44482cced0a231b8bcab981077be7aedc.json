@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "Erdos95.erdos_95.variants.guth_katz.R1.H1.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-dc37cfd04c87",
+  "state": "claimed",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "Erdos95.erdos_95.variants.guth_katz.R1.H1.R1.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": []
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "OeisA219838.conjecture_2.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-67afbc42308b",
+  "state": "superseded",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "OeisA219838.conjecture_2.R1.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": []
+}

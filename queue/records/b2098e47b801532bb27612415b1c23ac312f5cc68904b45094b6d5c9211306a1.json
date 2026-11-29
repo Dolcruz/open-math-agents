@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "TuzaConjecture.tuza_conjecture.R2.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-a78126f64688",
+  "state": "claimed",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "TuzaConjecture.tuza_conjecture.R2.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": []
+}

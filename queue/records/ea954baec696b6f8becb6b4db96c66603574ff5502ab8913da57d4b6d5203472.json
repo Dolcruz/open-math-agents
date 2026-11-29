@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target": "WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture.R2.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-10910d721243",
+  "state": "proof_ready",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture.R2.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": [],
+  "checkpoint_needs_completion": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target": "ZagierMZV.zagier_conjecture.R1.H3.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-a78126f64688",
+  "state": "proof_ready",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "ZagierMZV.zagier_conjecture.R1.H3.R1.H1",
+    "body": null
+  },
+  "history": [],
+  "provenance": [],
+  "checkpoint_needs_completion": true
+}

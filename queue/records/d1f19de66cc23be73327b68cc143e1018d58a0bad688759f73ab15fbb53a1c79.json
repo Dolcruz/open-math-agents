@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a000089",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-02fd40488920",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [],
+  "artifact": null,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 28253,
+    "branch": null,
+    "title": "oeis-a000089",
+    "body": null,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/28253"
+  },
+  "history": [],
+  "provenance": [],
+  "last_observation": {
+    "source": "public GitHub search",
+    "state": "open",
+    "updated_at": "2026-11-28T14:22:10Z",
+    "current_head_ci": "not inferred"
+  }
+}

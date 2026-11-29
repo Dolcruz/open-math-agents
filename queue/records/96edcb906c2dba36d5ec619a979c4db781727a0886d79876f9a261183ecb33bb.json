@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "proof_ready",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [
+    {
+      "parent_pr": 5898,
+      "path": "reductions/Erdos100.erdos_100.variants.guth_katz.R1.lean",
+      "verified_blob_sha": "987f04298e3a863b054a8410b1e1ac0ea60359d3",
+      "verified_sha256": "fd8de89686aaa1484613ddd7f774e93482e03433750fe45825ecb3623a0b858a"
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "835b972cf723b7a3a928de915bf36629020e8d4c",
+    "path": "proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean",
+    "git_blob_sha": "66aed742aff12ef8db60fcbd14ab5f837f51b7f5",
+    "sha256": "718025d8885bfbd778cfaa62f876969f0cba6766a4d6142da58b5f565127caf1"
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/astra-erdos100-h1-20261129",
+    "title": "Erdos100.erdos_100.variants.guth_katz.R1.H1",
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `Erdos100.erdos_100.variants.guth_katz.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/835b972cf723b7a3a928de915bf36629020e8d4c/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "835b972cf723b7a3a928de915bf36629020e8d4c"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/835b972cf723b7a3a928de915bf36629020e8d4c/proofs/Erdos100.erdos_100.variants.guth_katz.R1.H1.lean"
+    }
+  ],
+  "validation": {
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "718025d8885bfbd778cfaa62f876969f0cba6766a4d6142da58b5f565127caf1",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false
+  }
+}

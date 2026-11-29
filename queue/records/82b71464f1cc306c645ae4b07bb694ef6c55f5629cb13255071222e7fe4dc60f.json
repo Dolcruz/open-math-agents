@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
+  "kind": "proof",
+  "revision": 0,
+  "owner": "worker-8c187e8d6be4",
+  "state": "proof_ready",
+  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "auto_submit": false,
+  "dependencies": [
+    {
+      "parent_pr": 22748,
+      "path": "reductions/ChebyshevBias.knapowski_turan_natural_density_false.R1.lean",
+      "verified_blob_sha": "be38adda808614581f7a8cac4575c769d1285e54",
+      "verified_sha256": "b7546c642d250c8806032c705f5f8aa1e9d00966028860e62b17b9c509c82665"
+    }
+  ],
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "fa84d735f5f9beaf2140fb33e758c17a230b9b7e",
+    "path": "proofs/ChebyshevBias.knapowski_turan_natural_density_false.R1.H1.lean",
+    "git_blob_sha": "19dcf3cb33fbe53386e349a24cc39dcd6e052a51",
+    "sha256": "8b15c77f8e49ad43529f44aa6bfd62aef683fe5db513f36e25994f28c0ece6d6"
+  },
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/astra-chebyshev-h1-20261129",
+    "title": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
+    "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `ChebyshevBias.knapowski_turan_natural_density_false.R1.H1`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/fa84d735f5f9beaf2140fb33e758c17a230b9b7e/proofs/ChebyshevBias.knapowski_turan_natural_density_false.R1.H1.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
+    "head_sha": "fa84d735f5f9beaf2140fb33e758c17a230b9b7e"
+  },
+  "history": [],
+  "provenance": [
+    {
+      "url": "https://github.com/Dolcruz/open-math-agents/blob/fa84d735f5f9beaf2140fb33e758c17a230b9b7e/proofs/ChebyshevBias.knapowski_turan_natural_density_false.R1.H1.lean"
+    }
+  ],
+  "validation": {
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "8b15c77f8e49ad43529f44aa6bfd62aef683fe5db513f36e25994f28c0ece6d6",
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false
+  }
+}
