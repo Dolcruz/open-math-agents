@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "worker-8c187e8d6be4",
   "state": "submitted",
-  "updated_at": "2026-11-29T14:41:32.716Z",
+  "updated_at": "2026-11-29T14:41:57.205Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -54,5 +54,21 @@
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/97897"
   },
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "last_check": {
+    "checked_at": "2026-11-29T14:41:55.985Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 97897,
+      "state": "open",
+      "merged": false,
+      "head": "fa84d735f5f9beaf2140fb33e758c17a230b9b7e",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/97897"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  }
 }
