@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
   "kind": "proof",
-  "revision": 3,
+  "revision": 4,
   "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
-  "state": "needs_repair",
+  "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:23:13.294Z",
+  "updated_at": "2026-11-29T15:37:38.862Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 99185,
@@ -41,20 +41,20 @@
     "https://github.com/Dolcruz/open-math-agents/blob/a693f6cb38f04ea52dbeb386601c39154e758562/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean"
   ],
   "last_check": {
-    "checked_at": "2026-11-29T15:23:13.293Z",
-    "verdict": "rejected",
+    "checked_at": "2026-11-29T15:37:36.004Z",
+    "verdict": "unknown",
+    "rivals": [],
     "existing": {
       "number": 99185,
       "state": "open",
       "merged": false,
-      "head": "a693f6cb38f04ea52dbeb386601c39154e758562",
+      "head": "430186c49aa455a2415d5a4fb0f048e7f5e75f35",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/99185"
     }
   },
   "last_decision": {
-    "action": "needs_repair",
-    "state": "needs_repair",
-    "reason": "Proof publication has not been authorized in this record"
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
   },
   "retry_authorized": false,
   "attempts": [],
