@@ -2,23 +2,39 @@
   "schema_version": 1,
   "target": "LegendreConjecture.legendre_conjecture.ferreira_large_n.R2.H2",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "superseded",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:39:46.999Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 79005,
     "branch": null,
-    "title": "Prove LegendreConjecture.legendre_conjecture.ferreira_large_n.R2.H2",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/79005"
+    "title": "LegendreConjecture.legendre_conjecture.ferreira_large_n.R2.H2",
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:39:42.375Z",
+    "main_sha": "ba1ebd73216c410f1b39236ec70b139ac9d2eab9",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 79005,
+      "state": "open",
+      "merged": false,
+      "head": "efc8bcadf0f49b26e3db60e225ec38bd593fd984",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/79005"
+    }
+  },
+  "last_decision": {
+    "action": "superseded",
+    "reason": "Exact proof is already on upstream main"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
