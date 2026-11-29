@@ -1,0 +1,111 @@
+{
+  "kind": "append_only_intake_and_snapshot_audit",
+  "author_agent": "/root/queue_reconcile",
+  "snapshot_date_utc": "2026-11-29",
+  "target": "oeis-a382518",
+  "state": "preparing",
+  "proof_ready": false,
+  "automatic_submission_eligible": false,
+  "claim_owner": "6e9-newroot-a382518",
+  "claim_expires_utc": "2026-11-29T18:39:42.721134Z",
+  "current_status": "Runtime unavailable during full883 kernel check; completion unconfirmed. Generic checker and packed data compiled, row881+first50 checked. Agreement and Facts uncompiled.",
+  "root_publication_owner": "/root",
+  "central_queue": {
+    "repository": "Dolcruz/open-math-agents",
+    "branch": "codex/lts-queue",
+    "sole_writer_at_snapshot": "bb7",
+    "modified_by_this_agent": false
+  },
+  "watcher_at_snapshot": {
+    "version": 107,
+    "commit": "08c2f25a4f77abe10022ac3c284c5349d460defd",
+    "sha256": "bc544dd5654c3a7927a4bd342b0ca36c53107004b7bd3b8e8c813ea92fa55966"
+  },
+  "automation_at_snapshot": {
+    "id": "Automation_90342f1dc6c48191bfc7b8ddf73694d8",
+    "enabled": true,
+    "frequency": "hourly",
+    "modified_by_this_agent": false
+  },
+  "prior_local_audit": {
+    "prepared_artifacts_checked": 11,
+    "all_paths_exist": true,
+    "all_sha256_match": true,
+    "manifests_checked": 84,
+    "unindexed_handoffs": 0
+  },
+  "held_dependencies": [
+    {
+      "label": "E494",
+      "parent_pr": 98574
+    },
+    {
+      "label": "E100",
+      "parent_pr": 98934
+    },
+    {
+      "label": "E946",
+      "parent_pr": 103435
+    },
+    {
+      "label": "E89 two children",
+      "parent_pr": 97401
+    },
+    {
+      "label": "A324309",
+      "parent_pr": 103010
+    },
+    {
+      "label": "A036840",
+      "parent_pr": 105395
+    }
+  ],
+  "other_holds_at_snapshot": [
+    {
+      "label": "A245615",
+      "rival_pr": 98529,
+      "status": "accepted rival hold"
+    },
+    {
+      "label": "Pfister",
+      "rival_pr": 94735,
+      "status": "accepted rival hold"
+    },
+    {
+      "label": "E128 H1/H2",
+      "status": "active bb7 publisher; do not take over"
+    },
+    {
+      "label": "4170 v2 intake",
+      "commit": "5112c5873dd80fac4b538f104accdc6c03964637",
+      "owner": "06bc"
+    },
+    {
+      "label": "A344960",
+      "state": "superseded",
+      "rival_pr": 81816,
+      "parent_pr": 80931,
+      "author": "darylmartis",
+      "note": "Our own SQLite claim superseded; local main tree had missed unmerged full proof."
+    }
+  ],
+  "failed_pr_exclusions": [
+    {
+      "pr": 45761,
+      "reason": "avoid retry143"
+    },
+    {
+      "pr": 48520,
+      "reason": "superseded"
+    }
+  ],
+  "publication_gates_remaining": [
+    "Complete full prefix kernel check and compile agreement/Facts",
+    "Assemble with root geometry and final induction",
+    "Check no sorry/native_decide/new axioms; inspect final theorem axiom output",
+    "Refresh upstream exact root statement/proof and all rival/descendant PR status",
+    "Coordinate append-only intake with central sole writer; do not overwrite leases",
+    "Root handles reviewable publication from fresh upstream base"
+  ],
+  "evidence_scope": "Snapshot records are not fresh merge/main/blob eligibility attestations. No pending child proof was submitted by this agent."
+}

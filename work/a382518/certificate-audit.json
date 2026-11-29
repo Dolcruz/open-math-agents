@@ -1,0 +1,9 @@
+{
+  "bound": 882,
+  "rows": 883,
+  "coordinateWitnesses": 695,
+  "heronPairChecks": 237590,
+  "squareRootNormTests": 14221,
+  "result": "all finite certificate conditions independently verified in JavaScript",
+  "leanStatus": "Generic verifier, packed data, row881 and first50 checked; full883 Lean run interrupted, unconfirmed"
+}
