@@ -2,23 +2,39 @@
   "schema_version": 1,
   "target": "NLSCritical.NLS_apriori.R1",
   "kind": "reduction",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "superseded",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:39:56.169Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 28125,
     "branch": null,
     "title": "NLSCritical.NLS_apriori.R1",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/28125"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:39:51.317Z",
+    "main_sha": "ba1ebd73216c410f1b39236ec70b139ac9d2eab9",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 28125,
+      "state": "open",
+      "merged": false,
+      "head": "ee58c2fb949154da62d7e83bed3dd9b68f8760bb",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/28125"
+    }
+  },
+  "last_decision": {
+    "action": "superseded",
+    "reason": "Exact proof is already on upstream main"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
