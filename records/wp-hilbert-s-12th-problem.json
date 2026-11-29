@@ -1,0 +1,26 @@
+{
+ "id": "wp-hilbert-s-12th-problem",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:12:53Z",
+ "history": [
+  [
+   "2026-11-29T19:12:53Z",
+   "held, waiting for parent PR #95890"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 95890,
+  "path": "statements/wp-hilbert-s-12th-problem.lean",
+  "blob": "f9a08b1f346c8c2e3d4f3724be4ebba1380f8f6b"
+ },
+ "proof": {
+  "path": "proofs/wp-hilbert-s-12th-problem.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\wp-hilbert-s-12th-problem.lean",
+  "sha256": "14693685d1ab1cf9bcba0d4f79bbbf6d1ec12b4b3a804d5dfc8dcc484a08480b",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:12:53Z"
+}
