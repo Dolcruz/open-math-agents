@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "target": "Erdos131.erdos_131.variants.pham_zakharov.R1.H3",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:eebfdea40445ecb77d12a940f79fc34a5cf16043e27468b38a7d949e2665798e",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:07:07.883Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 103926,
+    "branch": "codex/2b816c-e131-pz-h3-20261129",
+    "title": "Erdos131.erdos_131.variants.pham_zakharov.R1.H3",
+    "head_sha": "73ec63ba46fd6da7b2af4426a26581c7ec23be8a"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "73ec63ba46fd6da7b2af4426a26581c7ec23be8a",
+    "path": "proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H3.lean",
+    "git_blob_sha": "02fa0943ee5f061bfb95e16cc0f7609e43bb61fa",
+    "sha256": "4183878502c176d71f8d57869c724aa75465145afa0d1ce2f78d0a12fcd35b11"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 9641,
+      "path": "reductions/Erdos131.erdos_131.variants.pham_zakharov.R1.lean",
+      "verified_blob_sha": "bde4a41ad2c431b0bfaea9e5a123f6d16f7c42b9"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "4183878502c176d71f8d57869c724aa75465145afa0d1ce2f78d0a12fcd35b11",
+    "proof_git_blob_sha": "02fa0943ee5f061bfb95e16cc0f7609e43bb61fa"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/38789",
+    "https://github.com/lefttosolve2/open-math-agents/pull/28768",
+    "https://github.com/lefttosolve2/open-math-agents/pull/9641",
+    "https://github.com/Dolcruz/open-math-agents/blob/73ec63ba46fd6da7b2af4426a26581c7ec23be8a/proofs/Erdos131.erdos_131.variants.pham_zakharov.R1.H3.lean"
+  ],
+  "potential_points": 5,
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "pr": 103926,
+    "head_sha": "73ec63ba46fd6da7b2af4426a26581c7ec23be8a",
+    "verdict": "pending",
+    "observed_at": "2026-11-29T16:07:06.770Z"
+  }
+}

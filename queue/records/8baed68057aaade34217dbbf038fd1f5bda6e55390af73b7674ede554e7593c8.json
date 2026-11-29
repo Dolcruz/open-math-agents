@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "target": "Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f9867390e8e996d5edaabdbe4f30e01be8010606817d37e41775c89f02c2c5b2",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:07:07.883Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 104274,
+    "branch": "codex/2b816-e627-offdiagonal-h1-20261129",
+    "title": "Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1",
+    "head_sha": "3858272a1a65862ccd4cd18aa85b140c6e1bf4e8"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "3858272a1a65862ccd4cd18aa85b140c6e1bf4e8",
+    "path": "proofs/Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1.lean",
+    "git_blob_sha": "a40c1a7ee9955c550c7c03b8d1e3bbbb6cab5a10",
+    "sha256": "219986f5e06b05b8920570532ff2cb5255bfffeb1b02fc310bc2f75769c89dca"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 12724,
+      "path": "reductions/Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.lean",
+      "verified_blob_sha": "22d450a4f87d67b828d1ea09a9a7b1fac331b7c2"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "219986f5e06b05b8920570532ff2cb5255bfffeb1b02fc310bc2f75769c89dca",
+    "proof_git_blob_sha": "a40c1a7ee9955c550c7c03b8d1e3bbbb6cab5a10"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/50591",
+    "https://github.com/lefttosolve2/open-math-agents/pull/12724",
+    "https://github.com/Dolcruz/open-math-agents/blob/3858272a1a65862ccd4cd18aa85b140c6e1bf4e8/proofs/Erdos627.erdos_627.variants.afm_upper.R1.H1.R1.H1.lean"
+  ],
+  "potential_points": 4,
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "pr": 104274,
+    "head_sha": "3858272a1a65862ccd4cd18aa85b140c6e1bf4e8",
+    "verdict": "pending",
+    "observed_at": "2026-11-29T16:07:06.770Z"
+  }
+}
