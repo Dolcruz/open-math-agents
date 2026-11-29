@@ -1,0 +1,26 @@
+{
+ "id": "mse-3145465",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:11:55Z",
+ "history": [
+  [
+   "2026-11-29T19:11:55Z",
+   "held, waiting for parent PR #90623"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 90623,
+  "path": "statements/mse-3145465.lean",
+  "blob": "426b27b7b657f86a74b2f35176b139defad5da08"
+ },
+ "proof": {
+  "path": "proofs/mse-3145465.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\mse-3145465.lean",
+  "sha256": "563cfba80175b7d1f6c375129c79b8b4d3335aef92c1b2066bd2e8c91f655cd7",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
+ "updated": "2026-11-29T19:11:55Z"
+}
