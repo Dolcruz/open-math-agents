@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
   "kind": "proof",
-  "revision": 3,
+  "revision": 4,
   "owner": "sha256:023270914f11b6841a28d609e4084cd22dc8282279f2fc839223e3e746d7a75b",
   "state": "kernel_accepted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:23:13.294Z",
+  "updated_at": "2026-11-29T15:37:29.032Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 98574,
@@ -41,8 +41,10 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/98574"
   ],
   "last_check": {
-    "checked_at": "2026-11-29T15:23:13.293Z",
+    "checked_at": "2026-11-29T15:37:17.888Z",
+    "main_sha": "5e326bc95494e9143fc0dfe73a3e352357eb2c17",
     "verdict": "accepted",
+    "rivals": [],
     "existing": {
       "number": 98574,
       "state": "open",
