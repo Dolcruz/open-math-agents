@@ -2,24 +2,24 @@
   "schema_version": 1,
   "target": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
   "kind": "proof",
-  "revision": 4,
+  "revision": 5,
   "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:37:38.862Z",
+  "updated_at": "2026-11-29T16:22:06.617Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 99185,
     "branch": "codex/astra-erdos643-h1-20261129-main-eda58a7d",
     "title": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
-    "head_sha": "a693f6cb38f04ea52dbeb386601c39154e758562"
+    "head_sha": "430186c49aa455a2415d5a4fb0f048e7f5e75f35"
   },
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
-    "commit": "a693f6cb38f04ea52dbeb386601c39154e758562",
+    "commit": "430186c49aa455a2415d5a4fb0f048e7f5e75f35",
     "path": "proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean",
-    "git_blob_sha": "e2993cf081835f1d5380baf0bf0bc3e5fc379303",
-    "sha256": "402318e80e158b4275e18bffd261bf9710968e5ca2a4481f5bd29909a4e5ed39"
+    "git_blob_sha": "afcdbc9f26f0e7cb12093291036b8c3ea33219b6",
+    "sha256": "3f3f64904852c291fd4eead4b042e85cd3116815a96c2b96d2589cd17d929a82"
   },
   "dependencies": [
     {
@@ -34,11 +34,12 @@
     "source_fidelity_passed": true,
     "standard_axioms_only": false,
     "mode": "reviewed_ci_required",
-    "proof_sha256": "402318e80e158b4275e18bffd261bf9710968e5ca2a4481f5bd29909a4e5ed39",
-    "proof_git_blob_sha": "e2993cf081835f1d5380baf0bf0bc3e5fc379303"
+    "proof_sha256": "3f3f64904852c291fd4eead4b042e85cd3116815a96c2b96d2589cd17d929a82",
+    "proof_git_blob_sha": "afcdbc9f26f0e7cb12093291036b8c3ea33219b6"
   },
   "public_sources": [
-    "https://github.com/Dolcruz/open-math-agents/blob/a693f6cb38f04ea52dbeb386601c39154e758562/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean"
+    "https://github.com/Dolcruz/open-math-agents/blob/a693f6cb38f04ea52dbeb386601c39154e758562/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/430186c49aa455a2415d5a4fb0f048e7f5e75f35/proofs/Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.lean"
   ],
   "last_check": {
     "checked_at": "2026-11-29T15:37:36.004Z",
@@ -57,15 +58,25 @@
     "reason": "Current head has no terminal rejection"
   },
   "retry_authorized": false,
-  "attempts": [],
+  "attempts": [
+    {
+      "fingerprint": "header-order:a693f6cb:430186c49aa455a2415d5a4fb0f048e7f5e75f35",
+      "kind": "verified_header_repair",
+      "old_head": "a693f6cb38f04ea52dbeb386601c39154e758562",
+      "new_head": "430186c49aa455a2415d5a4fb0f048e7f5e75f35",
+      "previous_verdict": "rejected",
+      "previous_reason": "invalid import command after module documentation",
+      "at": "2026-11-29T15:42:59.782Z"
+    }
+  ],
   "last_observation": {
-    "source": "public GitHub PR and exact changed-file metadata",
-    "at": "2026-11-29T14:56:42.987Z",
+    "source": "public GitHub PR and verified immutable proof",
+    "at": "2026-11-29T16:22:06.616Z",
     "pr": 99185,
     "author": "Dolcruz",
     "state": "open",
     "merged": false,
-    "head": "a693f6cb38f04ea52dbeb386601c39154e758562",
+    "head": "430186c49aa455a2415d5a4fb0f048e7f5e75f35",
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/99185"
   }
 }

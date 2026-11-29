@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H3",
   "kind": "proof",
-  "revision": 2,
+  "revision": 3,
   "owner": "sha256:f59b10344486ffd285e5bd0c7138e0a150bacd1b2d62d77a3d274dab93678101",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T16:20:26.789Z",
+  "updated_at": "2026-11-29T16:22:06.617Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 105672,
@@ -41,18 +41,19 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/105672",
     "https://github.com/lefttosolve2/open-math-agents/pull/34757",
     "https://github.com/lefttosolve2/open-math-agents/pull/18406",
-    "https://github.com/lefttosolve2/open-math-agents/blob/2a34633a6b384c62de81c2f73cdcd3d6add1e50e/proofs/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.lean"
+    "https://github.com/lefttosolve2/open-math-agents/blob/2a34633a6b384c62de81c2f73cdcd3d6add1e50e/proofs/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/bc92b44a077682c8116a4c73707438250ff18548/proofs/Erdos470.erdos_470.variants.odd_weird_prime_div.R2.H2.R1.H4.R1.H2.R1.H3.lean"
   ],
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
-    "at": "2026-11-29T16:15:38.251859+00:00",
-    "source": "github_pr_metadata",
+    "source": "public GitHub PR and verified immutable proof",
+    "at": "2026-11-29T16:22:06.617Z",
     "pr": 105672,
-    "head_sha": "bc92b44a077682c8116a4c73707438250ff18548",
+    "author": "Dolcruz",
     "state": "open",
     "merged": false,
-    "author": "Dolcruz",
-    "changed_files": 1
+    "head": "bc92b44a077682c8116a4c73707438250ff18548",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/105672"
   }
 }

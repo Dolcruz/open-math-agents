@@ -2,24 +2,24 @@
   "schema_version": 1,
   "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
   "kind": "proof",
-  "revision": 3,
+  "revision": 4,
   "owner": "sha256:284d17213fc104deb7ae0fc3bee9c2fb7fbbe4e54cac6be2041b0d6dd5b7c1a9",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:39:37.133Z",
+  "updated_at": "2026-11-29T16:22:06.617Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 99043,
     "branch": "codex/astra-kaplansky-h2-20261129-main-eda58a7d",
     "title": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
-    "head_sha": "6b08ae692f88bca2a0d7ae22cf9850dace66f339"
+    "head_sha": "77aec41f09296a2764353f68db7a427244c6400b"
   },
   "artifact": {
     "repository": "Dolcruz/open-math-agents",
-    "commit": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+    "commit": "77aec41f09296a2764353f68db7a427244c6400b",
     "path": "proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean",
-    "git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34",
-    "sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde"
+    "git_blob_sha": "03ab0bd3ae4ba63a44719ad0fdacff64cc414bcb",
+    "sha256": "bceaa2a08a70914eba5bde038c09c96f953bd21785b81952ddab9a7bb29a8fbd"
   },
   "dependencies": [
     {
@@ -34,11 +34,12 @@
     "source_fidelity_passed": true,
     "standard_axioms_only": false,
     "mode": "reviewed_ci_required",
-    "proof_sha256": "9a50df0b06c321a599a5468ec64977c1565af0f1678e0b6a9124185aa6fe6bde",
-    "proof_git_blob_sha": "ce6278055f018471bb32a97d0739bde5cadede34"
+    "proof_sha256": "bceaa2a08a70914eba5bde038c09c96f953bd21785b81952ddab9a7bb29a8fbd",
+    "proof_git_blob_sha": "03ab0bd3ae4ba63a44719ad0fdacff64cc414bcb"
   },
   "public_sources": [
-    "https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean"
+    "https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean",
+    "https://github.com/Dolcruz/open-math-agents/blob/77aec41f09296a2764353f68db7a427244c6400b/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean"
   ],
   "last_check": {
     "checked_at": "2026-11-29T15:39:33.791Z",
@@ -57,15 +58,27 @@
     "reason": "Current head has no terminal rejection"
   },
   "retry_authorized": false,
-  "attempts": [],
+  "attempts": [
+    {
+      "fingerprint": "header-order:6b08ae69:77aec41f09296a2764353f68db7a427244c6400b",
+      "kind": "verified_header_repair_branch",
+      "new_head": "77aec41f09296a2764353f68db7a427244c6400b",
+      "proof_blob": "03ab0bd3ae4ba63a44719ad0fdacff64cc414bcb",
+      "proof_sha256": "bceaa2a08a70914eba5bde038c09c96f953bd21785b81952ddab9a7bb29a8fbd",
+      "observed_pr_head": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+      "awaiting_pr_metadata_refresh": false,
+      "at": "2026-11-29T15:42:59.782Z",
+      "verified_pr_head": "77aec41f09296a2764353f68db7a427244c6400b"
+    }
+  ],
   "last_observation": {
-    "source": "public GitHub PR and exact changed-file metadata",
-    "at": "2026-11-29T14:56:13.945Z",
+    "source": "public GitHub PR and verified immutable proof",
+    "at": "2026-11-29T16:22:06.616Z",
     "pr": 99043,
     "author": "Dolcruz",
     "state": "open",
     "merged": false,
-    "head": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+    "head": "77aec41f09296a2764353f68db7a427244c6400b",
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/99043"
   }
 }
