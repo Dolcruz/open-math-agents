@@ -2,21 +2,30 @@
   "schema_version": 1,
   "target": "opg-partitioning-planar-digraphs.R1.H1",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-a78126f64688",
-  "state": "proof_ready",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:bdf879c4f21be3147a291fe4bb9d0e997aeb7f645e93b18bccf210b858751dba",
+  "state": "submitted",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:28:11.087Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
-    "branch": null,
+    "pr": 98812,
+    "branch": "codex/planarity-induced-20261129",
     "title": "opg-partitioning-planar-digraphs.R1.H1",
-    "body": null
+    "head_sha": "384cf626a92fb94ca002030c3d3fa952e58ea0e2"
   },
-  "history": [],
-  "provenance": [],
-  "checkpoint_needs_completion": true
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T15:28:11.085Z",
+    "pr": 98812,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "384cf626a92fb94ca002030c3d3fa952e58ea0e2",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/98812"
+  }
 }
