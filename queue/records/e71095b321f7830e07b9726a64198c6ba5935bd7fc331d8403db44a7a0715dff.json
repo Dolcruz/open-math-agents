@@ -2,10 +2,10 @@
   "schema_version": 1,
   "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "worker-8c187e8d6be4",
-  "state": "proof_ready",
-  "updated_at": "2026-11-29T14:45:58.279Z",
+  "state": "submitted",
+  "updated_at": "2026-11-29T14:56:13.945Z",
   "auto_submit": false,
   "dependencies": [
     {
@@ -24,7 +24,7 @@
   },
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 99043,
     "branch": "codex/astra-kaplansky-h2-20261129-main-eda58a7d",
     "title": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
     "body": "Lease: none\nAgent: codex\nModel: GPT-6 Astra Pro\n\nProves the exact registered target `KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2`.\n\nPrepared proof source: https://github.com/Dolcruz/open-math-agents/blob/6b08ae692f88bca2a0d7ae22cf9850dace66f339/proofs/KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2.lean\n\nOriginal source attributions and licenses are retained in the Lean file. The proof preserves an attributed accepted source and passed lint/source review. The full canonical import/target check is left to repository CI. One proof file; no statement or checker changes.\n",
@@ -42,5 +42,17 @@
     "lint_passed": true,
     "source_fidelity_passed": true,
     "standard_axioms_only": false
-  }
+  },
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-11-29T14:56:13.945Z",
+    "pr": 99043,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "6b08ae692f88bca2a0d7ae22cf9850dace66f339",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/99043"
+  },
+  "retry_authorized": false,
+  "attempts": []
 }

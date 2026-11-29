@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:53:39.143Z",
+  "generated_at": "2026-11-29T14:56:13.945Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -390,11 +390,12 @@
     {
       "target": "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture.R1.H2",
       "path": "queue/records/e71095b321f7830e07b9726a64198c6ba5935bd7fc331d8403db44a7a0715dff.json",
-      "state": "proof_ready",
-      "pr": null,
+      "state": "submitted",
+      "pr": 99043,
       "parent_prs": [
         9836
-      ]
+      ],
+      "other_prs": []
     },
     {
       "target": "LegendreConjecture.legendre_conjecture.ferreira_large_n.R2.H2",
