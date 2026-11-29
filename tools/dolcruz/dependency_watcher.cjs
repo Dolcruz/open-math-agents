@@ -205,8 +205,28 @@ async function currentVerdict(api,pr) {
   const jobs=await allPages(api,`${UPSTREAM}/actions/runs/${run.id}/jobs?filter=latest`,'jobs');
   const steps=jobs.flatMap(j=>j.steps||[]);
   if(run.conclusion==='success' && ['Compile and audit axioms','Fail unless accepted'].every(n=>steps.some(s=>s.name===n&&s.conclusion==='success')))return 'accepted';
-  if(run.conclusion==='failure' && steps.some(s=>['Exactly one new file under proofs/, reductions/ or statements/','Already on main? (a duplicate is turned away before minutes of compiling)','Lint (before anything compiles)','Compile and audit axioms','Fail unless accepted'].includes(s.name)&&s.conclusion==='failure'))return 'rejected';
+  // A red compile step can be a killed runner (for example SIG143), and the
+  // final gate rejects infrastructure FAULT as well as mathematical REJECTED.
+  // Read the official terminal diagnostic from its own logging step before
+  // treating a competing proof as rejected at this head.
+  if(run.conclusion==='failure' && steps.some(s=>s.name==='Fail unless accepted'&&s.conclusion==='failure') && !steps.some(s=>s.name==='Compile and audit axioms'&&s.conclusion==='failure')) {
+    for(const job of jobs.filter(j=>(j.steps||[]).some(s=>s.name==='Record PR number'&&s.conclusion==='success'))) {
+      try {
+        const value=await api.call('mcp__codex_apps__github_fetch_workflow_job_logs',{repo_full_name:UPSTREAM,job_id:job.id});
+        const log=typeof value==='string'?value:(value?.logs||value?.log||value?.text||value?.content);
+        if(typeof log==='string'&&canonicalLogVerdict(log,pr.number)==='rejected')return 'rejected';
+      } catch(_) { /* Unknown is preserved when logs are missing or rate limited. */ }
+    }
+  }
   return 'unknown';
+}
+function canonicalLogVerdict(log,prNumber) {
+  const start=new RegExp('(?:^|\\n)(?:\\d{4}-\\d{2}-\\d{2}T[^ ]+\\s+)?##\\[group\\]Run echo ["\']?'+prNumber+'["\']? > pr\\.txt');
+  const match=start.exec(log);if(!match)return 'unknown';
+  const tail=log.slice(match.index+match[0].length),next=tail.indexOf('##[group]'),section=next<0?tail:tail.slice(0,next);
+  const actual=section.split('\n').map(line=>line.replace(/^\d{4}-\d{2}-\d{2}T\S+\s+/,'').trim()).filter(line=>/^(?:rejected|fault|accepted) - /.test(line));
+  if(actual.length!==1)return 'unknown';
+  return actual[0].split(' - ',1)[0];
 }
 async function rivalSearch(api,r) {
   const q=`repo:${UPSTREAM} is:pr \"${r.target}\" in:title`;
@@ -471,4 +491,4 @@ async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=n
   }
   return {applied:apply,queue_commit:snapshot.head,checked:selected.length,actions,admissions,results};
 }
-module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict,reductionClosure,admitOwnPr};
+module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict,canonicalLogVerdict,reductionClosure,admitOwnPr};
