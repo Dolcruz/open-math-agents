@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Constant7a.c7a_lt_14_797075.R2.H1",
   "kind": "proof",
-  "revision": 3,
+  "revision": 4,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
   "state": "proof_ready",
-  "auto_submit": false,
-  "updated_at": "2026-11-29T17:15:07.416Z",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T19:21:20.626Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
@@ -70,9 +70,43 @@
     "reason": "Browser POST timeout reconciled as no PR by repeated complete exact-branch all-state reads and exact-target search. No second POST. Fresh eligibility then failed with HTTP429/transport closure. Automatic approval review rejected enabling auto_submit while these checks were unavailable; auto_submit is false."
   },
   "last_decision": {
-    "action": "blocked",
-    "reason": "Retain immutable proof; publication is held until fresh complete eligibility evidence is established and the hold is deliberately released"
+    "action": "browser_publication",
+    "reason": "Fresh complete exact-target, dependency, recursive closure, source and own-branch checks passed.",
+    "evidence": {
+      "checked_at": "2026-11-29T19:20:48.121Z",
+      "main_sha": "4b8f4acb6016d2174c0d4d87b1a818a1b8ca989b",
+      "proof_on_main": false,
+      "parents_ready": true,
+      "dependencies": [
+        {
+          "pr": 15860,
+          "path": "reductions/Constant7a.c7a_lt_14_797075.R2.lean",
+          "blob": "d0fd46a77aaaa0f3f3e2e0bf9f8724f1f8063bbd",
+          "merged": true,
+          "merge_commit": "b55ff1d711c009f9ddcf82272f0b0ab81cf776ea"
+        }
+      ],
+      "closure": {
+        "state": "open",
+        "checked_reductions": [],
+        "tree": "e470dc503b6d150b90a83cbd94624dd5eea67ffd"
+      },
+      "source_ready": true,
+      "search_complete": true,
+      "rivals": [],
+      "release_ready": true,
+      "own_branch_prs": 0,
+      "branch": "412534f0f355d1f27b861a3b751bf8f43448522b"
+    }
   },
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "connector_lock": {
+    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:c7:2026-11-29T19:21:17.061Z",
+    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+    "stage": "publishing",
+    "acquired_at": "2026-11-29T19:21:20.626Z",
+    "expires_at": null,
+    "intended_head": "412534f0f355d1f27b861a3b751bf8f43448522b"
+  }
 }
