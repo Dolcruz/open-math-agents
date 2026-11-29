@@ -2,14 +2,14 @@
   "schema_version": 1,
   "target": "UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1",
   "kind": "proof",
-  "revision": 2,
+  "revision": 3,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-  "state": "proof_ready",
-  "auto_submit": true,
-  "updated_at": "2026-11-29T19:41:01.979Z",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T19:42:19.213Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
-    "pr": null,
+    "pr": 114972,
     "branch": "codex/bb7-union-h1-20261129",
     "title": "UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1",
     "head_sha": "50d14231535282d19b015b5a3b7515462ac9098b"
@@ -41,33 +41,19 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/23747",
     "https://github.com/Dolcruz/open-math-agents/blob/50d14231535282d19b015b5a3b7515462ac9098b/proofs/UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1.lean"
   ],
-  "manual_publication_hold": {
-    "reason": "active_agent_handoff",
-    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  "last_action": {
+    "action": "submitted",
+    "pr": 114972,
+    "head": "50d14231535282d19b015b5a3b7515462ac9098b",
+    "branch": "codex/bb7-union-h1-20261129",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/114972",
+    "at": "2026-11-29T19:42:19.212Z",
+    "verified_exact_one_file": true
   },
   "last_decision": {
-    "action": "browser_publication",
-    "reason": "Exact artifact, complete source review and fresh canonical eligibility passed.",
-    "evidence": {
-      "checked_at": "2026-11-29 19:38:25 UTC",
-      "main_sha": "9dc8f69db1ea985f66d5c4a18f5cedd2b5e439eb",
-      "proof_absent": true,
-      "parent_pr": 23747,
-      "parent_blob": "69b870a6bf6bafa597a9c416ab564875397b018d",
-      "closure": "open",
-      "reduction_tree": "16959395f478df6318972cd8de5bbe912dc7e4ea",
-      "rivals": [],
-      "own_branch_prs": []
-    }
+    "action": "pending",
+    "reason": "Submitted exact immutable proof; full canonical Lean/axiom CI required."
   },
   "retry_authorized": false,
-  "attempts": [],
-  "connector_lock": {
-    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:union:2026-11-29T19:40:59.464Z",
-    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
-    "stage": "publishing",
-    "acquired_at": "2026-11-29T19:41:01.978Z",
-    "expires_at": null,
-    "intended_head": "50d14231535282d19b015b5a3b7515462ac9098b"
-  }
+  "attempts": []
 }
