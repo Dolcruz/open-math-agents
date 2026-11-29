@@ -2,23 +2,38 @@
   "schema_version": 1,
   "target": "Green14.W_3_17.R2.H2.R1.H3",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:39:19.058Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 95098,
     "branch": null,
-    "title": "Prove Green14.W_3_17.R2.H2.R1.H3",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/95098"
+    "title": "Green14.W_3_17.R2.H2.R1.H3",
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:39:12.861Z",
+    "main_sha": "387e7a4e6f70abe73d2e4215c40ca8a83e436272",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 95098,
+      "state": "open",
+      "merged": false,
+      "head": "feb962ce0764d303fc509ec6417d62394efb2543",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/95098"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
