@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "target": "UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "proof_ready",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T19:41:01.979Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/bb7-union-h1-20261129",
+    "title": "UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1",
+    "head_sha": "50d14231535282d19b015b5a3b7515462ac9098b"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "50d14231535282d19b015b5a3b7515462ac9098b",
+    "path": "proofs/UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1.lean",
+    "git_blob_sha": "375033adbd8002cebe9025b142c608422b533ce5",
+    "sha256": "70f7c50d059acc16c73372b8d61b9b10b3482f57eb528ecfd6425d42101a26ce"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 23747,
+      "path": "reductions/UnionClosed.union_closed.variants.univ_card.R1.H2.R1.lean",
+      "verified_blob_sha": "69b870a6bf6bafa597a9c416ab564875397b018d"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "70f7c50d059acc16c73372b8d61b9b10b3482f57eb528ecfd6425d42101a26ce",
+    "proof_git_blob_sha": "375033adbd8002cebe9025b142c608422b533ce5"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/13977",
+    "https://github.com/lefttosolve2/open-math-agents/pull/23747",
+    "https://github.com/Dolcruz/open-math-agents/blob/50d14231535282d19b015b5a3b7515462ac9098b/proofs/UnionClosed.union_closed.variants.univ_card.R1.H2.R1.H1.lean"
+  ],
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  },
+  "last_decision": {
+    "action": "browser_publication",
+    "reason": "Exact artifact, complete source review and fresh canonical eligibility passed.",
+    "evidence": {
+      "checked_at": "2026-11-29 19:38:25 UTC",
+      "main_sha": "9dc8f69db1ea985f66d5c4a18f5cedd2b5e439eb",
+      "proof_absent": true,
+      "parent_pr": 23747,
+      "parent_blob": "69b870a6bf6bafa597a9c416ab564875397b018d",
+      "closure": "open",
+      "reduction_tree": "16959395f478df6318972cd8de5bbe912dc7e4ea",
+      "rivals": [],
+      "own_branch_prs": []
+    }
+  },
+  "retry_authorized": false,
+  "attempts": [],
+  "connector_lock": {
+    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:union:2026-11-29T19:40:59.464Z",
+    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+    "stage": "publishing",
+    "acquired_at": "2026-11-29T19:41:01.978Z",
+    "expires_at": null,
+    "intended_head": "50d14231535282d19b015b5a3b7515462ac9098b"
+  }
+}
