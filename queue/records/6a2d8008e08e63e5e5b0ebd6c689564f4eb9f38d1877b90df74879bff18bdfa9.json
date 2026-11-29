@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
   "state": "proof_ready",
-  "auto_submit": false,
-  "updated_at": "2026-11-29T19:13:30.418Z",
+  "auto_submit": true,
+  "updated_at": "2026-11-29T19:32:11.840Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": null,
@@ -46,9 +46,42 @@
     "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
   },
   "last_decision": {
-    "action": "prepared_for_browser",
-    "reason": "Known-result positive step. Exact immutable artifact, official lint and independent mathematical/source review pass. Full canonical Lean and axiom CI required. Publication held pending final current eligibility checks."
+    "action": "browser_publication",
+    "reason": "Fresh exact-target, parent, recursive closure, immutable source and own-branch gates passed.",
+    "evidence": {
+      "checked_at": "2026-11-29T19:31:34.616Z",
+      "main_sha": "c1b9e2774a7480870bb99f45865c3ffc1d13e59a",
+      "proof_on_main": false,
+      "parents_ready": true,
+      "dependencies": [
+        {
+          "pr": 18326,
+          "path": "reductions/RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.lean",
+          "blob": "599496e823e62e76206d24b9cd83ce7046cbc2ac",
+          "merged": true,
+          "merge_commit": "2c8cfc8903c207bebc69b453267ef822b28ec3b4"
+        }
+      ],
+      "closure": {
+        "state": "open",
+        "checked_reductions": []
+      },
+      "source_ready": true,
+      "search_complete": true,
+      "rivals": [],
+      "release_ready": true,
+      "own_branch_prs": 0,
+      "branch": "37ec6a2926f20c7eaec4ee2db0eff163fd11442e"
+    }
   },
   "retry_authorized": false,
-  "attempts": []
+  "attempts": [],
+  "connector_lock": {
+    "token": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068:ramsey:2026-11-29T19:32:07.433Z",
+    "actor": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+    "stage": "publishing",
+    "acquired_at": "2026-11-29T19:32:11.840Z",
+    "expires_at": null,
+    "intended_head": "37ec6a2926f20c7eaec4ee2db0eff163fd11442e"
+  }
 }
