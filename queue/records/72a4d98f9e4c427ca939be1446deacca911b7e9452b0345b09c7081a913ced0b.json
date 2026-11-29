@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R4.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
-  "state": "submitted",
+  "state": "merged",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:34:16.088Z",
+  "updated_at": "2026-11-29T15:53:58.648Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 73778,
@@ -17,20 +17,18 @@
   "dependencies": [],
   "public_sources": [],
   "last_check": {
-    "checked_at": "2026-11-29T15:34:11.080Z",
-    "verdict": "unknown",
+    "checked_at": "2026-11-29T15:53:56.043Z",
     "rivals": [],
     "existing": {
       "number": 73778,
-      "state": "open",
-      "merged": false,
+      "state": "closed",
+      "merged": true,
       "head": "16fc5d7b3f35219fb273082dc9595cab1fa2aaee",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/73778"
     }
   },
   "last_decision": {
-    "action": "pending",
-    "reason": "Current head has no terminal rejection"
+    "action": "merged"
   },
   "retry_authorized": false,
   "attempts": [],
