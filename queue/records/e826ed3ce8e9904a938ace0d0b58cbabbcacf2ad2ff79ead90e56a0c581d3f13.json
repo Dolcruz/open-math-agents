@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a179831",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:74003644676e1db00e9bd1f91b38c0d54f2d4dcdeb5fb6af8209f902191190be",
+  "state": "waiting_statement",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T18:29:05.754Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/lts-a179831-verified-20261129",
+    "title": "oeis-a179831",
+    "head_sha": null
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "c207d056f1fc6324e314e4591d1790440fdf0f77",
+    "path": "proofs/oeis-a179831.lean",
+    "git_blob_sha": "1de8660dbdb22fadf2f9fd26755df7a583348968",
+    "sha256": "04955b1c0810b6728dba50395f382eaac178d546c7b106447b8b9d4672e77c01"
+  },
+  "dependencies": [],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "04955b1c0810b6728dba50395f382eaac178d546c7b106447b8b9d4672e77c01",
+    "proof_git_blob_sha": "1de8660dbdb22fadf2f9fd26755df7a583348968"
+  },
+  "public_sources": [
+    "https://github.com/Dolcruz/open-math-agents/blob/51228eae733752192531873ea19a8d8504e9885f/statements/oeis-a179831.lean",
+    "https://github.com/Dolcruz/open-math-agents/tree/c207d056f1fc6324e314e4591d1790440fdf0f77/validation",
+    "https://github.com/lefttosolve2/open-math-agents/pull/86804"
+  ]
+}

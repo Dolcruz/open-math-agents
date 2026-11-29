@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a389364",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:3841ff2a7c278b80725b2395d2e2b086b264b2c16df38bf7718ca34736ff480e",
+  "state": "needs_validation",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T18:29:05.754Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "oeis-a389364",
+    "head_sha": null
+  },
+  "dependencies": [],
+  "public_sources": [
+    "https://github.com/Dolcruz/open-math-agents/tree/e91660c2ec371803b6d8c3d7af2bcf4c8bff4c46/research/dolcruz/a389364-20261129"
+  ]
+}
