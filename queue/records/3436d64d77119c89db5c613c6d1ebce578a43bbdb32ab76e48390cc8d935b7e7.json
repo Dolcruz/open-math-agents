@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "target": "Constant7a.c7a_lt_14_797075.R2.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "proof_ready",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:54:34.310Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/bb7-constant7a-r2-h1-20261129",
+    "title": "Constant7a.c7a_lt_14_797075.R2.H1",
+    "head_sha": "412534f0f355d1f27b861a3b751bf8f43448522b"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "412534f0f355d1f27b861a3b751bf8f43448522b",
+    "path": "proofs/Constant7a.c7a_lt_14_797075.R2.H1.lean",
+    "git_blob_sha": "8e9cd432c40043d040aefad2b4624cabb8d82dce",
+    "sha256": "15343f7a1fbb7a19a1878928187e5fc8c706a3172f49dddd7a931e48183b35c0"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 15860,
+      "path": "reductions/Constant7a.c7a_lt_14_797075.R2.lean",
+      "verified_blob_sha": "d0fd46a77aaaa0f3f3e2e0bf9f8724f1f8063bbd"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "15343f7a1fbb7a19a1878928187e5fc8c706a3172f49dddd7a931e48183b35c0",
+    "proof_git_blob_sha": "8e9cd432c40043d040aefad2b4624cabb8d82dce"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/18651",
+    "https://github.com/lefttosolve2/open-math-agents/pull/17103",
+    "https://github.com/lefttosolve2/open-math-agents/pull/15860",
+    "https://github.com/Dolcruz/open-math-agents/blob/412534f0f355d1f27b861a3b751bf8f43448522b/proofs/Constant7a.c7a_lt_14_797075.R2.H1.lean"
+  ],
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  },
+  "last_decision": {
+    "action": "prepared_for_browser",
+    "reason": "Known-result step; exact adapter and accepted cores independently reviewed. Official kernel/axiom CI still required."
+  },
+  "retry_authorized": false,
+  "attempts": []
+}
