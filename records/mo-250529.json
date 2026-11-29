@@ -1,0 +1,26 @@
+{
+ "id": "mo-250529",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T18:55:16Z",
+ "history": [
+  [
+   "2026-11-29T18:55:16Z",
+   "held, waiting for parent PR #111492"
+  ]
+ ],
+ "state": "held",
+ "auto_submit": true,
+ "parent": {
+  "pr": 111492,
+  "path": "statements/mo-250529.lean",
+  "blob": "c7b04dce0c0beb36d715909183de93ea39b25306"
+ },
+ "proof": {
+  "path": "proofs/mo-250529.lean",
+  "artifact": "C:\\Users\\pfist\\lts-claude\\queue\\artifacts\\mo-250529.lean",
+  "sha256": "5e683aa37a64cfffa6c8d97f956e87c36d8188ed53e398b27bceb0ab5564a344",
+  "checked": "local kernel check against the exact parent file (tools/check.py)"
+ },
+ "note": "owner claude-ed0e; own statement PR 111492; disproof kernel-checked locally 19:48 CET",
+ "updated": "2026-11-29T18:55:16Z"
+}
