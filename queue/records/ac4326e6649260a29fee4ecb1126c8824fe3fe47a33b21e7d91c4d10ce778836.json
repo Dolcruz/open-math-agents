@@ -2,23 +2,38 @@
   "schema_version": 1,
   "target": "OeisA38098.conjecture2.R2.H1",
   "kind": "proof",
-  "revision": 0,
-  "owner": "worker-02fd40488920",
-  "state": "submitted",
-  "updated_at": "2026-11-29T14:30:06.087704+00:00",
+  "revision": 1,
+  "owner": "sha256:f0e81d1742058d64dcb5d57842d4b2f9883dc3c26102a5d71a86d00f2d0de507",
+  "state": "kernel_accepted",
   "auto_submit": false,
-  "dependencies": [],
-  "artifact": null,
+  "updated_at": "2026-11-29T15:42:20.584Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 83675,
     "branch": null,
     "title": "OeisA38098.conjecture2.R2.H1",
-    "body": null,
-    "url": "https://github.com/lefttosolve2/open-math-agents/pull/83675"
+    "head_sha": null
   },
-  "history": [],
-  "provenance": [],
+  "dependencies": [],
+  "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:42:15.711Z",
+    "main_sha": "5c83f3d4566803b9a6107f5d184a795b8ca1db9f",
+    "verdict": "accepted",
+    "rivals": [],
+    "existing": {
+      "number": 83675,
+      "state": "open",
+      "merged": false,
+      "head": "d3a066265962097d17312e2620854964c21d9936",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83675"
+    }
+  },
+  "last_decision": {
+    "action": "accepted"
+  },
+  "retry_authorized": false,
+  "attempts": [],
   "last_observation": {
     "source": "public GitHub search",
     "state": "open",
