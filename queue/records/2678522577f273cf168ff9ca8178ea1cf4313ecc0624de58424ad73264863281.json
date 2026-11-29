@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a320494",
+  "kind": "proof",
+  "revision": 2,
+  "owner": "sha256:16e26fc75c88373bcf234e69893ca9f039c2a9daf96fd145a26076400ce252a9",
+  "state": "waiting_dependency",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:53:31.389Z",
+  "auto_submit_after_release": true,
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": null,
+    "title": "oeis-a320494",
+    "head_sha": "c135178bda53e5c32b70fd552200b628c952de26"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "c135178bda53e5c32b70fd552200b628c952de26",
+    "path": "proofs/oeis-a320494.lean",
+    "git_blob_sha": "e2d7333819f30b97ff3513383d68f16dd242acec",
+    "sha256": "40e1a1ac9fe1256800d8bc1cdbcd0fa1c8c1fb2bee517e6c7b9d5f9e0265d9a7"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 94070,
+      "path": "statements/oeis-a320494.lean",
+      "verified_blob_sha": "c1b5fd6fdc8f99fb586a8508e42d626f0f9d2dea",
+      "verified_sha256": "a15d45f3d5aa801f2ecc2fb8451e19990087b4f72a9025665efecb00f5718012"
+    }
+  ],
+  "release_after_prs": [
+    94070
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": true,
+    "mode": "standalone_kernel",
+    "proof_sha256": "40e1a1ac9fe1256800d8bc1cdbcd0fa1c8c1fb2bee517e6c7b9d5f9e0265d9a7",
+    "proof_git_blob_sha": "e2d7333819f30b97ff3513383d68f16dd242acec"
+  },
+  "public_sources": [
+    "https://github.com/oeis/oeisdata/blob/main/seq/A320/A320494.seq",
+    "https://github.com/lefttosolve2/open-math-agents/pull/94070",
+    "https://github.com/lefttosolve2/open-math-agents/pull/98037",
+    "https://github.com/lefttosolve2/open-math-agents/pull/38552",
+    "https://github.com/lefttosolve2/open-math-agents/pull/38756"
+  ],
+  "retry_authorized": false,
+  "attempts": [],
+  "additional_own_prs": []
+}
