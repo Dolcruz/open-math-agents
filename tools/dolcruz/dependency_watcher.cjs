@@ -101,6 +101,8 @@ function decide(r, e) {
   if(!r.submission_authorized) return {action:e.existing?'needs_repair':'tracked',reason:'Proof publication has not been authorized in this record'};
   validateRecord(r);
   if(!e.parents_ready) return {action:'waiting_dependency',reason:e.parent_issue || 'Parent has not merged or checked dependency blob is absent'};
+  if(e.closure?.state==='solved') return {action:'superseded',reason:'Target is already closed through a fully proved reduction',closure:e.closure};
+  if(e.closure?.state!=='open') return {action:'blocked',reason:'Complete reduction-closure eligibility was not established'};
   if(!e.source_ready) return {action:'blocked',reason:'Prepared immutable proof blob changed or cannot be verified'};
   if(!e.search_complete) return {action:'blocked',reason:'Exact-target rival search incomplete or unavailable'};
   if((e.rivals||[]).length) return {action:'waiting_competitor',reason:'An exact-target PR is open or merged',rivals:e.rivals};
@@ -147,7 +149,7 @@ class GitQueue {
     const index=file?JSON.parse(base64text(file.content)):{records:[]};
     if(!Array.isArray(index.records))throw new Error('Unrecognized queue index');
     const data={schema:1,records:{},index};
-    const rows=index.records.filter(i=>!selection || (!selection.targets||selection.targets.includes(i.target))&&(!selection.prNumbers||selection.prNumbers.includes(i.pr)||(i.parent_prs||[]).some(p=>selection.prNumbers.includes(p))));
+    const rows=index.records.filter(i=>!selection || (!selection.targets||selection.targets.includes(i.target))&&(!selection.prNumbers||selection.prNumbers.includes(i.pr)||(i.parent_prs||[]).some(p=>selection.prNumbers.includes(p))||(i.other_prs||[]).some(p=>selection.prNumbers.includes(p))));
     // A webhook normally selects one PR and its children, avoiding a full queue
     // scan. Full reconciliation remains explicit and bounded by connector quota.
     for(const row of rows){
@@ -170,7 +172,7 @@ class GitQueue {
         if(JSON.stringify(r)===JSON.stringify(data.records[target]))continue;
         const path=r._record_path||`queue/records/${sha256(target)}.json`,raw=internalToCanonical(r);
         files.push({path,mode:'100644',type:'blob',content:JSON.stringify(raw,null,2)+'\n'});
-        const row={target,path,state:raw.state,pr:raw.submission.pr,parent_prs:raw.dependencies.map(d=>d.parent_pr).filter(Boolean)};
+        const row={target,path,state:raw.state,pr:raw.submission.pr,parent_prs:raw.dependencies.map(d=>d.parent_pr).filter(Boolean),other_prs:raw.additional_own_prs||[]};
         const at=index.records.findIndex(i=>i.target===target);if(at<0)index.records.push(row);else index.records[at]=row;
       }
       if(!files.length)return null;
@@ -225,6 +227,48 @@ async function rivalSearch(api,r) {
   }
   return rivals;
 }
+function stripLeanComments(text) {
+  let out='',depth=0;
+  for(let i=0;i<text.length;i++) {
+    if(text.slice(i,i+2)==='/-'){depth++;i++;continue;}
+    if(depth && text.slice(i,i+2)==='-/'){depth--;i++;continue;}
+    if(depth)continue;
+    if(text.slice(i,i+2)==='--'){while(i<text.length&&text[i]!=='\n')i++;out+='\n';continue;}
+    out+=text[i];
+  }
+  if(depth)throw new Error('Unclosed Lean comment in registered reduction');
+  return out;
+}
+async function reductionClosure(api,target,mainSha,{maxNodes=80}={}) {
+  // R4 and later exist in historical data. Discover every actual reduction
+  // from the complete immutable Git subtree instead of assuming R1–R3 only.
+  const commit=await api.commit(UPSTREAM,mainSha),root=await api.get(`${UPSTREAM}/git/trees/${commit.tree.sha}`);
+  if(root.truncated)throw new Error('Main tree truncated; reduction eligibility unknown');
+  const dir=(root.tree||[]).find(x=>x.type==='tree'&&x.path==='reductions');
+  if(!dir)throw new Error('No canonical reductions directory');
+  const tree=await api.get(`${UPSTREAM}/git/trees/${dir.sha}`);
+  if(tree.truncated || !Array.isArray(tree.tree))throw new Error('Reduction index incomplete');
+  const memo=new Map();let visited=0;
+  async function closed(id,rootAbsent=false) {
+    if(memo.has(id))return memo.get(id);
+    if(++visited>maxNodes)return {state:'unknown',reason:'Reduction-closure traversal budget exceeded'};
+    if(!rootAbsent && await api.file(UPSTREAM,`proofs/${id}.lean`,mainSha,true)){const yes={state:'solved',proof:`proofs/${id}.lean`};memo.set(id,yes);return yes;}
+    const prefix=id+'.R',reductions=tree.tree.filter(x=>x.type==='blob'&&x.path.startsWith(prefix)&&/^\d+\.lean$/.test(x.path.slice(prefix.length)));
+    let unknown=null;
+    for(const item of reductions) {
+      const file=await api.file(UPSTREAM,'reductions/'+item.path,mainSha);
+      if(file.sha!==item.sha)throw new Error('Reduction file disagrees with immutable tree');
+      const text=stripLeanComments(base64text(file.content)),hs=[...text.matchAll(/\bdef\s+(H[1-4])\s*:\s*Prop\s*:=/g)].map(x=>x[1]);
+      if(hs.length<2 || hs.length>4 || new Set(hs).size!==hs.length){unknown={state:'unknown',reason:'Cannot parse all hypotheses of '+item.path};continue;}
+      const children=[];
+      for(const h of hs){const child=item.path.slice(0,-5)+'.'+h;children.push({target:child,...await closed(child)});}
+      if(children.every(c=>c.state==='solved')){const yes={state:'solved',reduction:'reductions/'+item.path,children};memo.set(id,yes);return yes;}
+      if(children.some(c=>c.state==='unknown'))unknown={state:'unknown',reason:'A descendant closure remains unknown',reduction:item.path};
+    }
+    const result=unknown||{state:'open',checked_reductions:reductions.map(x=>x.path)};memo.set(id,result);return result;
+  }
+  return closed(target,true);
+}
 async function evidence(api,r,{trackingOnly=false}={}) {
   const e={checked_at:new Date().toISOString(),search_complete:false,rivals:[]};
   if(!r.existing_pr && r.action_lock && ['publishing','ambiguous'].includes(r.action_lock.stage) && r.submission_branch) {
@@ -260,6 +304,8 @@ async function evidence(api,r,{trackingOnly=false}={}) {
     if(!ok){e.parents_ready=false;e.parent_issue=`Parent ${d.pr} must be merged and ${d.path} must retain checked blob ${d.blob}`;}
   }
   if(!e.parents_ready)return e;
+  e.closure=await reductionClosure(api,r.target,e.main_sha);
+  if(e.closure.state!=='open')return e;
   const source=await api.file(r.proof.repo,r.proof.path,r.proof.commit,true);
   e.source_ready=source?.sha===r.proof.blob && (!r.proof.sha256||sha256(base64text(source.content))===r.proof.sha256);
   if(!e.source_ready)return e;
@@ -271,7 +317,7 @@ function actionState(d) {
   return {accepted:'kernel_accepted',pending:'submitted',submit:'proof_ready',retry:'rejected',tracked:'tracked',blocked:'blocked'}[d.action]||d.action;
 }
 function compactEvidence(e) {
-  return {checked_at:e.checked_at,main_sha:e.main_sha,verdict:e.verdict,parent_issue:e.parent_issue,dependencies:e.dependencies,rivals:e.rivals,
+  return {checked_at:e.checked_at,main_sha:e.main_sha,verdict:e.verdict,parent_issue:e.parent_issue,dependencies:e.dependencies,closure:e.closure,rivals:e.rivals,
     existing:e.existing?{number:e.existing.number,state:e.existing.state,merged:e.existing.merged,head:e.existing.head?.sha,url:e.existing.html_url}:null};
 }
 
@@ -363,9 +409,55 @@ async function register(tools,records,{actor='agent',replace=false}={}) {
     return data;
   },`Register ${records.length} proof handoff(s)`,records.map(r=>r.target));
 }
-async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=null,prNumbers=null,maxActions=3}={}) {
-  const api=new Connector(tools),store=new GitQueue(api),snapshot=await store.load({targets,prNumbers});
-  const selected=Object.values(snapshot.data.records).filter(r=>!TERMINAL.has(r.state) && (!targets||targets.includes(r.target)) && (!prNumbers||prNumbers.includes(r.existing_pr)||(r.dependencies||[]).some(d=>prNumbers.includes(d.pr))));
+async function admitOwnPr(api,store,number) {
+  if(!Number.isInteger(number)||number<=0)throw new Error('Invalid triggering PR number');
+  const pr=await api.get(`${UPSTREAM}/pulls/${number}`,{fresh:true});
+  if(pr.user?.login!=='Dolcruz')return {pr:number,action:'external_parent_only'};
+  const files=await allPages(api,`${UPSTREAM}/pulls/${number}/files`);
+  if(files.length!==1) return {pr:number,action:'review_required',reason:'Own PR is not exactly one registered Lean file'};
+  const match=files[0].filename.match(/^(proofs|reductions|statements)\/(.+)\.lean$/);
+  if(!match||!TARGET.test(match[2]))return {pr:number,action:'review_required',reason:'Cannot identify exact canonical target'};
+  const target=match[2];let result;
+  await store.update(data=>{
+    let r=data.records[target];
+    if(r?.existing_pr&&r.existing_pr!==number) {
+      r._raw.additional_own_prs=[...new Set([...(r._raw.additional_own_prs||[]),number])];
+      result={pr:number,target,action:'review_duplicate',recorded_pr:r.existing_pr};return data;
+    }
+    if(r?.action_lock) {
+      const intended=r.action_lock.intended_head;
+      if(intended && (pr.head.sha!==intended || pr.head.ref!==r.submission_branch))throw new Error('Incoming own PR does not match active publication intent');
+      if(!intended)throw new Error('Research worker still owns an active publication reservation');
+      delete r.action_lock;
+    }
+    if(!r){
+      const raw={schema_version:1,target,kind:{proofs:'proof',reductions:'reduction',statements:'statement'}[match[1]],revision:0,owner:'worker-public-pr-discovery',state:'submitted',auto_submit:false,dependencies:[],artifact:null,submission:{repository:UPSTREAM,pr:null,branch:null,title:target,body:null},history:[],provenance:[]};
+      r=canonicalToInternal(raw,`queue/records/${sha256(target)}.json`);data.records[target]=r;
+    }
+    r.existing_pr=number;r.expected_head=pr.head.sha;r.submission_branch=pr.head.ref;r.submission_authorized=false;
+    r.state=pr.merged?'merged':pr.state==='closed'?'closed':'submitted';
+    r._raw.last_observation={source:'public GitHub PR and exact changed-file metadata',at:new Date().toISOString(),pr:number,author:'Dolcruz',state:pr.state,merged:pr.merged,head:pr.head.sha,url:pr.html_url};
+    result={pr:number,target,action:'registered',state:r.state};return data;
+  },`Track own PR ${number}`,[target]);
+  return result;
+}
+async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=null,prNumbers=null,maxActions=3,discoverOwn=false}={}) {
+  const api=new Connector(tools),store=new GitQueue(api);let snapshot=await store.load({targets,prNumbers});
+  const admissions=[];
+  if(apply) {
+    let candidates=prNumbers||[];
+    if(discoverOwn) {
+      const q=`repo:${UPSTREAM} is:pr is:open author:Dolcruz`;
+      const items=await allPages(api,`https://api.github.com/search/issues?q=${encodeURIComponent(q)}`,'items');
+      candidates=[...new Set([...candidates,...items.map(p=>p.number)])];
+    }
+    const known=new Set(snapshot.data.index.records.flatMap(r=>[r.pr,...(r.other_prs||[])].filter(Boolean)));
+    for(const number of candidates.filter(p=>!known.has(p))) {
+      try {admissions.push(await admitOwnPr(api,store,number));}catch(e){admissions.push({pr:number,action:'blocked',reason:e.message});}
+    }
+    if(admissions.some(x=>x.action==='registered'||x.action==='review_duplicate'))snapshot=await store.load({targets,prNumbers});
+  }
+  const selected=Object.values(snapshot.data.records).filter(r=>!TERMINAL.has(r.state) && (!targets||targets.includes(r.target)) && (!prNumbers||prNumbers.includes(r.existing_pr)||(r.dependencies||[]).some(d=>prNumbers.includes(d.pr))||(r._raw.additional_own_prs||[]).some(p=>prNumbers.includes(p))));
   const results=[];let actions=0;
   for(const r of selected) {
     try {
@@ -377,6 +469,6 @@ async function watchOnce(tools,{apply=false,actor='dependency-watcher',targets=n
       }
     } catch(err){results.push({target:r.target,action:'blocked',reason:err.message});}
   }
-  return {applied:apply,queue_commit:snapshot.head,checked:selected.length,actions,results};
+  return {applied:apply,queue_commit:snapshot.head,checked:selected.length,actions,admissions,results};
 }
-module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict};
+module.exports={UPSTREAM,FORK,BRANCH,QUEUE,unwrap,base64text,sha256,canonicalToInternal,internalToCanonical,validateRecord,decide,Connector,GitQueue,evidence,register,watchOnce,publish,currentVerdict,reductionClosure,admitOwnPr};
