@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "target": "Erdos128.erdos_128.R2.H2.R2.H1.R1.H1",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068",
+  "state": "proof_ready",
+  "auto_submit": false,
+  "updated_at": "2026-11-29T16:36:11.932Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": null,
+    "branch": "codex/bb7-e128-vega-h1-20261129",
+    "title": "Erdos128.erdos_128.R2.H2.R2.H1.R1.H1",
+    "head_sha": "91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4"
+  },
+  "artifact": {
+    "repository": "Dolcruz/open-math-agents",
+    "commit": "91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4",
+    "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H1.R1.H1.lean",
+    "git_blob_sha": "d8ceb147e9fddd8b95b6688532c0be9413ad2a28",
+    "sha256": "1d4ba16755705a5127cd8285212eb7b2b0ed6940a9f566c1b99984868f924057"
+  },
+  "dependencies": [
+    {
+      "parent_pr": 21105,
+      "path": "reductions/Erdos128.erdos_128.R2.H2.R2.H1.R1.lean",
+      "verified_blob_sha": "289bd883fac9275dfb20572626550ce9b42a20a0"
+    }
+  ],
+  "validation": {
+    "lint_passed": true,
+    "source_fidelity_passed": true,
+    "standard_axioms_only": false,
+    "mode": "reviewed_ci_required",
+    "proof_sha256": "1d4ba16755705a5127cd8285212eb7b2b0ed6940a9f566c1b99984868f924057",
+    "proof_git_blob_sha": "d8ceb147e9fddd8b95b6688532c0be9413ad2a28"
+  },
+  "public_sources": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/23200",
+    "https://github.com/lefttosolve2/open-math-agents/pull/21105",
+    "https://github.com/Dolcruz/open-math-agents/blob/91e239bd07900b8c1c0e8a0877f7d8e19c63a1d4/proofs/Erdos128.erdos_128.R2.H2.R2.H1.R1.H1.lean"
+  ],
+  "potential_points": 6,
+  "manual_publication_hold": {
+    "reason": "active_agent_handoff",
+    "owner": "sha256:f12c2fa41e2e92ab73e637ebf2cc21acc97e5be5c59dde463cc1f2058f9bc068"
+  },
+  "last_decision": {
+    "action": "prepared_for_browser",
+    "reason": "Known-lemma step formalization, fully attributed. Source and exact target independently reviewed; final live eligibility and official canonical CI remain required."
+  },
+  "retry_authorized": false,
+  "attempts": []
+}
