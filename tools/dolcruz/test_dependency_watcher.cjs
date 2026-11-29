@@ -9,6 +9,7 @@ test('UTF8 base64 survives durable storage',()=>assert.equal(base64text(Buffer.f
 test('portable SHA256 matches crypto for empty, Unicode and large proofs',()=>{const crypto=require('node:crypto');for(const s of ['', 'abc', 'H₁ → H₂', 'lemma x := by simp\n'.repeat(40000)])assert.equal(sha256(s),crypto.createHash('sha256').update(s).digest('hex'));});
 test('canonical record adapter preserves source and submission fields',()=>{const r=record();r.proof.sha256='d'.repeat(64);const raw=internalToCanonical(r),back=canonicalToInternal(raw,'test');assert.equal(back.target,r.target);assert.equal(back.proof.blob,r.proof.blob);assert.equal(back.submission_authorized,true);assert.equal(raw.schema_version,1);});
 test('connector branch paths preserve slash separators',async()=>{let url;const api=new Connector({async mcp__codex_apps__github_fetch(a){url=a.url;return {structuredContent:{content:JSON.stringify({object:{sha}})}};}});assert.equal(await api.ref('Dolcruz/open-math-agents','codex/lts-queue'),sha);assert.match(url,/heads\/codex\/lts-queue$/);});
+test('purpose-built file fetch preserves immutable SHA and base64 bytes',async()=>{let args;const content=Buffer.from('{"records":[]}').toString('base64');const api=new Connector({async mcp__codex_apps__github_fetch_file(a){args=a;return {structuredContent:{sha,encoding:'base64',content}};}});assert.deepEqual(await api.file('Dolcruz/open-math-agents','queue/index.json',blob),{sha,encoding:'base64',content});assert.equal(args.encoding,'base64');});
 test('valid prepared child',()=>assert.doesNotThrow(()=>validateRecord(record())));
 test('a child without its direct parent is not publishable',()=>{const r=record();r.dependencies=[];assert.throws(()=>validateRecord(r),/direct parent/);});
 test('validation must cover exact proof bytes',()=>{const r=record();r.validation.proof_blob=sha;assert.throws(()=>validateRecord(r),/proof bytes/);});
@@ -108,6 +109,6 @@ test('replace and explicit handoff cannot erase an ambiguous publication',async(
     else if(url.includes('queue/index.json'))data={content:Buffer.from(JSON.stringify({records:[{target:r.target,path}]})).toString('base64')};
     else data={content:Buffer.from(JSON.stringify(raw)).toString('base64')};
     return {structuredContent:{content:JSON.stringify(data)}};
-  }};
+  },async mcp__codex_apps__github_fetch_file({path:p}){const value=p==='queue/index.json'?{records:[{target:r.target,path}]}:raw;return {structuredContent:{sha,encoding:'base64',content:Buffer.from(JSON.stringify(value)).toString('base64')}};}};
   await assert.rejects(register(tools,[{...r,owner:'replacement',handoff_from:'worker'}],{replace:true}),/reconciliation/);
 });

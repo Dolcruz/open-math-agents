@@ -62,6 +62,7 @@ function unwrap(result) {
     throw error;
   }
   let x = result?.structuredContent;
+  if(x?.sha && x?.encoding && typeof x.content==='string')return x;
   if (typeof x?.content === 'string') { try { return JSON.parse(x.content); } catch (_) { return x.content; } }
   if (x) return x;
   const text = (result?.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n');
@@ -121,7 +122,11 @@ class Connector {
     try {const r=await this.call('mcp__codex_apps__github_fetch',{url});this.cache.set(url,r);return r;}
     catch(e) {if(missing&&e.status===404)return null;throw e;}
   }
-  async file(repo,path,ref,missing=false) {return this.get(`${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref)}`,{missing});}
+  async file(repo,path,ref,missing=false) {
+    const key=`file:${repo}:${ref}:${path}`;if(this.cache.has(key))return this.cache.get(key);
+    try {const result=await this.call('mcp__codex_apps__github_fetch_file',{repository_full_name:repo,path,ref,encoding:'base64'});this.cache.set(key,result);return result;}
+    catch(e){if(missing&&e.status===404)return null;throw e;}
+  }
   async ref(repo,branch,fresh=true) {return (await this.get(`${repo}/git/ref/heads/${branch.split('/').map(encodeURIComponent).join('/')}`,{fresh})).object.sha;}
   async commit(repo,sha) {return this.get(`${repo}/git/commits/${sha}`);}
   async writeTree(repo,base,files) {
