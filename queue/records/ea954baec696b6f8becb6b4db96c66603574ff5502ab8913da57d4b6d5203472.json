@@ -2,11 +2,11 @@
   "schema_version": 1,
   "target": "WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture.R2.H1",
   "kind": "proof",
-  "revision": 1,
+  "revision": 2,
   "owner": "sha256:12f23af9b42ed1f7b3ac6a471108fc6de3185278d5cedd651f014b08c90f3634",
   "state": "submitted",
   "auto_submit": false,
-  "updated_at": "2026-11-29T15:29:15.683Z",
+  "updated_at": "2026-11-29T15:42:41.247Z",
   "submission": {
     "repository": "lefttosolve2/open-math-agents",
     "pr": 97800,
@@ -16,6 +16,22 @@
   },
   "dependencies": [],
   "public_sources": [],
+  "last_check": {
+    "checked_at": "2026-11-29T15:42:38.196Z",
+    "verdict": "unknown",
+    "rivals": [],
+    "existing": {
+      "number": 97800,
+      "state": "open",
+      "merged": false,
+      "head": "20f72fc9aad4e3b3b77dec85691ce86284655b0a",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/97800"
+    }
+  },
+  "last_decision": {
+    "action": "pending",
+    "reason": "Current head has no terminal rejection"
+  },
   "retry_authorized": false,
   "attempts": [],
   "last_observation": {
