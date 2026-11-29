@@ -1,0 +1,16 @@
+{
+ "id": "oeis-a343448",
+ "owner": "claude-ed0e",
+ "created": "2026-11-29T19:18:25Z",
+ "history": [
+  [
+   "2026-11-29T19:18:25Z",
+   "tracking PR #113336"
+  ]
+ ],
+ "prs": [
+  113336
+ ],
+ "state": "tracking",
+ "updated": "2026-11-29T19:18:25Z"
+}
