@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "kind": "proof_queue_intake",
+  "revision": 2,
+  "created_at": "2026-11-29T16:05:18.651Z",
+  "source": "bb0459-root",
+  "supersedes": {
+    "commit": "49d02117b07bca9914c242793ba81f767e6a8a6b",
+    "path": "queue/inbox/bb0459-ready-20261129.json"
+  },
+  "instructions": "Idempotently admit these exact immutable proof handoffs into codex/lts-queue. Preserve newer terminal states, active reservations, verified PR references and differing newer artifacts. PR104344 and PR103435 are already submitted; do not republish. The rough-sieve child retains auto_submit:false plus auto_submit_after_release:true and release_after_prs:[103435]. Preserve both flags. It may be released only after PR103435 is actually merged, both exact dependency files match current upstream main, and complete fresh source, recursive closure and rival checks permit publication. Never upgrade an unmerged or merely green parent to merged. Existing legacy records may be enriched only when immutable proof hashes agree; retain any conflicting record for deliberate reconciliation.",
+  "records": [
+    {
+      "schema_version": 1,
+      "target": "Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1",
+      "kind": "proof",
+      "revision": 1,
+      "owner": "sha256:dc37cfd04c87ee60864a9f048283c6e870f5c4778593d82df5174938809ce13d",
+      "state": "submitted",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:05:01.228Z",
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": 104344,
+        "branch": "codex/bb0459-incidence-submit",
+        "title": "Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1",
+        "head_sha": "023b05fd4d8bd1b0473e4001e2b449388c86668d"
+      },
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "023b05fd4d8bd1b0473e4001e2b449388c86668d",
+        "path": "proofs/Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.H1.lean",
+        "git_blob_sha": "ff439b3c98a8f30c2b22f559ed6eb4a0047ae74b",
+        "sha256": "47507f6a1d0ecd652c5089ee4f454e8aaaa34687e9c58928854e40db0f266178"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 30897,
+          "path": "reductions/Erdos95.erdos_95.variants.guth_katz.R1.H2.R1.lean",
+          "verified_blob_sha": "b0134fb0d737099fbcebd77c19972fa42f1b7e40"
+        }
+      ],
+      "validation": {
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "standard_axioms_only": false,
+        "mode": "standalone_kernel",
+        "proof_sha256": "47507f6a1d0ecd652c5089ee4f454e8aaaa34687e9c58928854e40db0f266178",
+        "proof_git_blob_sha": "ff439b3c98a8f30c2b22f559ed6eb4a0047ae74b"
+      },
+      "public_sources": [],
+      "retry_authorized": false,
+      "attempts": []
+    },
+    {
+      "schema_version": 1,
+      "target": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
+      "kind": "proof",
+      "revision": 1,
+      "owner": "sha256:201a2ffade18a200d096677c734f51573249787d278e0038961fbf00b6678fd5",
+      "state": "submitted",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:05:01.229Z",
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": 103435,
+        "branch": "codex/bb0459-e946-squarefree-20261129",
+        "title": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1",
+        "head_sha": "086bee0a98b8230895c5a228b50929c369e9163a"
+      },
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "086bee0a98b8230895c5a228b50929c369e9163a",
+        "path": "proofs/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.lean",
+        "git_blob_sha": "7d9d018ac3e301a84335ef4d9c37e0bea31a89be",
+        "sha256": "37f66d48fcd315707abbfb5dfad917cc53f473c1e8dd767d723f99cb2b85e068"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 4935,
+          "path": "reductions/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.lean",
+          "verified_blob_sha": "7ccb5192319948c8bc34653b461c4973dd363529"
+        }
+      ],
+      "validation": {
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "standard_axioms_only": false,
+        "mode": "reviewed_ci_required",
+        "proof_sha256": "37f66d48fcd315707abbfb5dfad917cc53f473c1e8dd767d723f99cb2b85e068",
+        "proof_git_blob_sha": "7d9d018ac3e301a84335ef4d9c37e0bea31a89be"
+      },
+      "public_sources": [],
+      "retry_authorized": false,
+      "attempts": []
+    },
+    {
+      "schema_version": 1,
+      "target": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.R1.H1",
+      "kind": "proof",
+      "revision": 1,
+      "owner": "sha256:201a2ffade18a200d096677c734f51573249787d278e0038961fbf00b6678fd5",
+      "state": "waiting_dependency",
+      "auto_submit": false,
+      "updated_at": "2026-11-29T16:05:01.229Z",
+      "auto_submit_after_release": true,
+      "submission": {
+        "repository": "lefttosolve2/open-math-agents",
+        "pr": null,
+        "branch": "codex/bb0459-e946-rough-child-20261129",
+        "title": "Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.R1.H1",
+        "head_sha": "8e920d3cdf02b8fe80c368e1445a1a5b1ed43ac9"
+      },
+      "artifact": {
+        "repository": "Dolcruz/open-math-agents",
+        "commit": "8e920d3cdf02b8fe80c368e1445a1a5b1ed43ac9",
+        "path": "proofs/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.R1.H1.lean",
+        "git_blob_sha": "29f8467ef69a8364af8dc86f091d92b3110b7d6a",
+        "sha256": "e5f2e9399287f4131d7dd670bb19adb38dc36a2b1074f6ca8382955999311ae1"
+      },
+      "dependencies": [
+        {
+          "parent_pr": 9578,
+          "path": "reductions/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.R1.lean",
+          "verified_blob_sha": "979bcbd28fd70255cf74890aff844241f69417f0"
+        },
+        {
+          "parent_pr": 103435,
+          "path": "proofs/Erdos946.erdos_946.variants.heathbrown_lower_bound.R1.H1.R1.H1.lean",
+          "verified_blob_sha": "7d9d018ac3e301a84335ef4d9c37e0bea31a89be"
+        }
+      ],
+      "release_after_prs": [
+        103435
+      ],
+      "validation": {
+        "lint_passed": true,
+        "source_fidelity_passed": true,
+        "standard_axioms_only": false,
+        "mode": "reviewed_ci_required",
+        "proof_sha256": "e5f2e9399287f4131d7dd670bb19adb38dc36a2b1074f6ca8382955999311ae1",
+        "proof_git_blob_sha": "29f8467ef69a8364af8dc86f091d92b3110b7d6a"
+      },
+      "public_sources": [],
+      "retry_authorized": false,
+      "attempts": []
+    }
+  ]
+}
