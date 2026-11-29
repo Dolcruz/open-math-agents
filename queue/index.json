@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:33:54.552Z",
+  "generated_at": "2026-11-29T19:35:21.012Z",
   "records": [
     {
       "target": "ChebyshevBias.knapowski_turan_natural_density_false.R1.H1",
@@ -1126,8 +1126,8 @@
     {
       "target": "RamseyNumbers.ramsey_number_three_nine.R2.H2.R1.H1",
       "path": "queue/records/6a2d8008e08e63e5e5b0ebd6c689564f4eb9f38d1877b90df74879bff18bdfa9.json",
-      "state": "proof_ready",
-      "pr": null,
+      "state": "submitted",
+      "pr": 114317,
       "parent_prs": [
         18326
       ],
@@ -1136,8 +1136,8 @@
     {
       "target": "Erdos651.erdos_651.R1.H1.R1.H1.R1.H2.R1.H1",
       "path": "queue/records/4b3e137278d3087e0fc7f9b5b2c3363985e9a650293170b81d68a9c0d70002fa.json",
-      "state": "proof_ready",
-      "pr": null,
+      "state": "submitted",
+      "pr": 114338,
       "parent_prs": [
         24864
       ],
