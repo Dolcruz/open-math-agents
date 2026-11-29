@@ -107,4 +107,69 @@ theorem last_component_divisor {k x P Q z : ℤ}
     (k*((x+1)*P-x*Q)-Q)*(((x+1)*P-x*Q)*z-x*Q) = Q*(x+1)*P := by
   linear_combination (-((x+1)*P-x*Q))*h
 
+/-- A simple Wagstaff prime in the binary component can be removed.
+All other odd-prime exponents are preserved, with the binary exponent lowered by two. -/
+theorem wagstaff_predecessor {n b q : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (hb : 0 < b) (hq : q.Prime) (hq2 : q ≠ 2) (hv : n.factorization 2 = b+2)
+    (hw : 3*q = 1+2^(b+2)) (hs : n.factorization q = 1) :
+    ∃ m : ℕ, Erdos1052.IsUnitaryPerfect m ∧ m*(4*q)=n ∧ m.factorization 2=b ∧
+      m.factorization q=0 ∧ ∀ p : ℕ, p≠2 → p≠q → m.factorization p=n.factorization p := by
+  let u := ordCompl[2] n
+  let r := ordCompl[q] u
+  have hu : 0 < u := Nat.ordCompl_pos 2 hn.2.ne'
+  have hr : 0 < r := Nat.ordCompl_pos q hu.ne'
+  have hru : r ∣ u := Nat.ordCompl_dvd u q
+  have cr : Nat.Coprime 2 r := (Nat.coprime_ordCompl Nat.prime_two hn.2.ne').coprime_dvd_right hru
+  have cq : Nat.Coprime q r := Nat.coprime_ordCompl hq hu.ne'
+  have uq : u.factorization q = 1 := by
+    dsimp [u]; rw [Nat.factorization_ordCompl, Finsupp.erase_ne hq2, hs]
+  have expandU : q*r=u := by
+    have e := Nat.ordProj_mul_ordCompl_eq_self u q
+    change q^u.factorization q*r=u at e
+    simpa [uq] using e
+  have expandN : 2^(b+2)*q*r=n := by
+    have e := Nat.ordProj_mul_ordCompl_eq_self n 2
+    change 2^n.factorization 2*u=n at e
+    rwa [mul_assoc,expandU,← hv]
+  have step := move (b:=2) (q:=q) (a:=b) (t:=2) (e:=1) Nat.prime_two hq
+    hq2.symm hb (by decide) hr cr cq (by simp only [pow_one]; omega)
+  simp only [pow_one,expandN] at step
+  have balance := Nat.factorization_mul (by positivity : (2:ℕ)^b ≠ 0) hr.ne'
+  refine ⟨2^b*r,step.mpr hn,?_,?_,?_,?_⟩
+  · calc
+      _ = 2^(b+2)*q*r := by rw [pow_add]; ring
+      _ = n := expandN
+  · have zero := Nat.factorization_eq_zero_of_not_dvd (Nat.prime_two.coprime_iff_not_dvd.mp cr)
+    rw [balance,Nat.factorization_pow]
+    simp [zero,Nat.prime_two.factorization_self]
+  · have zero := Nat.factorization_eq_zero_of_not_dvd (hq.coprime_iff_not_dvd.mp cq)
+    rw [balance,Nat.factorization_pow]
+    simp [zero,Nat.prime_two.factorization, hq2]
+  · intro p hp2 hpq
+    have eq : r.factorization p=n.factorization p := by
+      dsimp [r,u]
+      rw [Nat.factorization_ordCompl, Finsupp.erase_ne hpq,
+        Nat.factorization_ordCompl, Finsupp.erase_ne hp2]
+    rw [balance,Nat.factorization_pow]
+    simp [Nat.prime_two.factorization, hp2,eq]
+
+/-- Removing a simple binary source preserves the hypothesis that only three repeats. -/
+theorem wagstaff_pure_three {n b q : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
+    (hb : 0 < b) (hq : q.Prime) (hq2 : q≠2) (hq3 : q≠3)
+    (hv : n.factorization 2=b+2) (hw : 3*q=1+2^(b+2)) (hs : n.factorization q=1)
+    (hrep : ∀ p : ℕ, p.Prime ∧ p≠2 ∧ p^2∣n ↔ p=3) :
+    ∃ m : ℕ, Erdos1052.IsUnitaryPerfect m ∧ m*(4*q)=n ∧ m.factorization 2=b ∧
+      m.factorization 3=n.factorization 3 ∧ (∀ p : ℕ, p.Prime ∧ p≠2 ∧ p^2∣m ↔ p=3) := by
+  obtain ⟨m,hm,eq,two,_,others⟩ := wagstaff_predecessor hn hb hq hq2 hv hw hs
+  have three := others 3 (by decide) hq3.symm
+  refine ⟨m,hm,eq,two,three,?_⟩
+  intro p
+  constructor
+  · intro h
+    exact (hrep p).mp ⟨h.1,h.2.1,h.2.2.trans ⟨4*q,eq.symm⟩⟩
+  · rintro rfl
+    refine ⟨Nat.prime_three,by decide, (Nat.prime_three.pow_dvd_iff_le_factorization hm.2.ne').mpr ?_⟩
+    rw [three]
+    exact (Nat.prime_three.pow_dvd_iff_le_factorization hn.2.ne').mp ((hrep 3).mpr rfl).2.2
+
 end UnitaryComponentMoves

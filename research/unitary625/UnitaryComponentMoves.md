@@ -23,6 +23,12 @@ A jump at 3 adjoins \((3^m+1)/2\). This is odd only when \(m\) is even. The next
 
 There are at most three outgoing one-component moves at each vertex, since each permitted \((b,t)\) prescribes \(w\). Thus any vertex has at most \(1+3+9+27+81=121\) descendants, including itself. Reverse moves strictly decrease the integer. Consequently the full finiteness question is equivalent to finiteness of the unitary perfect numbers admitting no reverse one-component move.
 
+### A Wagstaff prime gives a predecessor
+
+Suppose \(a=v_2(n)\ge3\) is odd. If \(w=(2^a+1)/3\) is a prime different from 3 and \(v_w(n)=1\), then \(m=n/(4w)\) is unitary perfect, \(v_2(m)=a-2\), and every odd-prime valuation except \(v_w\) stays the same. This is the reverse binary jump of two. The Lean lemmas \(\mathtt{wagstaff\_predecessor}\) and \(\mathtt{wagstaff\_pure\_three}\) establish existence of the smaller unitary perfect integer from the factorization of \(n\) and preservation of its repeated odd component.
+
+In particular, suppose the sole repeated odd component is \(3^{11}\). Both \(a\) and \(a-2\) must then be primes at least 53 whenever \(w\) is prime. Indeed \(a\) is prime by the [odd-exponent classification](UnitaryElevenPrimePower.md); \(w\) divides \(n\) by the component product and is simple because \(w>3\). The same classification applies to the predecessor. Consequently \(a\equiv1\bmod6\). If any such unitary perfect integer exists, the one with least odd binary exponent must instead have composite \(w\). That \(w\) is squarefree, since \(3\nmid w\) for prime \(a\ge53\), and the odd part of \(n\) is simple away from 3. Each prime divisor \(r\) of \(w\) gives 2 multiplicative order \(2a\) modulo \(r\), so \(r\equiv1\bmod{2a}\). Thus the least example would require at least two distinct primes in this progression dividing the same Wagstaff number.
+
 ## Two new components
 
 Write \(y\le z\) for the new components and \(u=(KX+1)/(K-1)\). Then \(yz=u(y+z+1)\), whence \(y>u>X\). Since \(z\ge y\), we have \(y^2\le u(2y+1)\), which gives \(y<2u+1\). The inequality \(K\ge2\) gives \(u\le2X+1\), so \(X<y\le4X+2\).
