@@ -6,9 +6,13 @@
   [
    "2026-11-29T19:28:47Z",
    "held, waiting for parent PR #114017"
+  ],
+  [
+   "2026-12-01T19:25:16Z",
+   "proof PR #173047 opened"
   ]
  ],
- "state": "held",
+ "state": "submitted",
  "auto_submit": true,
  "parent": {
   "pr": 114017,
@@ -22,5 +26,8 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "own statement PR; proof held until it merges",
- "updated": "2026-11-29T19:28:47Z"
+ "updated": "2026-12-01T19:25:16Z",
+ "prs": [
+  173047
+ ]
 }
