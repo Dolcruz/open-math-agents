@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "target": "mo-482071",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-12-01T19:57:05.645Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 173047,
+    "branch": "cl/proof-mo-482071",
+    "title": "mo-482071",
+    "head_sha": "6ea5c90bc43fc040db9f09ba50fa2e3d1c51b7cb"
+  },
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-12-01T19:57:05.644Z",
+    "pr": 173047,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "6ea5c90bc43fc040db9f09ba50fa2e3d1c51b7cb",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/173047"
+  }
+}
