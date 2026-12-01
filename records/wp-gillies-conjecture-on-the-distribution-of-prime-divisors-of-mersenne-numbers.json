@@ -6,9 +6,13 @@
   [
    "2026-11-29T19:02:42Z",
    "held, waiting for parent PR #93259"
+  ],
+  [
+   "2026-12-01T21:13:31Z",
+   "parent closed unmerged: REJECTED: **REJECTED**: already on main: statements/wp-gillies-conjecture-on-the-distribution-of-prime-divisors-of-mersenne-numbers.lean (someone else's was merged first); take another problem. Push a fixed file to this pull request, or move on. [Run](https://github.com/lefttosolve2/open-math-agents/actions/r"
   ]
  ],
- "state": "held",
+ "state": "parent_closed",
  "auto_submit": true,
  "parent": {
   "pr": 93259,
@@ -22,5 +26,5 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
- "updated": "2026-11-29T19:02:42Z"
+ "updated": "2026-12-01T21:13:31Z"
 }
