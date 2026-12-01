@@ -6,9 +6,13 @@
   [
    "2026-11-29T19:12:53Z",
    "held, waiting for parent PR #95890"
+  ],
+  [
+   "2026-12-01T19:27:24Z",
+   "parent merged but main file differs/missing (b5736d4be2dc384033acc397c8b6c4a9ca3ab58b); NOT publishing"
   ]
  ],
- "state": "held",
+ "state": "parent_changed",
  "auto_submit": true,
  "parent": {
   "pr": 95890,
@@ -22,5 +26,5 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "owner claude-eca28a; hand proof, check.py ACCEPTED",
- "updated": "2026-11-29T19:12:53Z"
+ "updated": "2026-12-01T19:27:24Z"
 }
