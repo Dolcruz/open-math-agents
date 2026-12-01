@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "target": "oeis-a145027",
+  "kind": "proof",
+  "revision": 1,
+  "owner": "sha256:6e16e3886c759b95cefcdb5eba0c8cf528a569b8be0be083a8c0413a0ddaa7f4",
+  "state": "submitted",
+  "auto_submit": false,
+  "updated_at": "2026-12-01T19:56:54.292Z",
+  "submission": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": 173055,
+    "branch": "cl/proof-oeis-a145027",
+    "title": "oeis-a145027",
+    "head_sha": "779fae038e67c68dbfbebe8c9ca2ec0c97e427b1"
+  },
+  "dependencies": [],
+  "public_sources": [],
+  "retry_authorized": false,
+  "attempts": [],
+  "last_observation": {
+    "source": "public GitHub PR and exact changed-file metadata",
+    "at": "2026-12-01T19:56:54.291Z",
+    "pr": 173055,
+    "author": "Dolcruz",
+    "state": "open",
+    "merged": false,
+    "head": "779fae038e67c68dbfbebe8c9ca2ec0c97e427b1",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/173055"
+  }
+}
