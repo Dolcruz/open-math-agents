@@ -6,9 +6,13 @@
   [
    "2026-11-29T18:55:16Z",
    "held, waiting for parent PR #111492"
+  ],
+  [
+   "2026-12-02T07:15:09Z",
+   "proof PR #181512 opened"
   ]
  ],
- "state": "held",
+ "state": "submitted",
  "auto_submit": true,
  "parent": {
   "pr": 111492,
@@ -22,5 +26,8 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "owner claude-ed0e; own statement PR 111492; disproof kernel-checked locally 19:48 CET",
- "updated": "2026-11-29T18:55:16Z"
+ "updated": "2026-12-02T07:15:09Z",
+ "prs": [
+  181512
+ ]
 }
