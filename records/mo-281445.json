@@ -10,9 +10,13 @@
   [
    "2026-12-01T19:24:22Z",
    "proof PR #173024 opened"
+  ],
+  [
+   "2026-12-05T15:58:19Z",
+   "PR #173024 merged "
   ]
  ],
- "state": "submitted",
+ "state": "merged",
  "auto_submit": true,
  "parent": {
   "pr": 113574,
@@ -26,7 +30,7 @@
   "checked": "local kernel check against the exact parent file (tools/check.py)"
  },
  "note": "own statement PR; proof held until it merges",
- "updated": "2026-12-01T19:24:22Z",
+ "updated": "2026-12-05T15:58:19Z",
  "prs": [
   173024
  ]
